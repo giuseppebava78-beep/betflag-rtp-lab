@@ -68,7 +68,10 @@ jobs:
           git add data/latest.json data/index.json data/snapshots/
           if ! git diff --cached --quiet; then
             git commit -m "snapshot RTP pubblico [skip ci]"
-            git push
+            # Il repository può aver ricevuto modifiche durante l'acquisizione.
+            # Integra tali modifiche senza sovrascriverle o forzare il push.
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
       - name: Crea cartella pubblicazione
         run: |
@@ -87,4 +90,6 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Stato della raccolta
         if: steps.extraction.outcome == 'failure'
-        run: echo 'ATTENZIONE - Acquisizione fallita o non verificata. Consultare lo stato nel sito e nei log.'
+        run: |-
+          echo 'ATTENZIONE - Acquisizione fallita o non verificata. Consultare lo stato nel sito e nei log.'
+          exit 1
