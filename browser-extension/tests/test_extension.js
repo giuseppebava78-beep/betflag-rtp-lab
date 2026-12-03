@@ -7,6 +7,7 @@ const root=path.join(__dirname,'..','extension');
 let memory={};
 let selected='1084',providerName='3 OAKS',category='SLOT',from='02/09/2026',to='01/12/2026';
 let errorOn=null;
+let mismatchOn=null;
 let blocked=false;
 const choices=[{value:'1084',label:'3 OAKS'},{value:'1037',label:'AGS'},{value:'160',label:'AINSWORTH'}];
 let steps=[];
@@ -31,6 +32,7 @@ const chrome={
     }
     if(cmd.action==='submit')return [{result:{status:'CLICKED'}}];
     if(cmd.action==='capture'){
+      if(mismatchOn===cmd.value)return [{result:{...basics(),status:'FILTER_MISMATCH',date_from:'24/11/2026',date_to:'01/12/2026'}}];
       if(errorOn===cmd.value)return [{result:{...basics(),status:'PARTIAL_UNVERIFIED',rows:[]}}];
       return [{result:{...basics(),status:'CAPTURED_UNVERIFIED',
         rows:[{game:'Example',observed_pct:213.32,theoretical_pct:95}],count:1,
@@ -76,5 +78,17 @@ async function tick(){
 
   const dateValidation=await vm.runInContext('startBatch({mode:"daily",from:"2026-02-31",to:"2026-02-31",count:"1",days:"1"})',sandbox).then(()=>false,()=>true);
   assert(dateValidation);
+  errorOn=null;mismatchOn='1084';steps=[];selected='1084';providerName='3 OAKS';
+  await vm.runInContext('startBatch({mode:"daily",from:"2026-11-30",to:"2026-11-30",count:"1",days:"1"})',sandbox);
+  for(let n=0;n<40&&memory.rtpBatchV2?.state==='running';n++)await tick();
+  r=memory.rtpBatchV2;
+  assert.equal(r.state,'paused');
+  assert.equal(r.captures.length,0);
+  assert.equal(steps.filter(s=>s==='submit').length,2);
+  assert.equal(r.lastEvidence.status,'FILTER_MISMATCH');
+  assert.equal(r.lastEvidence.actual.from,'24/11/2026');
+  assert(r.message.includes('24/11/2026'));
+  assert(r.message.includes('Esporta JSON diagnostico'));
+  console.log('PASS: V2.1: mismatch simulated, one retry, pause with evidence and zero false captures');
   console.log('PASS: 3 provider in sequenza, POST FILTRA per ciascuno, RTP >100, 2 giorni, pausa su dati parziali, validazione date');
 })().catch(err=>{console.error(err);process.exit(1)});
