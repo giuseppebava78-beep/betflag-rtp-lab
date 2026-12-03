@@ -8,7 +8,10 @@ def test_italian_percentage():
     assert percentage('94,61%') == 94.61
     assert percentage('99,68%') == 99.68
     assert percentage('RTP assente') is None
-    assert percentage('104,8%') is None
+    assert percentage('104,8%') == 104.8
+    assert percentage('104,8%', theoretical=True) is None
+    assert percentage('-1,5%') is None
+    assert percentage('inf') is None
 
 
 def test_two_providers_and_failed_scan_preserves_latest(tmp_path:Path):
@@ -37,7 +40,8 @@ def test_invalid_rows_not_published(tmp_path):
         {'game':'invalid','observed_pct':'foo','theoretical_pct':94.5}]}]
     record_scan(tmp_path,result,{},'2026-12-03T18:00:00+00:00')
     cur=json.loads((tmp_path/'latest.json').read_text())
-    assert len(cur['providers']['TEST']['rows'])==1
+    assert len(cur['providers']['TEST']['rows'])==2
+    assert cur['providers']['TEST']['rows'][1]['observed_pct'] == 150
 
 
 def test_invalid_duplicates(tmp_path):
