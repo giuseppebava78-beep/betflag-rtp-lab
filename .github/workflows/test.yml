@@ -6,6 +6,7 @@ on:
       - '.github/workflows/test.yml'
       - 'collector/**'
       - 'tests/**'
+      - 'browser-extension/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,3 +23,7 @@ jobs:
         run: python -m pip install -r requirements.txt pytest
       - name: Test archivio, date e RTP
         run: python -m pytest -q
+      - name: Test estensione Chrome (mock navigazione FILTRA)
+        run: node browser-extension/tests/test_extension.js
+      - name: Test form DOM simulato
+        run: python browser-extension/tests/test_dom.py
