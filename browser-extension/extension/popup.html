@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Betflag RTP Capture V2</title>
+  <title>Betflag RTP Capture V2.1</title>
   <style>
     :root{color-scheme:dark;font:13px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
     *{box-sizing:border-box}body{width:390px;margin:0;padding:16px;background:#0a1322;color:#ecf4ff}
@@ -28,7 +28,7 @@
 </head>
 <body>
   <div class="eyebrow">BETFLAG RTP LAB / ESTENSIONE</div>
-  <h1>Acquisizione automatica V2</h1>
+  <h1>Acquisizione automatica V2.1</h1>
   <div class="small">Usa il browser già aperto su Betflag. Nessuna password, nessun invio automatico a servizi esterni.</div>
 
   <div class="panel">
@@ -61,8 +61,8 @@
     <div id="status" role="status">Nessuna raccolta avviata.</div>
     <div class="meter"><div id="bar"></div></div>
     <div class="small" id="details">0 / 0</div>
-    <div class="gridbuttons"><button id="pause" disabled>Sospendi</button><button id="resume" disabled>Riprendi</button><button id="stop" disabled>Interrompi</button><button id="export" disabled>Esporta JSON</button></div>
-    <p class="note">Se una tabella è vuota, diversa dal filtro richiesto o incompleta, il lotto si sospende invece di salvare dati falsi. Puoi riaprire questo popup per verificarne lo stato.</p>
+    <div class="gridbuttons"><button id="pause" disabled>Sospendi</button><button id="resume" disabled>Riprendi</button><button id="stop" disabled>Interrompi</button><button id="export" disabled>Esporta JSON / Diagnostica</button></div>
+    <p class="note">Se FILTRA ripristina le date o la tabella è incompleta, il lotto prova una sola volta e poi si sospende senza salvare dati falsi. Esporta la diagnostica anche con zero acquisizioni. Puoi riaprire questo popup per verificarne lo stato.</p>
   </div>
   <div class="footer">Solo RTP pubblici. Chrome e la scheda devono restare aperti; non aggiorna i dati a Mac spento. Gli RTP passati non predicono quelli futuri.</div>
   <script src="popup.js"></script>
