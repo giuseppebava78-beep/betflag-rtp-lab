@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261203T222143Z-d20316",
+  "collected_utc": "2026-12-03T22:21:43+00:00",
+  "metadata": {
+    "requested_provider": "3 OAKS",
+    "requested_from": null,
+    "requested_to": null,
+    "discovered_providers": null,
+    "site_dates": null,
+    "source_url": null,
+    "fatal_error": "RuntimeError: Nessuna pagina RTP pubblica riconosciuta. https://info.betflag.it/info-giochi/return-to-player-rtp/: RuntimeError: Pagina aperta, ma i menu RTP non sono visibili | https://www.betflag.it/mobile/RtpTable.aspx: RuntimeError: Accesso limitato: HTTP 403, stop senza aggiramento"
+  },
+  "providers": [
+    {
+      "provider": "3 OAKS",
+      "status": "ERROR",
+      "date_from": null,
+      "date_to": null,
+      "source_url": null,
+      "collected_utc": "2026-12-03T22:21:43+00:00",
+      "pages": 0,
+      "expected_rows": null,
+      "message": "RuntimeError: Nessuna pagina RTP pubblica riconosciuta. https://info.betflag.it/info-giochi/return-to-player-rtp/: RuntimeError: Pagina aperta, ma i menu RTP non sono visibili | https://www.betflag.it/mobile/RtpTable.aspx: RuntimeError: Accesso limitato: HTTP 403, stop senza aggiramento",
+      "rows": []
+    }
+  ]
+}
