@@ -1,0 +1,196 @@
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const STATUS = {
+    COUNT_VERIFIED: ['Conteggio verificato', 'Il totale letto coincide con quello mostrato dalla pagina.', ''],
+    CAPTURED_UNVERIFIED: ['Da verificare', 'Righe estratte, ma il totale completo non è dimostrabile.', 'warn'],
+    DATE_UNVERIFIED: ['Date non verificate', 'Il periodo effettivamente consultato non è verificabile.', 'warn'],
+    EMPTY_VERIFIED: ['Nessun risultato confermato', 'La pagina indica esplicitamente che non vi sono risultati.', 'neutral'],
+    EMPTY_UNVERIFIED: ['Vuoto da verificare', 'La pagina non ha restituito righe valide.', 'warn'],
+    REVIEW_PAGINATION: ['Acquisizione incompleta', 'Paginazione o righe problematiche, non considerare completa.', 'bad'],
+    ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
+  };
+  const state = { latest: {providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
+                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'' };
+  const num = new Intl.NumberFormat('it-IT');
+  const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const text = (value) => String(value ?? '');
+  function node(tag, cls, value) { const e=document.createElement(tag); if (cls) e.className=cls; if(value!==undefined) e.textContent=text(value); return e; }
+  function clear(e){ e.replaceChildren(); }
+  function dt(t){ if (!t) return '—'; const d=new Date(t);return Number.isNaN(d.getTime()) ? String(t) : d.toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'}); }
+  function spanTag(status){ const [label,,variant] = STATUS[status] || [status||'Sconosciuto','','neutral']; return node('span','tag'+(variant?' '+variant:''),label); }
+  function allProviders(){ return Object.values(state.snapshot ? Object.fromEntries((state.snapshot.providers||[]).map(p=>[p.provider,p])) : state.latest.providers||{}); }
+  function rowsAll(){ return allProviders().flatMap(p=> (p.rows||[]).map(r=>({ ...r,provider:p.provider, status:p.status, from:p.date_from, to:p.date_to,source_url:p.source_url}))); }
+  function view(id){
+    state.view=id;
+    document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show', e.id===id));
+    document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.view===id));
+    const names={overview:'Dashboard',games:'Archivio slot',history:'Storico acquisizioni',contributions:'Contributi bonus',guide:'Guida e qualità'};
+    $('topCrumb').textContent=names[id]||'Dashboard';
+    if(id==='games') renderGames();
+    if(id==='history') renderHistory();
+    document.querySelector('.sidebar').classList.remove('open');
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  function makeRepoLink(){
+    const host=window.location.hostname; const part=window.location.pathname.split('/').filter(Boolean);
+    if(host.endsWith('.github.io')){
+      const owner=host.slice(0,-'.github.io'.length);
+      if(owner && /^[\w-]+$/.test(owner)){
+        const repo=part.length && !part[0].includes('.') ? part[0] : owner+'.github.io';
+        if (/^[\w.-]+$/.test(repo)) $('runAction').href=`https://github.com/${owner}/${repo}/actions/workflows/rtp.yml`;
+      }
+    }
+  }
+  function renderOverview(){
+    const providers=Object.values(state.latest.providers||{});
+    const all=providers.flatMap(p=>p.rows||[]);
+    $('statProviders').textContent=num.format(providers.length);
+    $('statGames').textContent=num.format(all.length);
+    $('statRuns').textContent=num.format((state.index.runs||[]).length);
+    const last=state.index.runs?.[0]?.collected_utc||state.latest.last_success_utc;
+    $('statLast').textContent=last ? dt(last).split(',')[0] : '—';
+    $('statLastNote').textContent=last?dt(last):'nessuna raccolta';
+    const status=$('dataStatus');
+    const alert=$('alert');
+    if(!state.index.runs?.length){
+      status.className='status-pill';status.lastChild.textContent=' In attesa dei dati';
+      alert.className='alert';alert.textContent='L’applicazione è pronta, ma non contiene dati di Betflag. Avvia la prima acquisizione dal workflow GitHub e verifica il risultato prima di raccogliere tutti i provider.';
+    }else{
+      const lastRun=state.index.runs[0]; const anyError=lastRun.providers?.some(p=>!['COUNT_VERIFIED','CAPTURED_UNVERIFIED'].includes(p.status));
+      status.className='status-pill '+(anyError?'error':'ready');status.lastChild.textContent=anyError?' Verifica necessaria':' Dati acquisiti';
+      alert.className='alert '+(anyError?'warning':'');
+      alert.textContent=anyError ? 'L’ultima acquisizione contiene errori o valori da verificare. I provider falliti non sovrascrivono gli ultimi dati validi.'
+        : 'Acquisizione registrata. Verifica la completezza dei provider: un conteggio non verificato non dimostra l’intero catalogo.';
+    }
+    const bars=$('providerBars');clear(bars);
+    const top=providers.map(p=>({name:p.provider,count:p.rows?.length||0})).sort((a,b)=>b.count-a.count).slice(0,12);
+    if(!top.length) bars.append(node('div','empty','Nessun dato presente. Avvia il primo controllo dal workflow GitHub.'));
+    else for(const p of top){
+      const wrapper=node('div','bar');const line=node('div','bar-title');line.append(node('span','',p.name),node('b','',num.format(p.count)));
+      const track=node('div','bartrack');const fill=node('div','barfill');fill.style.width=(100*p.count/Math.max(1,top[0].count))+'%';track.append(fill);wrapper.append(line,track);bars.append(wrapper);
+    }
+    const quality=$('qualityList');clear(quality);
+    if(!providers.length) quality.append(node('div','empty','Non sono ancora disponibili verifiche.'));
+    else {
+      const counts={};for(const p of providers) counts[p.status]=(counts[p.status]||0)+1;
+      for(const [key,value] of Object.entries(counts)){
+        const div=node('div','quality-row');div.append(node('span','quality-label',(STATUS[key]?.[0]||key)),node('span','quality-number',num.format(value)));
+        quality.append(div);
+      }
+    }
+    const recent=$('recentActivity');clear(recent);
+    if(!state.index.runs?.length){recent.className='empty';recent.textContent='Nessuna acquisizione ancora eseguita.';return;}
+    recent.className='recent-list';
+    const run=state.index.runs[0];
+    const title=node('div','recent-meta','Ultima raccolta: '+dt(run.collected_utc)); recent.append(title);
+    for(const result of (run.providers||[]).slice(0,10)){
+      const row=node('div','recent-row'), main=node('div','recent-main'), col=node('div');
+      col.append(node('div','recent-name',result.provider),node('div','recent-meta',num.format(result.count)+' righe'));
+      main.append(col);row.append(main,spanTag(result.status));recent.append(row);
+    }
+    if((run.providers||[]).length>10) recent.append(node('div','recent-meta','Altri '+(run.providers.length-10)+' provider nello storico.'));
+  }
+  function populateProviders(){
+    const select=$('providerFilter');const old=select.value;
+    clear(select);const all=node('option','','Tutti i provider');all.value='';select.append(all);
+    for(const p of allProviders().sort((a,b)=>a.provider.localeCompare(b.provider,'it'))){const opt=node('option','',p.provider);opt.value=p.provider;select.append(opt)}
+    if([...select.options].some(o=>o.value===old))select.value=old;else {select.value='';state.provider='';}
+  }
+  function currentRows(){ const term=state.term.toLocaleLowerCase('it-IT');return rowsAll().filter(r=>
+    (!state.provider||r.provider===state.provider)&&(!state.quality||r.status===state.quality)&&
+    (!term||r.game.toLocaleLowerCase('it-IT').includes(term)||r.provider.toLocaleLowerCase('it-IT').includes(term))
+  ).sort((a,b)=>a.provider.localeCompare(b.provider,'it')||a.game.localeCompare(b.game,'it')); }
+  function renderGames(){
+    $('latestView').hidden=!state.snapshot;
+    populateProviders();
+    const rows=currentRows(), total=Math.max(1,Math.ceil(rows.length/state.pageSize));state.page=Math.max(0,Math.min(state.page,total-1));
+    $('gamesCount').textContent=num.format(rows.length)+' righe'+(state.snapshot ? ' · snapshot storico '+dt(state.snapshot.collected_utc) : ' · ultimi dati disponibili');
+    const tbody=$('gamesBody');clear(tbody);
+    if(!rows.length){const tr=node('tr'),td=node('td','tableempty','Nessuna slot corrisponde ai filtri o nessuna acquisizione disponibile.');td.colSpan=7;tr.append(td);tbody.append(tr)}
+    for(const r of rows.slice(state.page*state.pageSize,(state.page+1)*state.pageSize)){
+      const tr=node('tr');tr.append(node('td','',r.provider),node('td','',r.game));
+      tr.append(node('td','mono',pct.format(r.observed_pct)+'%'),node('td','mono',pct.format(r.theoretical_pct)+'%'));
+      const diff=r.observed_pct-r.theoretical_pct;
+      tr.append(node('td','mono '+(diff>0?'positive':diff<0?'negative':''),(diff>0?'+':'')+pct.format(diff)+' pp'));
+      tr.append(node('td','mono',(r.from||'?')+' / '+(r.to||'?')));
+      const badge=node('td');badge.append(spanTag(r.status));tr.append(badge);tbody.append(tr);
+    }
+    $('pageLabel').textContent='Pagina '+(state.page+1)+' di '+total;
+    $('prevPage').disabled=state.page===0;$('nextPage').disabled=state.page>=total-1;
+  }
+  function csvExport(){
+    const rows=currentRows();if(!rows.length){window.alert('Nessuna riga da esportare.');return;}
+    const columns=['Provider','Slot','RTP osservato (%)','RTP teorico (%)','Scostamento (pp)','Dal','Al','Qualità','Fonte'];
+    const escapeCSV=(v)=>{
+      let val=text(v);
+      if(/^[\s]*[=+@-]/.test(val) && !/^-?\d+(?:[.,]\d+)?$/.test(val))val="'"+val;
+      return '"'+val.replaceAll('"','""')+'"';
+    };
+    const lines=[columns,...rows.map(r=>[r.provider,r.game,pct.format(r.observed_pct),pct.format(r.theoretical_pct),pct.format(r.observed_pct-r.theoretical_pct),r.from,r.to,r.status,r.source_url||''])];
+    const csv='\ufeff'+lines.map(x=>x.map(escapeCSV).join(';')).join('\r\n');
+    const objectUrl=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');link.href=objectUrl;link.download='betflag-rtp-'+new Date().toISOString().slice(0,10)+'.csv';
+    link.click();setTimeout(()=>URL.revokeObjectURL(objectUrl),4000);
+  }
+  async function renderHistory(){
+    const select=$('runFilter');const current=select.value;clear(select);
+    if(!state.index.runs?.length){const opt=node('option','','Nessuna acquisizione');opt.value='';select.append(opt);$('runMeta').textContent='';clear($('historyResults'));$('historyResults').append(node('div','empty','Nessuna acquisizione registrata.'));return;}
+    for(const run of state.index.runs){const opt=node('option','',dt(run.collected_utc)+' · '+run.total+' provider');opt.value=run.run_id;select.append(opt);}
+    if(state.index.runs.some(r=>r.run_id===current))select.value=current;
+    const selected=state.index.runs.find(r=>r.run_id===select.value)||state.index.runs[0];
+    $('runMeta').textContent=num.format(selected.ok)+' provider con righe salvate su '+num.format(selected.total)+' esaminati';
+    const root=$('historyResults');clear(root);
+    const list=node('div','run-grid');
+    for(const p of selected.providers||[]){
+      const item=node('div','history-item'),info=node('div');info.append(node('h3','',p.provider),node('p','',num.format(p.count)+' righe · '+(p.message||'Nessuna nota')));
+      const tag=spanTag(p.status);item.append(info,tag);list.append(item);
+    }
+    root.append(list);
+    const button=node('button','btn-main','Apri le slot di questa acquisizione →');button.style.marginTop='20px';
+    button.onclick=async()=>{
+      button.disabled=true;button.textContent='Caricamento…';
+      try{const response=await fetch('./data/'+selected.path,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+        const snapshot=await response.json();if(!Array.isArray(snapshot.providers))throw new Error('Formato snapshot non valido');
+        state.snapshot=snapshot;state.page=0;state.provider='';state.term='';state.quality='';$('gameSearch').value='';$('qualityFilter').value='';
+        view('games');
+        $('gamesCount').title='Dati storici';
+      }catch(err){window.alert('Non riesco ad aprire lo snapshot: '+err.message)}finally{button.disabled=false;button.textContent='Apri le slot di questa acquisizione →'}
+    };
+    root.append(button);
+  }
+  function renderContributions(){
+    const container=$('contributionsList');clear(container);
+    const items=state.contributions.items||[];
+    if(!items.length){container.append(node('div','empty','Nessuna regola confermata e caricata. Non verranno attribuite percentuali inventate ai giochi.'));return;}
+    const table=node('div','table-wrap'),grid=node('table');const thead=node('thead'),hr=node('tr');
+    ['Provider / categoria','Contributo','Bonus','Validità','Fonte'].forEach(c=>hr.append(node('th','',c)));thead.append(hr);grid.append(thead);
+    const tbody=node('tbody');for(const item of items){const tr=node('tr');
+      tr.append(node('td','',item.provider||item.category||'—'),node('td','',item.contribution_pct==null?'—':pct.format(item.contribution_pct)+'%'),node('td','',item.bonus||'—'),node('td','',item.validity||'—'));
+      const td=node('td'),url=text(item.source_url);
+      if(/^https:\/\//.test(url)){const a=node('a','','Apri fonte ↗');a.href=url;a.rel='noopener noreferrer';a.target='_blank';td.append(a)}else td.textContent='Fonte non verificata';tr.append(td);tbody.append(tr);
+    }grid.append(tbody);table.append(grid);container.append(table);
+  }
+  async function json(path, fallback){try{const response=await fetch('./data/'+path,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}catch(err){console.warn('Caricamento '+path,err);return fallback;}}
+  async function init(){
+    makeRepoLink();
+    document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.view));
+    $('showGames').onclick=()=>view('games');$('goHistory').onclick=()=>view('history');
+    $('menuToggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
+    $('providerFilter').onchange=e=>{state.provider=e.target.value;state.page=0;renderGames();};
+    $('gameSearch').oninput=e=>{state.term=e.target.value;state.page=0;renderGames();};
+    $('qualityFilter').onchange=e=>{state.quality=e.target.value;state.page=0;renderGames();};
+    $('csvExport').onclick=csvExport;
+    $('latestView').onclick=()=>{state.snapshot=null;state.page=0;state.provider='';state.quality='';state.term='';$('gameSearch').value='';$('qualityFilter').value='';renderGames();};
+    $('prevPage').onclick=()=>{state.page--;renderGames();};$('nextPage').onclick=()=>{state.page++;renderGames();};
+    $('runFilter').onchange=renderHistory;
+    const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]})]);
+    [state.latest,state.index,state.contributions]=data;
+    if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
+    if(!Array.isArray(state.index.runs))state.index.runs=[];
+    renderOverview();renderContributions();
+    const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
+    const params=new URLSearchParams(location.search); if(['overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
+  }
+  init();
+})();

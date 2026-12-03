@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="dark" />
+  <title>Betflag RTP Lab · Archivio pubblico RTP</title>
+  <meta name="description" content="Archivio storico delle tabelle RTP pubbliche Betflag, con dati e verifiche tracciabili."/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Menu principale">
+      <div class="brand"><div class="brandmark">R<span>·</span></div><div><strong>RTP LAB</strong><small>BETFLAG · FREE EDITION</small></div></div>
+      <div class="navcaption">PANORAMICA</div>
+      <nav id="navigation">
+        <button class="nav active" data-view="overview"><span class="navicon">▥</span> Dashboard</button>
+        <button class="nav" data-view="games"><span class="navicon">▤</span> Archivio slot</button>
+        <button class="nav" data-view="history"><span class="navicon">◷</span> Storico acquisizioni</button>
+        <button class="nav" data-view="contributions"><span class="navicon">≡</span> Contributi bonus</button>
+        <button class="nav" data-view="guide"><span class="navicon">ⓘ</span> Guida e qualità</button>
+      </nav>
+      <div class="sidebottom"><div class="freepill"><span class="dotgreen"></span> Versione senza canone</div><small>Solo dati RTP pubblici.<br> Nessun accesso agli account di gioco.</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menuToggle" class="mobile-menu" aria-label="Apri menu">☰</button><span class="crumb">STRUMENTI</span><span class="slash">/</span><strong id="topCrumb">Dashboard</strong></div>
+        <div class="topbar-actions"><div class="status-pill" id="dataStatus"><span class="status-led"></span> In attesa dei dati</div><a class="action-outline" id="runAction" href="https://github.com/" target="_blank" rel="noopener noreferrer">Aggiorna via GitHub ↗</a></div>
+      </header>
+      <div class="content">
+        <section id="overview" class="view show">
+          <div class="heading"><div><div class="eyebrow">CONTROL CENTER / BETFLAG</div><h1>Panoramica RTP</h1><p>Un archivio trasparente delle tabelle pubblicate da Betflag, senza proiezioni sui prossimi giri.</p></div><button class="btn-main" id="showGames">Esplora slot <span>→</span></button></div>
+          <div id="alert" class="alert" role="status">La piattaforma è pronta. L'archivio si popolerà dopo la prima acquisizione reale verificata.</div>
+          <div class="stats">
+            <div class="stat"><div class="stat-head">PROVIDER ACQUISITI <span>◫</span></div><div class="stat-number" id="statProviders">—</div><div class="stat-note">con almeno una tabella salvata</div></div>
+            <div class="stat"><div class="stat-head">SLOT IN ARCHIVIO <span>▤</span></div><div class="stat-number" id="statGames">—</div><div class="stat-note">righe per tutti i provider</div></div>
+            <div class="stat"><div class="stat-head">ACQUISIZIONI <span>◷</span></div><div class="stat-number" id="statRuns">—</div><div class="stat-note">sessioni registrate nel cloud</div></div>
+            <div class="stat"><div class="stat-head">ULTIMO AGGIORNAMENTO <span>↻</span></div><div class="stat-number date" id="statLast">—</div><div class="stat-note" id="statLastNote">non ancora acquisito</div></div>
+          </div>
+          <div class="two-col">
+            <div class="panel"><div class="panel-head"><div><h2>Distribuzione per provider</h2><p>Numero di slot attualmente registrate</p></div><span class="subtle">Per quantità · non per rendimento</span></div><div id="providerBars" class="bars"><div class="empty">Nessun dato presente. Avvia il primo controllo dal workflow GitHub.</div></div></div>
+            <div class="panel"><div class="panel-head"><div><h2>Qualità dei dati</h2><p>Distinzione tra acquisizioni e verifiche</p></div></div><div id="qualityList" class="quality-list"><div class="empty">Non sono ancora disponibili verifiche.</div></div><div class="callout">Un RTP osservato alto o basso non predice gli esiti delle prossime giocate. Senza volumi puntati non possiamo nemmeno confrontare correttamente gli RTP aggregati.</div></div>
+          </div>
+          <div class="panel top-result"><div class="panel-head"><div><h2>Ultima attività</h2><p>Risultati dell'ultima acquisizione eseguita</p></div><button class="text-action" id="goHistory">Apri storico →</button></div><div id="recentActivity" class="empty">Nessuna acquisizione ancora eseguita.</div></div>
+        </section>
+        <section id="games" class="view">
+          <div class="heading"><div><div class="eyebrow">CATALOGO / SLOT</div><h1>Archivio giochi</h1><p>Cerca tutte le slot salvate e confronta i valori pubblicati dalla fonte.</p></div><div class="heading-actions"><button class="action-outline" id="latestView" hidden>Ultimi dati ↩</button><button class="btn-main" id="csvExport">Esporta CSV ↓</button></div></div>
+          <div class="panel table-panel"><div class="filters"><label><span>PROVIDER</span><select id="providerFilter"><option value="">Tutti i provider</option></select></label><label class="search-label"><span>CERCA SLOT</span><input id="gameSearch" type="search" autocomplete="off" placeholder="Nome del gioco…"/></label><label><span>QUALITÀ</span><select id="qualityFilter"><option value="">Tutti gli stati</option><option value="COUNT_VERIFIED">Conteggio verificato</option><option value="CAPTURED_UNVERIFIED">Righe da verificare</option><option value="DATE_UNVERIFIED">Date da verificare</option></select></label></div>
+            <div class="table-meta"><span id="gamesCount">0 risultati</span><span>Scostamento = RTP osservato − teorico (punti percentuali)</span></div>
+            <div class="table-wrap"><table><thead><tr><th>PROVIDER</th><th>NOME GIOCO</th><th>RTP OSSERVATO</th><th>RTP TEORICO</th><th>SCOSTAMENTO</th><th>PERIODO</th><th>STATO</th></tr></thead><tbody id="gamesBody"><tr><td class="tableempty" colspan="7">Nessun dato acquisito.</td></tr></tbody></table></div>
+            <div class="pager"><button id="prevPage">← Precedente</button><span id="pageLabel">Pagina 1 di 1</span><button id="nextPage">Successiva →</button></div>
+          </div>
+        </section>
+        <section id="history" class="view"><div class="heading"><div><div class="eyebrow">AUDIT / SNAPSHOT</div><h1>Storico acquisizioni</h1><p>Ogni raccolta è conservata separatamente: anche gli errori rimangono visibili.</p></div></div>
+          <div class="panel"><div class="filters history-controls"><label><span>ACQUISIZIONE</span><select id="runFilter"><option value="">Nessuna acquisizione</option></select></label><div id="runMeta" class="runmeta"></div></div><div id="historyResults"><div class="empty">Nessuna acquisizione registrata.</div></div></div>
+        </section>
+        <section id="contributions" class="view"><div class="heading"><div><div class="eyebrow">BONUS / REGOLE</div><h1>Contributi al rollover</h1><p>Le percentuali di contribuzione sono regole distinte dagli RTP dei giochi.</p></div></div><div class="panel"><div class="panel-head"><div><h2>Regole con fonte verificata</h2><p>Non sono generate dai valori RTP.</p></div></div><div id="contributionsList"><div class="empty">Nessuna regola confermata e caricata. Non verranno attribuite percentuali inventate ai giochi.</div></div><div class="callout">Le regole si aggiungono nel file cloud <code>data/contributions.json</code> con un link alla fonte pubblica verificata. Non pubblicare informazioni personali o sugli account.</div></div></section>
+        <section id="guide" class="view"><div class="heading"><div><div class="eyebrow">DOCUMENTAZIONE / V1 FREE</div><h1>Come funziona</h1><p>Trasparenza sui dati, sui limiti e sul funzionamento gratuito.</p></div></div><div class="guide-grid">
+          <div class="panel guide-card"><span class="step">01</span><h2>Raccolta dal sito pubblico</h2><p>Il workflow GitHub avvia un browser in cloud, prova a riconoscere categoria SLOT e tutti i provider nel menu e a leggere le tabelle complete. La compatibilità con Betflag richiede ancora un collaudo live.</p></div>
+          <div class="panel guide-card"><span class="step">02</span><h2>Archivio senza database a pagamento</h2><p>Ogni esecuzione registra un file JSON con data, intervallo, provider, righe e anomalie. I dati pubblici sono conservati nel repository GitHub e serviti da GitHub Pages.</p></div>
+          <div class="panel guide-card"><span class="step">03</span><h2>Privacy e hosting gratuito</h2><p>Questa versione è statica e pubblica: non ha un login privato. Conserva soltanto RTP pubblici, senza documenti, password di gioco o risultati di conti personali.</p></div>
+          <div class="panel guide-card"><span class="step">04</span><h2>Aggiornamento e limiti</h2><p>Per avviare una raccolta, apri GitHub Actions e seleziona il workflow. La pianificazione ricorrente è prevista ma disattivata finché il primo controllo reale non è validato. Le quote dei servizi gratuiti possono cambiare.</p></div>
+        </div><div class="panel legend"><h2>Significato degli stati</h2><div class="legend-list" id="legendList"></div><p class="footnote">Fonte prevista: <a href="https://info.betflag.it/info-giochi/return-to-player-rtp/" target="_blank" rel="noopener noreferrer">pagina pubblica Betflag RTP ↗</a>. Il sistema non aggira CAPTCHA, accessi vietati, limiti HTTP o credenziali.</p></div></section>
+      </div>
+      <footer class="footer"><span>Betflag RTP Lab · Free Edition</span><span>Statistiche descrittive · Nessuna previsione di vincita</span></footer>
+    </main>
+  </div>
+  <script defer src="./app.js"></script>
+</body>
+</html>
