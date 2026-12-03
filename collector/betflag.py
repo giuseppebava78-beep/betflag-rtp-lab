@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 import re
 import time
+import math
 from typing import Iterator
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
@@ -89,7 +90,8 @@ EMPTY_JS = r'''() => {
 }'''
 
 
-def percentage(value: str) -> float | None:
+def percentage(value: str, *, theoretical: bool = False) -> float | None:
+    """RTP osservato può superare il 100%; teorico è per definizione <=100%."""
     raw = str(value).strip().replace('%', '').replace('\u00a0', '').replace(' ', '')
     if ',' in raw:
         raw = raw.replace('.', '').replace(',', '.')
@@ -97,8 +99,11 @@ def percentage(value: str) -> float | None:
         num = float(raw)
     except (ValueError, TypeError):
         return None
-    # RTP in percentuale, plausibilmente tra 0 e 100. Valori anomali non entrano in archivio.
-    return round(num, 6) if 0 <= num <= 100 else None
+    if not math.isfinite(num) or num < 0:
+        return None
+    if theoretical and num > 100:
+        return None
+    return round(num, 6)
 
 
 def controls_frames(page):
@@ -311,7 +316,7 @@ def read_all_pages(frame, page, max_pages=250):
     valid=[]
     invalid=0
     for item in rows:
-        ob,th=percentage(item['observed']),percentage(item['theoretical'])
+        ob,th=percentage(item['observed']),percentage(item['theoretical'], theoretical=True)
         if ob is not None and th is not None and item['game'].strip():
             valid.append({**item,'observed_pct':ob,'theoretical_pct':th})
         else:
