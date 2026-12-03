@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import json
 import re
+import math
 import uuid
 
 OK = {"COUNT_VERIFIED", "CAPTURED_UNVERIFIED", "DATE_UNVERIFIED"}
@@ -54,7 +55,10 @@ def record_scan(base: Path, results: list[dict], meta: dict, collected_utc: str 
                 continue
             if not isinstance(obs, (int, float)) or not isinstance(theoretical, (int, float)):
                 continue
-            if not (0 <= obs <= 100 and 0 <= theoretical <= 100):
+            if not (math.isfinite(obs) and math.isfinite(theoretical)):
+                continue
+            # Lo storico RTP osservato può eccedere 100%; l'RTP teorico no.
+            if not (obs >= 0 and 0 <= theoretical <= 100):
                 continue
             clean.append({"game": game[:240], "observed_pct": round(float(obs), 6),
                           "theoretical_pct": round(float(theoretical), 6)})
