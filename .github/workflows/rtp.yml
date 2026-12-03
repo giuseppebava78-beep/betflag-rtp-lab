@@ -1,5 +1,11 @@
 name: Acquisizione RTP e pubblicazione sito
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rtp.yml'
+      - 'site/**'
+      - 'collector/**'
   workflow_dispatch:
     inputs:
       provider:
@@ -49,7 +55,7 @@ jobs:
         id: extraction
         continue-on-error: true
         env:
-          REQUESTED_PROVIDER: ${{ inputs.provider }}
+          REQUESTED_PROVIDER: ${{ github.event_name == 'push' && '3 OAKS' || inputs.provider }}
           REQUESTED_FROM: ${{ inputs.from_date }}
           REQUESTED_TO: ${{ inputs.to_date }}
         run: |
