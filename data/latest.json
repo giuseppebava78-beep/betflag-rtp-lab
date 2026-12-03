@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_success_utc": "2026-12-03T22:43:40.453Z",
+  "last_success_utc": "2026-12-03T22:44:31.251Z",
   "providers": {
     "AGS": {
       "provider": "AGS",
@@ -242,6 +242,177 @@
       ]
     }
   },
-  "daily_providers": {},
-  "unverified_providers": {}
+  "daily_providers": {
+    "AGS": {
+      "provider": "AGS",
+      "status": "CAPTURED_UNVERIFIED",
+      "window_type": "daily",
+      "date_from": "30/11/2026",
+      "date_to": "30/11/2026",
+      "source_url": "https://www.betflag.it/RtpTable.aspx",
+      "collected_utc": "2026-12-03T22:44:31.251Z",
+      "pages": 1,
+      "expected_rows": null,
+      "message": "Cattura Chrome: 31 righe visualizzate e 31 esportate per il solo 30/11/2026; nessuna paginazione rilevata, completezza non certificata dalla fonte",
+      "rows": [
+        {
+          "game": "3x Ultra Diamond",
+          "observed_pct": 118.43,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Bao Bao Express Jade",
+          "observed_pct": 75.54,
+          "theoretical_pct": 94.48
+        },
+        {
+          "game": "Blazing Luck",
+          "observed_pct": 127.74,
+          "theoretical_pct": 94.16
+        },
+        {
+          "game": "Boo Bucks Bonus Wheel",
+          "observed_pct": 77.76,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Cash Cow Bonus Wheel",
+          "observed_pct": 0,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Cash Jolt Ranchero Dinero",
+          "observed_pct": 125.25,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Count Cashula's Castle of Riches",
+          "observed_pct": 58.92,
+          "theoretical_pct": 94.05
+        },
+        {
+          "game": "Dragon Diamond",
+          "observed_pct": 100.76,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Dragon Tao",
+          "observed_pct": 9.3,
+          "theoretical_pct": 94.12
+        },
+        {
+          "game": "Flamenco Stacks",
+          "observed_pct": 23.81,
+          "theoretical_pct": 95.99
+        },
+        {
+          "game": "Goddess Treasures",
+          "observed_pct": 122.2,
+          "theoretical_pct": 95.98
+        },
+        {
+          "game": "Gold Inferno",
+          "observed_pct": 90.77,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Gold Inferno Wild Stacks",
+          "observed_pct": 89.45,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Gold Nudge",
+          "observed_pct": 17.53,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Golden Ram",
+          "observed_pct": 89.29,
+          "theoretical_pct": 95.95
+        },
+        {
+          "game": "Golden Wins Deluxe",
+          "observed_pct": 86.17,
+          "theoretical_pct": 95.98
+        },
+        {
+          "game": "Grand Diamond",
+          "observed_pct": 89.11,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Hearts and Horns",
+          "observed_pct": 70.86,
+          "theoretical_pct": 95.34
+        },
+        {
+          "game": "Imperial Luck",
+          "observed_pct": 101.16,
+          "theoretical_pct": 96.07
+        },
+        {
+          "game": "Jade Wins Deluxe",
+          "observed_pct": 64.73,
+          "theoretical_pct": 93.99
+        },
+        {
+          "game": "Mega Crown",
+          "observed_pct": 65.25,
+          "theoretical_pct": 94.17
+        },
+        {
+          "game": "Mega Crown Candy Cane",
+          "observed_pct": 102.06,
+          "theoretical_pct": 94.17
+        },
+        {
+          "game": "Mega Diamond",
+          "observed_pct": 12.27,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Money Stacks",
+          "observed_pct": 28.81,
+          "theoretical_pct": 94.13
+        },
+        {
+          "game": "Phoenix Xing",
+          "observed_pct": 218.18,
+          "theoretical_pct": 94.12
+        },
+        {
+          "game": "Pirate Plunder",
+          "observed_pct": 53.03,
+          "theoretical_pct": 94.07
+        },
+        {
+          "game": "Rakin Bacon Jackpots Bonus Board",
+          "observed_pct": 102.09,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Red Silk",
+          "observed_pct": 69.7,
+          "theoretical_pct": 96.11
+        },
+        {
+          "game": "Riches of the Pharaoh",
+          "observed_pct": 295,
+          "theoretical_pct": 94.14
+        },
+        {
+          "game": "Shou Hu Shen",
+          "observed_pct": 98.74,
+          "theoretical_pct": 95.89
+        },
+        {
+          "game": "Wild Money Bonus Wheel",
+          "observed_pct": 79.24,
+          "theoretical_pct": 94
+        }
+      ]
+    }
+  },
+  "unverified_providers": {},
+  "last_daily_success_utc": "2026-12-03T22:44:31.251Z"
 }
