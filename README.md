@@ -24,16 +24,15 @@
 
 ## Frequenza e aggiornamenti
 
-La raccolta periodica è **volutamente disattivata finché il primo test live non è validato**, per evitare richieste automatiche non controllate. Dopo la verifica, per attivare una cadenza settimanale modifica `.github/workflows/rtp.yml` rimuovendo `#` da:
+La raccolta **giornaliera** è configurata in `.github/workflows/rtp.yml`, alle **07:17 UTC** (08:17 in Italia con ora solare; 09:17 con ora legale). Gli orari di GitHub Actions sono *best effort*: possono subire ritardi o singole esecuzioni saltate.
 
-```yaml
-  # schedule:
-  #   - cron: '17 6 * * 1'
-```
+- **Esecuzioni automatiche:** senza parametro provider, il programma legge dal menu Betflag l'elenco completo dei provider disponibili, poi seleziona ciascuno e raccoglie tutte le righe che riesce a verificare nell'intervallo esposto dal sito. Non assume un numero fisso di slot. Per prudenza impone un limite di sicurezza di 250 pagine per provider e marca come incompleti i risultati che non è riuscito a convalidare.
+- **Test manuale iniziale:** da Actions → *Acquisizione RTP e pubblicazione sito* → *Run workflow*, il parametro predefinito è *3 OAKS*; questo permette di confrontare le righe e le date con l'interfaccia ufficiale. Per provare manualmente tutti i provider bisogna svuotare il campo provider.
+- **Salvataggio:** ogni esecuzione produce `data/snapshots/`, aggiorna `data/index.json` e mantiene in `data/latest.json` gli ultimi risultati utilizzabili per provider. Un errore non cancella l'ultimo snapshot valido. La dashboard indica gli errori e i dati non verificati.
+- **Pubblicazione:** per vedere il sito apri Settings → Pages → Build and deployment → Source = GitHub Actions. L'indirizzo, una volta pubblicato, sarà `https://giuseppebava78-beep.github.io/betflag-rtp-lab/`.
+- **Limitazione sostanziale:** al 3 dicembre 2026 la prima prova cloud NON ha dimostrato la riuscita della lettura della tabella Betflag. Il problema iniziale era la compatibilità Ubuntu 26.04 / Playwright; il workflow è stato corretto in Ubuntu 24.04, ma il recupero dei dati dal sito va ancora collaudato. Non è lecito affermare che tutti i provider vengano aggiornati finché i log e i conteggi non lo dimostrano.
 
-La schedulazione di GitHub Actions è best effort, può subire ritardi o non essere eseguita; i limiti di servizio gratuito possono cambiare. L'app non si basa su uptime server 24/7.
-
-**Importante:** il workflow attuale usa `provider: '3 OAKS'` come default del pulsante manuale; per le scansioni pianificate, modificare il parametro predefinito o la logica di ingresso per includere tutti i provider, solo dopo il collaudo.
+Le tabelle disponibili per circa tre mesi sono **finestre aggregate**: uno snapshot giornaliero dello stesso intervallo mobile non equivale all'RTP delle sole 24 ore. Gli snapshot successivi consentono confronti nel tempo, ma non ricostruiscono automaticamente periodi più vecchi non disponibili dal sito. Nessun RTP osservato garantisce vincite future.
 
 ## Dati e dashboard
 
