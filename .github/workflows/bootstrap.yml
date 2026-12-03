@@ -1,0 +1,43 @@
+name: Installazione sorgenti Betflag RTP Lab
+on:
+  push:
+    paths:
+      - 'bundle.xz.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Espandi pacchetto sorgente verificato
+        run: |
+          python - <<'PY'
+          import base64, io, lzma, tarfile
+          from pathlib import Path
+          path = Path('bundle.xz.b64')
+          payload = lzma.decompress(base64.b64decode(path.read_text().strip()))
+          with tarfile.open(fileobj=io.BytesIO(payload), mode='r:') as tar:
+              for item in tar.getmembers():
+                  parts = Path(item.name).parts
+                  if item.name.startswith('/') or '..' in parts or not item.isfile():
+                      raise SystemExit('Archivio non valido: ' + item.name)
+              tar.extractall('.', filter='data')
+          print('Sorgenti estratti dal pacchetto')
+          PY
+      - name: Test dell'archivio
+        run: |
+          python -m pip install -q pytest
+          python -m pytest -q
+      - name: Pubblica i file sorgente nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm bundle.xz.b64
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Installazione Betflag RTP Lab Free Edition"
+            git push
+          fi
