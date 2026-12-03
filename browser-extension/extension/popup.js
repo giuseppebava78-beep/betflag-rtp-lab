@@ -28,7 +28,8 @@ function render(run){
   $('pause').disabled=!running;
   $('resume').disabled=run?.state!=='paused';
   $('stop').disabled=!running&&run?.state!=='paused';
-  $('export').disabled=!run?.captures?.length;
+  // Export diagnostics also for failed batches with zero captures.
+  $('export').disabled=!run;
   if(!run){$('details').textContent='0 / 0';$('bar').style.width='0%';return;}
   const done=run.index||0,total=run.queue?.length||0;
   $('bar').style.width=(total?Math.round(done/total*100):0)+'%';
@@ -70,15 +71,17 @@ $('resume').onclick=async()=>{try{await call({type:'RESUME'});await update();}ca
 $('stop').onclick=async()=>{try{await call({type:'STOP'});await update();}catch(e){showMessage(e.message,true);}};
 $('export').onclick=async()=>{
   const run=currentRun;
-  if(!run?.captures?.length){showMessage('Non ci sono acquisizioni esportabili.',true);return;}
+  if(!run){showMessage('Nessuna raccolta avviata.',true);return;}
   const output={schema_version:2,kind:'BATCH',started_at_utc:run.started_at_utc,
     exported_at_utc:new Date().toISOString(),mode:run.mode,items_expected:run.queue.length,
     items_captured:run.captures.length,run_state:run.state,
+    diagnostic:{phase:run.phase,message:run.message,lastEvidence:run.lastEvidence||null,
+      next_task:run.queue?.[run.index]||null},
     captures:run.captures};
   const blob=new Blob([JSON.stringify(output,null,2)],{type:'application/json;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='betflag-rtp-batch-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);
-  showMessage('JSON salvato. Puoi allegarlo in chat per importarlo nel tuo sito.');
+  showMessage('JSON esportato. Se il lotto non ha acquisizioni, contiene la diagnostica per capire il blocco.');
 };
 void readPage();void update();setInterval(()=>{void update();},1500);
