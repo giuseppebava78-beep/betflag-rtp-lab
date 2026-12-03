@@ -2,6 +2,24 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261203T224340Z-browser-ags-1037",
+      "collected_utc": "2026-12-03T22:43:40.453Z",
+      "path": "snapshots/20261203T224340Z-browser-ags-1037.json",
+      "ok": 1,
+      "total": 1,
+      "providers": [
+        {
+          "provider": "AGS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "02/09/2026",
+          "date_to": "30/11/2026",
+          "count": 45,
+          "message": "Cattura Chrome: 45 righe su 45 rilevate, nessuna paginazione vista; totale non certificato dalla fonte"
+        }
+      ]
+    },
+    {
       "run_id": "20261203T224256Z-82e500",
       "collected_utc": "2026-12-03T22:42:56+00:00",
       "path": "snapshots/20261203T224256Z-82e500.json",
