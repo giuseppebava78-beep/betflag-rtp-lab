@@ -1,0 +1,76 @@
+BETFLAG RTP CAPTURE V2 — RACCOLTA A LOTTI DA CHROME
+Versione sperimentale 0.2.0 · 3 dicembre 2026
+
+SCOPO
+Legge in sequenza le tabelle RTP pubbliche di Betflag attraverso il normale browser,
+selezionando provider, date e pulsante FILTRA. Conserva uno snapshot per OGNI
+combinazione di provider e periodo, incluse percentuali RTP osservate >100%.
+Non predice i risultati delle slot. Non è stato collaudato dal vivo sulla navigazione
+in serie di Betflag: le prove sono state eseguite su moduli ASP.NET simulati.
+
+INSTALLAZIONE / AGGIORNAMENTO SU CHROME
+1. Estrai questo ZIP in una piccola cartella (pochi KB di codice).
+2. Apri chrome://extensions e abilita Modalità sviluppatore.
+3. Se avevi installato la V1 diagnostica, disabilitala o rimuovila per non confonderti.
+4. Premi Carica estensione non pacchettizzata e scegli la cartella "extension".
+   Se vuoi aggiornare un'installazione V2 già presente, sostituisci i file e premi
+   il pulsante Ricarica nella scheda dell'estensione.
+5. Apri direttamente https://www.betflag.it/RtpTable.aspx con Chrome.
+6. Seleziona categoria SLOT e un provider, per esempio 3 OAKS.
+7. Apri l'estensione dalla barra di Chrome.
+
+PRIMA PROVA CONSIGLIATA
+- Modalità: RTP di singoli giorni.
+- Data AL: 30/11/2026. La data DAL sarà automaticamente uguale.
+- Provider da acquisire: 3 provider (test) [parte da quello selezionato].
+- Giorni: 1 giorno (test).
+- Clicca "Avvia raccolta", mantieni APERTA la scheda Betflag e Chrome.
+- Puoi CHIUDERE il popup: l'avanzamento è mantenuto localmente e può riprendere
+  dopo la navigazione o un riavvio del service worker dell'estensione.
+- Se l'estensione si sospende, controlla il messaggio. Puoi usare Riprendi dopo
+  aver corretto un problema temporaneo, oppure Interrompi ed esportare il parziale.
+- Al termine premi "Esporta JSON" per ottenere UN file con tutti i risultati.
+- Allega qui in chat quel JSON e potrò verificare e importare le catture nel
+  repository GitHub del tuo Betflag RTP Lab.
+
+MODALITÀ
+- Singoli giorni: data finale e 1, 3 o 7 giorni verso il passato; per ciascun
+  giorno vengono applicate date DAL = AL, mai calcolate differenze di RTP.
+- Intervallo: imposta DAL e AL differenti; per ogni provider viene salvata una
+  singola fotografia dell'intervallo mobile. Non sono valori giornalieri.
+- Provider: selezionato, tre a partire da quello selezionato, 10 consecutivi, o
+  tutti i provider letti dal menu (81 nel test del 3 dicembre 2026).
+- Fino a 100 tabelle in una coda. Fra acquisizioni ci sono pause conservative.
+  Parti SEMPRE dal test da 3 provider, non da tutti gli 81.
+
+QUALITÀ E LIMITI
+- L'estensione opera soltanto sull'URL ufficiale www.betflag.it/RtpTable.aspx.
+- Un cambio del modulo o un postback ASP.NET può richiedere un adattamento.
+- Se il sito blocca la navigazione, richiede CAPTCHA, restituisce tabella vuota,
+  non conferma provider/date, mostra altre pagine o valori malformati, il lotto
+  si ferma/sospende. NON tenta di superare blocchi o restrizioni del sito.
+- Lo stato della sessione rimane in chrome.storage.local fino all'avvio di un
+  nuovo lotto; esporta prima di avviare altri lotti. Nessuna credenziale viene
+  letta o inserita nei dati. I nomi delle slot e gli RTP sono dati pubblici.
+- Non invia nulla automaticamente a GitHub e non usa token o password GitHub.
+- Chrome e il Mac devono restare accesi durante la scansione. Non esiste un
+  aggiornamento giornaliero a Mac spento; l'automazione cloud rimane bloccata
+  dal sito (HTTP 403) finché non troviamo un accesso autorizzato.
+- Il fatto che 31 righe compaiano in un giorno e 45 su 90 giorni non prova
+  che le 14 slot assenti non abbiano ricevuto giocate. Non inventare 0%.
+- Condizioni e limiti della fonte vanno rispettati.
+
+FILES
+extension/manifest.json         permessi minimi per scheda, storage e timer
+extension/page_task.js          lettura e interazione con la tabella pubblica
+extension/background.js         coda, stop/pause/ripresa, controlli qualità
+extension/popup.html / popup.js  controlli e export JSON
+/tests/                      test sintetici: NON sono dati reali di Betflag
+
+CONTROLLI EFFETTUATI
+- Test sintetico 3 provider consecutivi, una giornata, click FILTRA per ciascuno.
+- Test due giornate, stop su paginazione/duplicati, validazione date.
+- Test browser su form simile a quello individuato dalla diagnostica, compresi
+  RTP osservati 218,18%, 295%, 0%.
+- Il comportamento effettivo del sito dopo più ricaricamenti resta da verificare
+  con una prova reale di 3 provider effettuata dall'utente.

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Betflag RTP Capture V2</title>
+  <style>
+    :root{color-scheme:dark;font:13px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    *{box-sizing:border-box}body{width:390px;margin:0;padding:16px;background:#0a1322;color:#ecf4ff}
+    [hidden]{display:none!important}.small{font-size:11px;color:#90a7bf}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#73bff4}
+    h1{font-size:18px;margin:2px 0 4px;line-height:1.4}h2{font-size:12px;margin:14px 0 8px}
+    .panel{border:1px solid #2a435d;background:#112034;border-radius:12px;padding:12px;margin-top:12px}
+    label{display:grid;gap:5px;font-size:11px;color:#b9cddd;margin-bottom:9px}
+    input,select{width:100%;height:35px;background:#0b1524;color:#ebf3ff;border-radius:8px;border:1px solid #39536e;padding:0 10px;outline:none}
+    input:focus,select:focus{border-color:#72c1ee}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .gridbuttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+    button{background:#193149;border:1px solid #385777;border-radius:9px;padding:10px;color:#e5f2ff;cursor:pointer;font:600 12px system-ui}
+    button:hover{background:#254461}button.primary{background:#2179b9;border-color:#339bd2}
+    button:disabled{opacity:.42;cursor:not-allowed}.note{font-size:11px;color:#93acc3;margin:7px 0 0}
+    .danger{color:#f0a3ab}.warn{color:#f5c984}.ok{color:#83d6b1}
+    #status{font-size:12px;white-space:pre-wrap;min-height:44px;overflow-wrap:anywhere}
+    .meter{height:8px;border-radius:30px;background:#20354c;overflow:hidden;margin:12px 0 5px}
+    #bar{height:100%;width:0%;background:#53b3e6;transition:width .2s}
+    hr{border:0;border-top:1px solid #2a4259;margin:12px 0}
+    .footer{font-size:10px;color:#8098b1;margin-top:12px}
+    #details{line-height:1.65}
+  </style>
+</head>
+<body>
+  <div class="eyebrow">BETFLAG RTP LAB / ESTENSIONE</div>
+  <h1>Acquisizione automatica V2</h1>
+  <div class="small">Usa il browser già aperto su Betflag. Nessuna password, nessun invio automatico a servizi esterni.</div>
+
+  <div class="panel">
+    <h2>1. Impostazioni del lotto</h2>
+    <label>Modalità
+      <select id="mode"><option value="daily">RTP di singoli giorni</option><option value="range">Intervallo (un solo periodo)</option></select>
+    </label>
+    <div class="two">
+      <label id="fromBox">Dal <input id="from" type="date" required></label>
+      <label>Al <input id="to" type="date" required></label>
+    </div>
+    <div class="two">
+      <label>Provider da acquisire
+        <select id="providerCount">
+          <option value="3">3 provider (test)</option><option value="1">Solo selezionato</option>
+          <option value="10">10 provider consecutivi</option><option value="all">Tutti i provider</option>
+        </select>
+      </label>
+      <label id="daysBox">Giorni (a ritroso)
+        <select id="days"><option value="1">1 giorno (test)</option><option value="3">3 giorni</option><option value="7">7 giorni</option></select>
+      </label>
+    </div>
+    <div class="small" id="pageInfo">Apro i controlli della pagina Betflag…</div>
+    <div class="gridbuttons"><button id="refresh">Rileggi pagina</button><button id="start" class="primary">Avvia raccolta</button></div>
+    <p class="note">Parte dal provider attualmente selezionato. Con “Tutti” acquisisce l'intero menu. Massimo 100 tabelle per lotto, con pause tra richieste.</p>
+  </div>
+
+  <div class="panel">
+    <h2>2. Avanzamento e controllo</h2>
+    <div id="status" role="status">Nessuna raccolta avviata.</div>
+    <div class="meter"><div id="bar"></div></div>
+    <div class="small" id="details">0 / 0</div>
+    <div class="gridbuttons"><button id="pause" disabled>Sospendi</button><button id="resume" disabled>Riprendi</button><button id="stop" disabled>Interrompi</button><button id="export" disabled>Esporta JSON</button></div>
+    <p class="note">Se una tabella è vuota, diversa dal filtro richiesto o incompleta, il lotto si sospende invece di salvare dati falsi. Puoi riaprire questo popup per verificarne lo stato.</p>
+  </div>
+  <div class="footer">Solo RTP pubblici. Chrome e la scheda devono restare aperti; non aggiorna i dati a Mac spento. Gli RTP passati non predicono quelli futuri.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
