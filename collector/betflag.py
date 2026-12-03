@@ -14,6 +14,8 @@ from typing import Iterator
 from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
 
 SOURCES = (
+    # Identificato direttamente dalla diagnostica del browser dell'utente, 2026-12-03.
+    'https://www.betflag.it/RtpTable.aspx',
     'https://info.betflag.it/info-giochi/return-to-player-rtp/',
     'https://www.betflag.it/mobile/RtpTable.aspx',
 )
