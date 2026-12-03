@@ -40,8 +40,10 @@ def test_invalid_rows_not_published(tmp_path):
         {'game':'invalid','observed_pct':'foo','theoretical_pct':94.5}]}]
     record_scan(tmp_path,result,{},'2026-12-03T18:00:00+00:00')
     cur=json.loads((tmp_path/'latest.json').read_text())
-    assert len(cur['providers']['TEST']['rows'])==2
-    assert cur['providers']['TEST']['rows'][1]['observed_pct'] == 150
+    # Without verifiable dates this dataset belongs in unverified_providers,
+    # never in a daily or rolling-window bucket.
+    assert len(cur['unverified_providers']['TEST']['rows'])==2
+    assert cur['unverified_providers']['TEST']['rows'][1]['observed_pct'] == 150
 
 
 def test_invalid_duplicates(tmp_path):
