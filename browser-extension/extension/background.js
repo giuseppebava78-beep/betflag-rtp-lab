@@ -3,7 +3,7 @@ importScripts('page_task.js');
 
 // Collects only the public table and menu controls of the official RTP page.
 // No direct HTTP requests, account access, cookies, credentials, or bypasses.
-const RUN_KEY='rtpBatchV2';
+const RUN_KEY='rtpBatchV2'; // Keep V2 state when upgrading.
 const ALARM='rtpBatchV2Resume';
 const SITE=/^https:\/\/www\.betflag\.it\/RtpTable\.aspx(?:[?#]|$)/i;
 const MIN_PAUSE_MS=4500;
@@ -78,7 +78,10 @@ async function tick(){
     if(tab.status==='loading'){await schedule(2500);return;}
     const task=run.queue[run.index];
     if(!task){await pause(run,'Coda non valida');return;}
-    if(now()-run.phaseStartedAt>60000){await pause(run,'Tempo massimo superato per '+task.provider.label+' '+task.from+'. Controlla la pagina.');return;}
+    if(now()-run.phaseStartedAt>60000){
+      await pause(run,'Tempo massimo superato in fase '+run.phase+' per '+task.provider.label+' '+task.from+'. Esporta la diagnostica e controlla i filtri nella pagina.');
+      return;
+    }
     let res;
     try{
       if(run.phase==='category'){
@@ -123,8 +126,32 @@ async function tick(){
       }
       if(run.phase==='await-table'){
         res=await inspect(run.tabId,'capture',{value:task.provider.value,label:task.provider.label,from:task.from,to:task.to});
-        if(res.status==='PARTIAL_UNVERIFIED'){await pause(run,'Acquisizione parziale: paginazione, duplicati o dati illeggibili. Nessuna riga archiviata per questa voce.');return;}
-        if(res.status!=='CAPTURED_UNVERIFIED') {await schedule(2500);return;}
+        run.lastEvidence={at_utc:new Date().toISOString(),step:run.index,phase:run.phase,status:res.status,
+          expected:{provider:task.provider.label,provider_value:task.provider.value,from:task.from,to:task.to},
+          actual:{provider:res.provider||null,provider_value:res.provider_value||null,
+            from:res.date_from||null,to:res.date_to||null,category:res.category||null,
+            row_count:res.count??null}};
+        if(res.status==='PARTIAL_UNVERIFIED'){
+          await pause(run,'Acquisizione parziale: paginazione, duplicati o dati illeggibili. Nessuna riga archiviata. Esporta la diagnostica.');return;
+        }
+        if(res.status==='FILTER_MISMATCH'){
+          const actual=run.lastEvidence.actual;
+          const reported=(actual.provider||'provider sconosciuto')+' · '+(actual.from||'?')+' → '+(actual.to||'?');
+          const retryKey=sampleKey(task);
+          if(run.retryKey!==retryKey){
+            run.retryKey=retryKey;
+            run.message='FILTRA non ha mantenuto il periodo richiesto. Pagina attuale: '+reported+'. Un secondo tentativo controllato.';
+            await advance(run,'category',8000);return;
+          }
+          await pause(run,'Betflag non applica il filtro richiesto ('+task.from+' → '+task.to+'). La pagina mostra '+reported+'. Non ho salvato dati non corrispondenti. Esporta JSON diagnostico.');
+          return;
+        }
+        if(res.status!=='CAPTURED_UNVERIFIED'){
+          if(now()-run.phaseStartedAt>14000){
+            await pause(run,'Dopo FILTRA non compare una tabella leggibile ('+res.status+'). Esporta il JSON diagnostico.');return;
+          }
+          await schedule(2500);return;
+        }
         const problem=validForCapture(res,task);
         if(problem){await pause(run,problem);return;}
         const {providers:ignored,...compact}=res;
@@ -134,6 +161,9 @@ async function tick(){
         compact.key=sampleKey(task);
         if(!run.captures.some(x=>x.key===compact.key))run.captures.push(compact);
         run.index++;
+        run.retryKey=null;
+        run.lastEvidence={at_utc:new Date().toISOString(),step:run.index-1,status:'CAPTURED_UNVERIFIED',
+          actual:{provider:compact.provider,from:compact.date_from,to:compact.date_to,row_count:compact.count}};
         run.message=`Acquisiti ${compact.count} giochi da ${compact.provider} (${compact.date_from}–${compact.date_to}).`;
         if(run.index>=run.queue.length){run.state='complete';run.phase='done';run.nextDue=null;await saveRun(run);await chrome.alarms.clear(ALARM);return;}
         run.phase='category';run.phaseStartedAt=now();run.nextDue=now()+MIN_PAUSE_MS;
@@ -179,7 +209,8 @@ async function startBatch(message){
     started_at_utc:new Date().toISOString(),tabId:tab.id,tabUrl:tab.url,mode,
     from,to,days,requested_providers:providers.map(p=>({value:p.value,label:p.label})),
     queue,index:0,captures:[],state:'running',phase:'category',phaseStartedAt:now(),
-    nextDue:now()+500,message:'Avvio raccolta in sequenza, nessun accesso ai conti di gioco.'};
+    nextDue:now()+500,retryKey:null,lastEvidence:null,
+    message:'Avvio raccolta in sequenza, nessun accesso ai conti di gioco.'};
   await saveRun(run);await schedule(500);return {total:queue.length,providers:providers.length,days};
 }
 chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
@@ -198,7 +229,8 @@ chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
     }
     if(message?.type==='RESUME'){
       const run=await getRun();if(!run||run.state!=='paused')throw new Error('Nessuna raccolta sospesa da riprendere.');
-      run.state='running';run.phaseStartedAt=now();run.nextDue=now()+400;
+      run.state='running';run.phase='category';run.retryKey=null;
+      run.phaseStartedAt=now();run.nextDue=now()+400;
       await saveRun(run);await schedule(400);return {ok:true};
     }
     if(message?.type==='STOP'){
