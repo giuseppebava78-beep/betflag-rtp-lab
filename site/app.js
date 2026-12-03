@@ -10,8 +10,8 @@
     REVIEW_PAGINATION: ['Acquisizione incompleta', 'Paginazione o righe problematiche, non considerare completa.', 'bad'],
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
-  const state = { latest: {providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
-                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'' };
+  const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
+                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'rolling' };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const text = (value) => String(value ?? '');
@@ -19,7 +19,11 @@
   function clear(e){ e.replaceChildren(); }
   function dt(t){ if (!t) return '—'; const d=new Date(t);return Number.isNaN(d.getTime()) ? String(t) : d.toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'}); }
   function spanTag(status){ const [label,,variant] = STATUS[status] || [status||'Sconosciuto','','neutral']; return node('span','tag'+(variant?' '+variant:''),label); }
-  function allProviders(){ return Object.values(state.snapshot ? Object.fromEntries((state.snapshot.providers||[]).map(p=>[p.provider,p])) : state.latest.providers||{}); }
+  function allProviders(){
+    if(state.snapshot) return state.snapshot.providers || [];
+    const key=state.archiveMode === 'daily' ? 'daily_providers' : 'providers';
+    return Object.values(state.latest[key]||{});
+  }
   function rowsAll(){ return allProviders().flatMap(p=> (p.rows||[]).map(r=>({ ...r,provider:p.provider, status:p.status, from:p.date_from, to:p.date_to,source_url:p.source_url}))); }
   function view(id){
     state.view=id;
@@ -105,7 +109,7 @@
     $('latestView').hidden=!state.snapshot;
     populateProviders();
     const rows=currentRows(), total=Math.max(1,Math.ceil(rows.length/state.pageSize));state.page=Math.max(0,Math.min(state.page,total-1));
-    $('gamesCount').textContent=num.format(rows.length)+' righe'+(state.snapshot ? ' · snapshot storico '+dt(state.snapshot.collected_utc) : ' · ultimi dati disponibili');
+    $('gamesCount').textContent=num.format(rows.length)+' righe'+(state.snapshot ? ' · snapshot storico '+dt(state.snapshot.collected_utc) : (state.archiveMode === 'daily' ? ' · ultimi RTP giornalieri' : ' · ultime finestre mobili'));
     const tbody=$('gamesBody');clear(tbody);
     if(!rows.length){const tr=node('tr'),td=node('td','tableempty','Nessuna slot corrisponde ai filtri o nessuna acquisizione disponibile.');td.colSpan=7;tr.append(td);tbody.append(tr)}
     for(const r of rows.slice(state.page*state.pageSize,(state.page+1)*state.pageSize)){
@@ -136,7 +140,12 @@
   async function renderHistory(){
     const select=$('runFilter');const current=select.value;clear(select);
     if(!state.index.runs?.length){const opt=node('option','','Nessuna acquisizione');opt.value='';select.append(opt);$('runMeta').textContent='';clear($('historyResults'));$('historyResults').append(node('div','empty','Nessuna acquisizione registrata.'));return;}
-    for(const run of state.index.runs){const opt=node('option','',dt(run.collected_utc)+' · '+run.total+' provider');opt.value=run.run_id;select.append(opt);}
+    for(const run of state.index.runs){
+      const kind=run.providers?.[0]?.window_type;
+      const label=kind==='daily'?'giornaliero':kind==='range'?'finestra mobile':'intervallo da verificare';
+      const opt=node('option','',dt(run.collected_utc)+' · '+run.total+' provider · '+label);
+      opt.value=run.run_id;select.append(opt);
+    }
     if(state.index.runs.some(r=>r.run_id===current))select.value=current;
     const selected=state.index.runs.find(r=>r.run_id===select.value)||state.index.runs[0];
     $('runMeta').textContent=num.format(selected.ok)+' provider con righe salvate su '+num.format(selected.total)+' esaminati';
@@ -177,6 +186,10 @@
     document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.view));
     $('showGames').onclick=()=>view('games');$('goHistory').onclick=()=>view('history');
     $('menuToggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
+    $('rangeMode').onchange=e=>{
+      state.archiveMode=e.target.value==='daily'?'daily':'rolling';
+      state.snapshot=null;state.provider='';state.page=0;renderGames();
+    };
     $('providerFilter').onchange=e=>{state.provider=e.target.value;state.page=0;renderGames();};
     $('gameSearch').oninput=e=>{state.term=e.target.value;state.page=0;renderGames();};
     $('qualityFilter').onchange=e=>{state.quality=e.target.value;state.page=0;renderGames();};
@@ -187,6 +200,7 @@
     const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]})]);
     [state.latest,state.index,state.contributions]=data;
     if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
+    if(!state.latest.daily_providers || typeof state.latest.daily_providers!=='object') state.latest.daily_providers={};
     if(!Array.isArray(state.index.runs))state.index.runs=[];
     renderOverview();renderContributions();
     const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
