@@ -2,6 +2,21 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261203T223538Z-browser-ags-1037",
+      "collected_utc": "2026-12-03T22:35:38.474Z",
+      "path": "snapshots/20261203T223538Z-browser-ags-1037.json",
+      "ok": 1,
+      "total": 1,
+      "providers": [
+        {
+          "provider": "AGS",
+          "status": "CAPTURED_UNVERIFIED",
+          "count": 45,
+          "message": "Cattura Chrome: 45 righe individuate e salvate, nessuna paginazione rilevata; totale non certificato da Betflag"
+        }
+      ]
+    },
+    {
       "run_id": "20261203T223404Z-a1dd3c",
       "collected_utc": "2026-12-03T22:34:04+00:00",
       "path": "snapshots/20261203T223404Z-a1dd3c.json",
