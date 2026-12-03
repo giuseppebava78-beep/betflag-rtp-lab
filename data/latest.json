@@ -240,5 +240,7 @@
         }
       ]
     }
-  }
+  },
+  "daily_providers": {},
+  "unverified_providers": {}
 }
