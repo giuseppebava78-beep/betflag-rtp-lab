@@ -57,12 +57,15 @@ function betflagPageTask(command) {
     const a=isoToLocale(command.from),b=isoToLocale(command.to);
     if (!a || !b || command.from > command.to) return {...basics,status:'INVALID_DATE'};
     const set=(el,v,iso) => {
-      const target = el.type === 'date' ? iso : v;
+      const target=el.type==='date'?iso:v;
+      // Datepicker widgets may commit their typed value on blur.
+      el.focus();
       const descriptor=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
       descriptor.set.call(el,target);
       el.dispatchEvent(new Event('input',{bubbles:true}));
       el.dispatchEvent(new Event('change',{bubbles:true}));
-      return el.value === target;
+      el.blur();
+      return el.value===target;
     };
     if (!set(from,a,command.from) || !set(to,b,command.to)) return {...basics,status:'DATE_REJECTED'};
     return {...basics,status:'CHANGED',date_from:from.value,date_to:to.value};
