@@ -53,6 +53,37 @@ async function readPage(){
 async function update(){
   try{const response=await call({type:'STATUS'});render(response.run);}catch(e){showMessage('Impossibile leggere lo stato: '+e.message,true);}
 }
+function saveJSON(data,prefix){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=prefix+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);
+}
+async function manualStatus(){
+  try{const x=await call({type:'MANUAL_STATUS'});$('manualInfo').textContent=(x.count||0)+' tabelle nel lotto assistito';}
+  catch(e){$('manualInfo').textContent=e.message;}
+}
+$('diagnose').onclick=async()=>{
+  try{const result=await call({type:'DIAGNOSE_ACTIVE'});saveJSON(result.diagnostic,'betflag-date-diagnostic');
+    showMessage('Diagnostica della pagina esportata. Inviami questo JSON per confrontare calendario e filtro.');}
+  catch(e){showMessage('Diagnostica: '+e.message,true);}
+};
+$('manualCapture').onclick=async()=>{
+  try{const r=await call({type:'CAPTURE_ASSISTED'});
+    showMessage('Salvata tabella visibile: '+r.saved.provider+' · '+r.saved.from+'–'+r.saved.to+' · '+r.saved.count+' giochi.');
+    await manualStatus();}
+  catch(e){showMessage('Cattura assistita rifiutata: '+e.message,true);}
+};
+$('manualExport').onclick=async()=>{
+  try{const r=await call({type:'EXPORT_ASSISTED'});saveJSON(r.batch,'betflag-rtp-assistito');
+    showMessage('Lotto assistito esportato. Inviami il JSON per verificarlo e importarlo su GitHub.');}
+  catch(e){showMessage('Esportazione assistita: '+e.message,true);}
+};
+$('manualReset').onclick=async()=>{
+  if(!window.confirm('Hai già esportato il lotto assistito? L’azzeramento elimina solo le catture locali assistite.'))return;
+  try{await call({type:'RESET_ASSISTED'});await manualStatus();showMessage('Lotto assistito azzerato.');}
+  catch(e){showMessage(e.message,true);}
+};
 $('mode').onchange=modeUI;
 $('to').onchange=()=>{if($('mode').value==='daily')$('from').value=$('to').value;};
 $('refresh').onclick=readPage;
@@ -84,4 +115,4 @@ $('export').onclick=async()=>{
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);
   showMessage('JSON esportato. Se il lotto non ha acquisizioni, contiene la diagnostica per capire il blocco.');
 };
-void readPage();void update();setInterval(()=>{void update();},1500);
+void readPage();void update();void manualStatus();setInterval(()=>{void update();},1500);
