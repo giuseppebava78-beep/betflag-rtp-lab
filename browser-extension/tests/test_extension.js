@@ -19,12 +19,15 @@ const chrome={
     get:async()=>({id:99,url:'https://www.betflag.it/RtpTable.aspx',status:'complete'}),
     onUpdated:{addListener:()=>{}}},
   runtime:{onMessage:{addListener:()=>{}},onStartup:{addListener:()=>{}}},
-  scripting:{executeScript:async({args:[cmd]})=>{
+  scripting:{executeScript:async({args,world})=>{
+    if(world==='MAIN')return [{result:{available:true,jquery:{version:'3.7.1',datepicker_method:true,inputs:[]}}}];
+    const [cmd]=args;
     steps.push(cmd.action);
     const basics=()=>({status:'OK',category,provider:providerName,provider_value:selected,
       date_from:from,date_to:to,providers:choices,page_epoch:pageEpoch});
     if(blocked)return [{result:{status:'NO_FORM'}}];
     if(cmd.action==='inspect')return [{result:basics()}];
+    if(cmd.action==='diagnose')return [{result:{...basics(),status:'DIAGNOSE',date_field_names_empty:true,date_fields:[{id:'dataDa',value:from},{id:'dataA',value:to}]}}];
     if(cmd.action==='category'){category='SLOT';return [{result:{status:'ALREADY'}}];}
     if(cmd.action==='provider'){selected=cmd.value;providerName=cmd.label;return [{result:{status:'CHANGED'}}];}
     if(cmd.action==='dates'){
@@ -113,5 +116,21 @@ async function tick(){
   assert.equal(r.lastEvidence.status,'DUPLICATE_PROVIDER_CONTENT');
   assert.equal(r.lastEvidence.actual.prior_provider,'3 OAKS');
   console.log('PASS: V2.2: identical table cannot be assigned to different providers');
+  // V2.3 manual-assisted capture never clicks FILTRA automatically.
+  mismatchOn=null;errorOn=null;freezeTableOn=null;
+  selected='1084';providerName='3 OAKS';renderedProvider='1084';from='30/11/2026';to='30/11/2026';
+  const diag=await vm.runInContext('currentDiagnostics()',sandbox);
+  assert.equal(diag.page.date_field_names_empty,true);
+  const c1=await vm.runInContext('assistedCapture()',sandbox);
+  assert.equal(c1.provider,'3 OAKS');
+  assert.equal(memory.rtpManualV23.captures.length,1);
+  selected='1037';providerName='AGS';renderedProvider='1084';
+  const stale=await vm.runInContext('assistedCapture()',sandbox).then(()=>false,()=>true);
+  assert(stale,'duplicate content across providers must be rejected');
+  renderedProvider='1037';
+  const c2=await vm.runInContext('assistedCapture()',sandbox);
+  assert.equal(c2.provider,'AGS');
+  assert.equal(memory.rtpManualV23.captures.length,2);
+  console.log('PASS: V2.3 assisted reading, date diagnostic and duplicate-provider rejection');
   console.log('PASS: 3 provider in sequenza, POST FILTRA per ciascuno, RTP >100, 2 giorni, pausa su dati parziali, validazione date');
 })().catch(err=>{console.error(err);process.exit(1)});
