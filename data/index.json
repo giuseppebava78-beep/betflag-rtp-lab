@@ -2,6 +2,105 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T065354Z-browser-10providers-daily-v24",
+      "collected_utc": "2026-12-04T06:53:54.651Z",
+      "path": "snapshots/20261204T065354Z-browser-10providers-daily-v24.json",
+      "ok": 10,
+      "total": 10,
+      "providers": [
+        {
+          "provider": "AMUSNET",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 233,
+          "message": "Cattura automatica Chrome V2.4: 233 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "APOLLO GAMES",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 16,
+          "message": "Cattura automatica Chrome V2.4: 16 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "AVIATRIX",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 1,
+          "message": "Cattura automatica Chrome V2.4: 1 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BETIXON",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 18,
+          "message": "Cattura automatica Chrome V2.4: 18 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BETSOFT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 21,
+          "message": "Cattura automatica Chrome V2.4: 21 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BF GAMES",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 7,
+          "message": "Cattura automatica Chrome V2.4: 7 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BIG TIME GAMING",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 26,
+          "message": "Cattura automatica Chrome V2.4: 26 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 178,
+          "message": "Cattura automatica Chrome V2.4: 178 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BOOMING",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 127,
+          "message": "Cattura automatica Chrome V2.4: 127 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        },
+        {
+          "provider": "BRAGG",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "30/11/2026",
+          "date_to": "30/11/2026",
+          "count": 17,
+          "message": "Cattura automatica Chrome V2.4: 17 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte."
+        }
+      ]
+    },
+    {
       "run_id": "20261204T065046Z-browser-ainsworth-160-daily-v24",
       "collected_utc": "2026-12-04T06:50:46.015Z",
       "path": "snapshots/20261204T065046Z-browser-ainsworth-160-daily-v24.json",
