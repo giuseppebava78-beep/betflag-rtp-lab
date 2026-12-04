@@ -2,6 +2,735 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T142305Z-browser-v25-part-00032",
+      "collected_utc": "2026-12-04T15:11:00.260Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00032.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "07/11/2026",
+          "date_to": "07/11/2026",
+          "count": 364,
+          "message": "Chrome V2.5.4: 364 RTP per 07/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "07/11/2026",
+          "date_to": "07/11/2026",
+          "count": 489,
+          "message": "Chrome V2.5.4: 489 RTP per 07/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 56,
+          "message": "Chrome V2.5.4: 56 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 175,
+          "message": "Chrome V2.5.4: 175 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 526,
+          "message": "Chrome V2.5.4: 526 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 84,
+          "message": "Chrome V2.5.4: 84 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 105,
+          "message": "Chrome V2.5.4: 105 RTP per 06/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00033",
+      "collected_utc": "2026-12-04T15:12:22.725Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00033.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 269,
+          "message": "Chrome V2.5.4: 269 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 369,
+          "message": "Chrome V2.5.4: 369 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "06/11/2026",
+          "date_to": "06/11/2026",
+          "count": 460,
+          "message": "Chrome V2.5.4: 460 RTP per 06/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 56,
+          "message": "Chrome V2.5.4: 56 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 162,
+          "message": "Chrome V2.5.4: 162 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 511,
+          "message": "Chrome V2.5.4: 511 RTP per 05/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00034",
+      "collected_utc": "2026-12-04T15:13:45.424Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00034.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 90,
+          "message": "Chrome V2.5.4: 90 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 104,
+          "message": "Chrome V2.5.4: 104 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 273,
+          "message": "Chrome V2.5.4: 273 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 379,
+          "message": "Chrome V2.5.4: 379 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "05/11/2026",
+          "date_to": "05/11/2026",
+          "count": 463,
+          "message": "Chrome V2.5.4: 463 RTP per 05/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 56,
+          "message": "Chrome V2.5.4: 56 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 166,
+          "message": "Chrome V2.5.4: 166 RTP per 04/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00035",
+      "collected_utc": "2026-12-04T15:15:07.816Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00035.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 497,
+          "message": "Chrome V2.5.4: 497 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 84,
+          "message": "Chrome V2.5.4: 84 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 92,
+          "message": "Chrome V2.5.4: 92 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 266,
+          "message": "Chrome V2.5.4: 266 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 381,
+          "message": "Chrome V2.5.4: 381 RTP per 04/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "04/11/2026",
+          "date_to": "04/11/2026",
+          "count": 434,
+          "message": "Chrome V2.5.4: 434 RTP per 04/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00036",
+      "collected_utc": "2026-12-04T15:16:30.150Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00036.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 56,
+          "message": "Chrome V2.5.4: 56 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 174,
+          "message": "Chrome V2.5.4: 174 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 544,
+          "message": "Chrome V2.5.4: 544 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 88,
+          "message": "Chrome V2.5.4: 88 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 114,
+          "message": "Chrome V2.5.4: 114 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 270,
+          "message": "Chrome V2.5.4: 270 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 03/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00037",
+      "collected_utc": "2026-12-04T15:17:52.826Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00037.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 394,
+          "message": "Chrome V2.5.4: 394 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "03/11/2026",
+          "date_to": "03/11/2026",
+          "count": 451,
+          "message": "Chrome V2.5.4: 451 RTP per 03/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 56,
+          "message": "Chrome V2.5.4: 56 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 177,
+          "message": "Chrome V2.5.4: 177 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 512,
+          "message": "Chrome V2.5.4: 512 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 86,
+          "message": "Chrome V2.5.4: 86 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 109,
+          "message": "Chrome V2.5.4: 109 RTP per 02/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00038",
+      "collected_utc": "2026-12-04T15:19:15.385Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00038.json",
+      "ok": 8,
+      "total": 8,
+      "providers": [
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 263,
+          "message": "Chrome V2.5.4: 263 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 410,
+          "message": "Chrome V2.5.4: 410 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/11/2026",
+          "date_to": "02/11/2026",
+          "count": 473,
+          "message": "Chrome V2.5.4: 473 RTP per 02/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 56,
+          "message": "Chrome V2.5.4: 56 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 168,
+          "message": "Chrome V2.5.4: 168 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 502,
+          "message": "Chrome V2.5.4: 502 RTP per 01/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T142305Z-browser-v25-part-00039",
+      "collected_utc": "2026-12-04T15:20:17.048Z",
+      "path": "snapshots/20261204T142305Z-browser-v25-part-00039.json",
+      "ok": 6,
+      "total": 6,
+      "providers": [
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 82,
+          "message": "Chrome V2.5.4: 82 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 101,
+          "message": "Chrome V2.5.4: 101 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 249,
+          "message": "Chrome V2.5.4: 249 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 21,
+          "message": "Chrome V2.5.4: 21 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 349,
+          "message": "Chrome V2.5.4: 349 RTP per 01/11/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/11/2026",
+          "date_to": "01/11/2026",
+          "count": 445,
+          "message": "Chrome V2.5.4: 445 RTP per 01/11/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T154009Z-browser-v25-part-00001",
+      "collected_utc": "2026-12-04T15:41:29.431Z",
+      "path": "snapshots/20261204T154009Z-browser-v25-part-00001.json",
+      "ok": 7,
+      "total": 7,
+      "providers": [
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 181,
+          "message": "Chrome V2.5.4: 181 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 22,
+          "message": "Chrome V2.5.4: 22 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 530,
+          "message": "Chrome V2.5.4: 530 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 89,
+          "message": "Chrome V2.5.4: 89 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 139,
+          "message": "Chrome V2.5.4: 139 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 235,
+          "message": "Chrome V2.5.4: 235 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 19,
+          "message": "Chrome V2.5.4: 19 RTP per 02/12/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
+      "run_id": "20261204T154009Z-browser-v25-part-00002",
+      "collected_utc": "2026-12-04T15:41:50.093Z",
+      "path": "snapshots/20261204T154009Z-browser-v25-part-00002.json",
+      "ok": 2,
+      "total": 2,
+      "providers": [
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 383,
+          "message": "Chrome V2.5.4: 383 RTP per 02/12/2026. Catalogo completo non certificato."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "02/12/2026",
+          "date_to": "02/12/2026",
+          "count": 469,
+          "message": "Chrome V2.5.4: 469 RTP per 02/12/2026. Catalogo completo non certificato."
+        }
+      ]
+    },
+    {
       "run_id": "20261204T142305Z-10priority-providers-daily-20261107-20261111-parts-00027-00031",
       "collected_utc": "2026-12-04T14:23:05.583Z",
       "path": "snapshots/20261204T142305Z-10priority-providers-daily-20261107-20261111-parts-00027-00031.json",
