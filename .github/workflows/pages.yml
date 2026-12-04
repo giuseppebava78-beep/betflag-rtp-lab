@@ -41,6 +41,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
+      - name: Attendi la propagazione dell'artefatto Pages
+        run: sleep 15
       - name: Pubblica
         id: deploy
         uses: actions/deploy-pages@v4
