@@ -2,6 +2,24 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T070000Z-1c7fc9",
+      "collected_utc": "2026-12-04T07:00:00+00:00",
+      "path": "snapshots/20261204T070000Z-1c7fc9.json",
+      "ok": 0,
+      "total": 1,
+      "providers": [
+        {
+          "provider": "3 OAKS",
+          "status": "ERROR",
+          "window_type": "unverified",
+          "date_from": null,
+          "date_to": null,
+          "count": 0,
+          "message": "RuntimeError: Nessuna pagina RTP pubblica riconosciuta. https://www.betflag.it/RtpTable.aspx: RuntimeError: Accesso limitato: HTTP 403, stop senza aggiramento"
+        }
+      ]
+    },
+    {
       "run_id": "20261204T065354Z-browser-10providers-daily-v24",
       "collected_utc": "2026-12-04T06:53:54.651Z",
       "path": "snapshots/20261204T065354Z-browser-10providers-daily-v24.json",
