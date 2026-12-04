@@ -48,7 +48,8 @@ async function pause(run,reason){
 }
 async function inspect(tabId,action,extra={}){
   const results=await chrome.scripting.executeScript({
-    target:{tabId,allFrames:true},func:betflagPageTask,args:[{action,...extra}]
+    target:{tabId,allFrames:true},world:action==='dates'?'MAIN':'ISOLATED',
+    func:betflagPageTask,args:[{action,...extra}]
   });
   const matches=(results||[]).map(r=>r.result).filter(r=>r&&r.status!=='WRONG_PAGE');
   const ready=matches.find(r=>r.status!=='NO_FORM');
@@ -205,7 +206,7 @@ async function tick(){
         const {providers:ignored,...compact}=res;
         compact.provider=task.provider.label;compact.provider_value=task.provider.value;
         compact.status='CAPTURED_UNVERIFIED';compact.window_type=task.from===task.to?'daily':'range';
-        compact.capture_origin='chrome_extension_v2_2_batch';
+        compact.capture_origin='chrome_extension_v2_4_batch';
         compact.key=sampleKey(task);
         if(!run.captures.some(x=>x.key===compact.key))run.captures.push(compact);
         run.index++;
@@ -259,6 +260,11 @@ async function currentDiagnostics(){
         }
         return {available:true,jquery,
           flatpickr_inputs:a.map(el=>Boolean(el?._flatpickr)),
+          flatpickr_mode:a.map(el=>el?._flatpickr?.config?.mode||null),
+          flatpickr_selection_count:a.map(el=>el?._flatpickr?.selectedDates?.length??null),
+          hidden_date_fields:['HiddenDataDa','HiddenDataA'].map(id=>({id,
+            present:Boolean(document.getElementById(id)),
+            populated:Boolean(document.getElementById(id)?.value)})),
           air_datepicker_inputs:a.map(el=>Boolean(el?.airDatepicker))};
       }});
     widgets=injected.map(x=>x.result).find(x=>x?.available)||widgets;
@@ -294,7 +300,7 @@ async function assistedCapture(){
   const {providers:ignored,...compact}=res;
   compact.status='CAPTURED_UNVERIFIED';
   compact.window_type=from===to?'daily':'range';
-  compact.capture_origin='chrome_extension_v2_3_assisted';
+  compact.capture_origin='chrome_extension_v2_4_assisted';
   compact.key=key;
   compact.captured_at_utc=new Date().toISOString();
   compact.capture_note='L’utente ha applicato FILTRA manualmente. Il contenuto visibile è stato letto senza attivare filtri automatici; completezza non certificata.';

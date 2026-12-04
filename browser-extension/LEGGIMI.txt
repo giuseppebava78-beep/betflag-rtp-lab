@@ -1,34 +1,24 @@
-BETFLAG RTP CAPTURE V2.3 — DIAGNOSTICA CALENDARIO E MODALITÀ ASSISTITA
+BETFLAG RTP CAPTURE V2.4
 
-NOVITÀ DEL 4 DICEMBRE 2026
-La V2.2 ha dimostrato che Betflag ripristina DAL/AL al filtro predefinito
-25/11/2026–02/12/2026 in almeno una prova automatica 3 OAKS.
-Non sappiamo ancora se accada anche quando l’utente imposta quelle date manualmente.
-Questa versione offre un test DIAGNOSTICO e un percorso di raccolta con
-FILTRA premuto dalla persona; NON dichiara risolta l'automazione completa.
+Il modulo Betflag usa Flatpickr con date readonly. La V2.4 usa l'API
+setDate del calendario nel contesto MAIN della pagina, quindi verifica
+che entrambi i campi DAL e AL riflettano le date richieste prima di FILTRA.
 
-INSTALLA
-1. Disabilita le estensioni V2.1 / V2.2 su chrome://extensions.
-2. Estrai lo ZIP e carica la cartella extension non pacchettizzata in Chrome.
-3. Apri SOLO la pagina pubblica https://www.betflag.it/RtpTable.aspx.
+INSTALLAZIONE
+Disabilita la precedente V2.3 in chrome://extensions, estrai lo ZIP,
+carica la nuova cartella extension. Apri https://www.betflag.it/RtpTable.aspx
+e seleziona SLOT e 3 OAKS.
 
-TEST DIAGNOSTICO SU 3 OAKS
-1. Non avviare il lotto automatico; lascia in pausa quello precedente.
-2. Sulla pagina Betflag seleziona SLOT e 3 OAKS.
-3. Imposta manualmente DAL=30/11/2026 e AL=30/11/2026 e premi FILTRA.
-4. Controlla se dopo il filtro compaiono davvero queste date.
-5. Apri V2.3 e premi "Esporta diagnostica calendario"; invia il JSON in chat.
-   Il file contiene ID, attributi e indizi sulla libreria calendario, NON credenziali,
-   cookie, valore dei campi nascosti né dati dell'account.
-6. Se le date sono corrette e la tabella è visibile, premi "Cattura tabella attuale".
-   Ripeti su altre pagine già filtrate manualmente. Poi "Esporta lotto assistito".
+PRIMO COLLAUDO
+Modalità giornaliera, data 30/11/2026, solo provider selezionato,
+un giorno. Avvia la raccolta; se termina esporta JSON e confronta i 57
+giochi con la cattura manuale. Se si blocca esporta il JSON diagnostico.
+Non avviare subito 81 provider.
 
-SICUREZZA E QUALITÀ
-L'automazione a più provider resta SPERIMENTALE: non lanciare tutti gli 81 provider.
-Il lotto V2.1 della stessa giornata aveva associato la stessa tabella a tre provider;
-quella acquisizione NON è affidabile, non deve essere importata in archivio.
-La cattura assistita rifiuta date impossibili, righe con RTP invalidi, paginazione,
-duplicati e contenuti esattamente ripetuti sotto provider diversi.
-Non è garantita la completezza se la fonte non espone un conteggio verificabile.
-I dati estratti non predicono risultati futuri. L'estensione non invia automaticamente
-a GitHub e non usa credenziali; Chrome deve restare aperto per l'automazione.
+RIMANGONO ATTIVI
+Controlli sui duplicati tra provider, periodo reale e pagina, dati
+parziali, RTP teorico, zero e RTP osservati sopra il 100%.
+La modalità assistita permette di leggere una tabella dopo FILTRA manuale.
+Il sito non è stato collaudato dal vivo con questa versione: test sintetici.
+Non vengono eseguite richieste dirette al sito né inviate credenziali.
+L'automazione con il Mac spento non è disponibile.

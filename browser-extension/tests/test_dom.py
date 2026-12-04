@@ -24,6 +24,14 @@ with sync_playwright() as pw:
     assert 'if (false)' in test_source, 'Local test guard replacement failed'
     page.set_content(HTML)
     page.add_script_tag(content=test_source)
+    page.evaluate("""() => {
+      const a=document.getElementById('dataDa'), b=document.getElementById('dataA');
+      a.readOnly=true;b.readOnly=true;
+      const fmt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+      a._flatpickr={config:{mode:'range'},setDate:(values,fire)=>{
+        a.value=fmt(values[0]); b.value=fmt(values[1]);
+      }};
+    }""")
     call=lambda action,extra=None: page.evaluate('x=>betflagPageTask(x)', {'action':action,**(extra or {})})
     status=call('inspect')
     assert status['category']=='SLOT' and status['provider_value']=='1084' and len(status['providers'])==3

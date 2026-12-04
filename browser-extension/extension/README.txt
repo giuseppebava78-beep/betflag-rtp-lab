@@ -1,1 +1,1 @@
-Betflag RTP Capture V2.3. Leggi LEGGIMI.txt nella cartella superiore per il test su 3 OAKS e la diagnostica calendario.
+Betflag RTP Capture V2.4. Date impostate con Flatpickr nel contesto della pagina. Test iniziale: 3 OAKS, 30/11/2026, solo provider, 1 giorno. Cattura assistita disponibile; se fallisce Esporta JSON / Diagnostica.

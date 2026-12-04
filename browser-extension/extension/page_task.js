@@ -72,28 +72,43 @@ function betflagPageTask(command) {
     return {...basics,...changed};
   }
   if (action === 'dates') {
-    const isoToLocale=s => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
-      const [y,m,d]=s.split('-');
-      const parsed=new Date(`${y}-${m}-${d}T12:00:00Z`);
-      if (Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0,10)!==s) return null;
-      return `${d}/${m}/${y}`;
+    // Both Betflag controls are readonly Flatpickr fields; direct .value writes
+    // are not equivalent to a calendar selection.
+    // Execute this action in the page MAIN world to access _flatpickr.
+    const normalizeDate=s=>{const x=norm(s);if(/^\d{4}-\d{2}-\d{2}$/.test(x))return x;
+      const m=x.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:null;};
+    const isoValid=s=>{
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;
+      const d=new Date(s+'T12:00:00Z');
+      return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;
     };
-    const a=isoToLocale(command.from),b=isoToLocale(command.to);
-    if (!a || !b || command.from > command.to) return {...basics,status:'INVALID_DATE'};
-    const set=(el,v,iso) => {
-      const target=el.type==='date'?iso:v;
-      // Datepicker widgets may commit their typed value on blur.
-      el.focus();
-      const descriptor=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
-      descriptor.set.call(el,target);
-      el.dispatchEvent(new Event('input',{bubbles:true}));
-      el.dispatchEvent(new Event('change',{bubbles:true}));
-      el.blur();
-      return el.value===target;
-    };
-    if (!set(from,a,command.from) || !set(to,b,command.to)) return {...basics,status:'DATE_REJECTED'};
-    return {...basics,status:'CHANGED',date_from:from.value,date_to:to.value};
+    if(!isoValid(command.from)||!isoValid(command.to)||command.from>command.to)
+      return {...basics,status:'INVALID_DATE'};
+    const fp=from._flatpickr;
+    const fpTo=to._flatpickr;
+    if(!fp||typeof fp.setDate!=='function')
+      return {...basics,status:'CALENDAR_NOT_READY',reason:'Flatpickr non disponibile: nessuna modifica forzata.'};
+    const localDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+    const mode=String(fp.config?.mode||'single');
+    try{
+      if(mode==='range'){
+        fp.setDate([localDate(command.from),localDate(command.to)],true);
+      }else if(mode==='single' && fpTo && fpTo!==fp && typeof fpTo.setDate==='function'){
+        fp.setDate(localDate(command.from),true);
+        fpTo.setDate(localDate(command.to),true);
+      }else if(mode==='single' && command.from===command.to){
+        fp.setDate(localDate(command.from),true);
+      }else{
+        return {...basics,status:'UNSUPPORTED_DATEPICKER_MODE',reason:'Modalità Flatpickr '+mode+' senza due selettori verificati.'};
+      }
+    }catch(error){
+      return {...basics,status:'DATE_WIDGET_ERROR',reason:String(error?.message||error).slice(0,120)};
+    }
+    if(normalizeDate(from.value)!==command.from || normalizeDate(to.value)!==command.to)
+      return {...basics,status:'DATE_REJECTED',reason:'Il calendario non ha impostato entrambe le date.',
+        widget_mode:mode,date_from:from.value,date_to:to.value};
+    return {...basics,status:'CHANGED',date_from:from.value,date_to:to.value,
+      widget_mode:mode,widget_api:'flatpickr.setDate'};
   }
   if (action === 'submit') {
     const normalizeDate=s=>{ const x=norm(s);if(/^\d{4}-\d{2}-\d{2}$/.test(x))return x;

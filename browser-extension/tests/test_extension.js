@@ -11,7 +11,7 @@ let errorOn=null;
 let mismatchOn=null;
 let blocked=false;
 const choices=[{value:'1084',label:'3 OAKS'},{value:'1037',label:'AGS'},{value:'160',label:'AINSWORTH'}];
-let steps=[];
+let steps=[];let dateWorlds=[];
 const chrome={
   storage:{local:{get:async k=>({[k]:memory[k]}),set:async o=>Object.assign(memory,o)}},
   alarms:{create:async()=>{},clear:async()=>{},onAlarm:{addListener:()=>{}}},
@@ -20,9 +20,10 @@ const chrome={
     onUpdated:{addListener:()=>{}}},
   runtime:{onMessage:{addListener:()=>{}},onStartup:{addListener:()=>{}}},
   scripting:{executeScript:async({args,world})=>{
-    if(world==='MAIN')return [{result:{available:true,jquery:{version:'3.7.1',datepicker_method:true,inputs:[]}}}];
+    if(world==='MAIN' && !args)return [{result:{available:true,jquery:{version:'3.7.1',datepicker_method:true,inputs:[]}}}];
     const [cmd]=args;
     steps.push(cmd.action);
+    if(cmd.action==='dates')dateWorlds.push(world);
     const basics=()=>({status:'OK',category,provider:providerName,provider_value:selected,
       date_from:from,date_to:to,providers:choices,page_epoch:pageEpoch});
     if(blocked)return [{result:{status:'NO_FORM'}}];
@@ -77,6 +78,8 @@ async function tick(){
   // Every provider is captured after its own filter submission.
   assert.equal(steps.filter(s=>s==='submit').length,3);
   assert.equal(steps.filter(s=>s==='capture').length,3);
+  assert(dateWorlds.length>=3&&dateWorlds.every(x=>x==='MAIN'));
+
 
   // Changing one setting can create day-by-day tasks, with no false rows on failures.
   selected='1084';providerName='3 OAKS';steps=[];errorOn='1037';
