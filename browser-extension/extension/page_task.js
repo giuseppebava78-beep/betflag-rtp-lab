@@ -24,6 +24,30 @@ function betflagPageTask(command) {
     page_epoch:(typeof performance!=='undefined'?performance.timeOrigin:null)};
   const action = command?.action || 'inspect';
   if (action === 'inspect') return basics;
+  if (action === 'diagnose') {
+    const fields=[from,to].map(el=>({
+      id:el.id,name:el.name||'',type:el.type,readOnly:el.readOnly,
+      disabled:el.disabled,value:el.value,defaultValue:el.defaultValue,
+      classList:[...el.classList].slice(0,15),
+      dataset_keys:Object.keys(el.dataset).slice(0,20),
+      onchange_inline:Boolean(el.getAttribute('onchange')),
+      onblur_inline:Boolean(el.getAttribute('onblur')),
+      calendar_button_nearby:Boolean(el.parentElement?.querySelector('button,.ui-datepicker-trigger,.input-group-addon,.fa-calendar'))
+    }));
+    const host=from.form||filter.form;
+    const hiddenDateNames=host?[...host.querySelectorAll('input[type="hidden"]')]
+      .filter(el=>/date|data|period|from|to|giorn|intervall/i.test((el.name||'')+' '+(el.id||'')))
+      .slice(0,30).map(el=>({id:el.id,name:el.name})):[];
+    return {...basics,status:'DIAGNOSE',date_fields:fields,
+      date_field_names_empty:fields.every(x=>!x.name),
+      filter_type:filter.type,filter_has_inline_onclick:Boolean(filter.getAttribute('onclick')),
+      form_method:host?.method||null,form_id:host?.id||null,
+      form_has_inline_onsubmit:Boolean(host?.getAttribute('onsubmit')),
+      hidden_date_field_names:hiddenDateNames,
+      datepicker_elements:document.querySelectorAll('.datepicker,.ui-datepicker,.air-datepicker,.daterangepicker,.flatpickr-calendar').length,
+      table_rows:Math.max(0,...[...document.querySelectorAll('table')].map(t=>t.rows?.length||0))};
+  }
+
 
   function changeSelect(el, value) {
     if (![...el.options].some(o => o.value === value && !o.disabled)) {
