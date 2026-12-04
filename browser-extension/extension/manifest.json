@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Betflag RTP Capture - Batch V2.2",
-  "version": "0.2.2",
-  "description": "Acquisisce in sequenza le tabelle RTP pubbliche visibili dal browser. Con pausa, ripresa, controlli qualità ed esportazione JSON locale.",
+  "name": "Betflag RTP Capture - V2.3",
+  "version": "0.2.3",
+  "description": "Diagnostica il calendario RTP e acquisisce le tabelle pubbliche in modalità assistita; blocca filtri automatici non verificati.",
   "permissions": ["activeTab", "scripting", "storage", "tabs", "alarms"],
   "host_permissions": ["https://www.betflag.it/*"],
   "background": {"service_worker": "background.js"},
   "action": {
-    "default_title": "Betflag RTP Capture V2.2",
+    "default_title": "Betflag RTP Capture V2.3",
     "default_popup": "popup.html"
   }
 }
