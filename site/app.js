@@ -11,7 +11,7 @@
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
   const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
-                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'rolling', snapshotDay:'' };
+                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'' };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const text = (value) => String(value ?? '');
