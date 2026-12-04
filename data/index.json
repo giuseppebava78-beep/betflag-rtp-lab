@@ -2,6 +2,132 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T123503Z-campaign-81providers-daily-20261201-parts-00001-00002",
+      "collected_utc": "2026-12-04T12:35:03.363Z",
+      "path": "snapshots/20261204T123503Z-campaign-81providers-daily-20261201-parts-00001-00002.json",
+      "ok": 13,
+      "total": 13,
+      "providers": [
+        {
+          "provider": "AMUSNET",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 247,
+          "message": "Chrome V2.5.1: 247 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "APOLLO GAMES",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 18,
+          "message": "Chrome V2.5.1: 18 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "AVIATRIX",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 1,
+          "message": "Chrome V2.5.1: 1 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BETIXON",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 14,
+          "message": "Chrome V2.5.1: 14 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BETSOFT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 19,
+          "message": "Chrome V2.5.1: 19 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BF GAMES",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 16,
+          "message": "Chrome V2.5.1: 16 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BIG TIME GAMING",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 24,
+          "message": "Chrome V2.5.1: 24 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 193,
+          "message": "Chrome V2.5.1: 193 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BOOMING",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 135,
+          "message": "Chrome V2.5.1: 135 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BRAGG",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 24,
+          "message": "Chrome V2.5.1: 24 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "BRYOGAMES",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 4,
+          "message": "Chrome V2.5.1: 4 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "CAPECOD",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 130,
+          "message": "Chrome V2.5.1: 130 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        },
+        {
+          "provider": "CRISTALTEC",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "01/12/2026",
+          "date_to": "01/12/2026",
+          "count": 31,
+          "message": "Chrome V2.5.1: 31 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata."
+        }
+      ]
+    },
+    {
       "run_id": "20261204T120916Z-browser-3providers-20261125-20261201-range-v24",
       "collected_utc": "2026-12-04T12:09:16.925Z",
       "path": "snapshots/20261204T120916Z-browser-3providers-20261125-20261201-range-v24.json",

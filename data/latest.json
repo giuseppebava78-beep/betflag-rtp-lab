@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_success_utc": "2026-12-04T12:10:06.621Z",
+  "last_success_utc": "2026-12-04T12:39:46.272Z",
   "providers": {
     "AGS": {
       "provider": "AGS",
@@ -2880,1177 +2880,1247 @@
       "provider": "AMUSNET",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:54:11.039Z",
+      "collected_utc": "2026-12-04T12:36:11.013Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 233 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 247 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "10 Alebrijes Eternal",
-          "observed_pct": 105.56,
+          "observed_pct": 92.13,
           "theoretical_pct": 96.37
         },
         {
           "game": "10 Bulky Fruits",
-          "observed_pct": 105.02,
+          "observed_pct": 89.75,
           "theoretical_pct": 96.17
         },
         {
           "game": "10 Burning Heart",
-          "observed_pct": 94.4,
+          "observed_pct": 93.75,
           "theoretical_pct": 95.94
         },
         {
           "game": "10 Glossy Hot",
-          "observed_pct": 75.84,
+          "observed_pct": 83.71,
           "theoretical_pct": 96.07
         },
         {
           "game": "10 Power Hot",
-          "observed_pct": 70.82,
+          "observed_pct": 106.81,
           "theoretical_pct": 96.44
         },
         {
           "game": "10 Vampire Beast",
-          "observed_pct": 90.5,
+          "observed_pct": 88.43,
           "theoretical_pct": 96.15
         },
         {
           "game": "100 Art Of Gold",
-          "observed_pct": 56.28,
+          "observed_pct": 45.21,
+          "theoretical_pct": 96.01
+        },
+        {
+          "game": "100 Art of Gold Dice Edition",
+          "observed_pct": 5.76,
           "theoretical_pct": 96.01
         },
         {
           "game": "100 Bulky Dice Golden Coins Link",
-          "observed_pct": 87.17,
+          "observed_pct": 102.02,
           "theoretical_pct": 96.5
         },
         {
-          "game": "100 Bulky Fruits",
-          "observed_pct": 39.38,
+          "game": "100 Bulky Fruits Buy bonus",
+          "observed_pct": 83.28,
           "theoretical_pct": 96.45
         },
         {
           "game": "100 Bulky Fruits Golden Coins Link",
-          "observed_pct": 121.76,
+          "observed_pct": 77.72,
           "theoretical_pct": 96.5
         },
         {
           "game": "100 Burning Hot",
-          "observed_pct": 98.23,
+          "observed_pct": 112,
           "theoretical_pct": 95.89
         },
         {
-          "game": "100 Burning Hot Buy Bonus",
-          "observed_pct": 0,
-          "theoretical_pct": 96.45
-        },
-        {
           "game": "100 Cats",
-          "observed_pct": 65,
+          "observed_pct": 84.95,
           "theoretical_pct": 96.03
         },
         {
           "game": "100 Extra Crown",
-          "observed_pct": 61.17,
+          "observed_pct": 93.56,
           "theoretical_pct": 96.08
         },
         {
           "game": "100 Extra Crown - Buy Bonus",
-          "observed_pct": 94.26,
+          "observed_pct": 32.69,
           "theoretical_pct": 96.08
         },
         {
           "game": "100 Extra Crown 6 Reels",
-          "observed_pct": 69.13,
+          "observed_pct": 31.14,
           "theoretical_pct": 96
         },
         {
           "game": "100 Golden Coins",
-          "observed_pct": 82.24,
+          "observed_pct": 82.61,
           "theoretical_pct": 96.31
         },
         {
           "game": "100 Golden Coins Dice Edition",
-          "observed_pct": 84.9,
+          "observed_pct": 93.37,
           "theoretical_pct": 96.31
         },
         {
           "game": "100 Golden Coins: Reel Fishing",
-          "observed_pct": 95,
+          "observed_pct": 87.07,
           "theoretical_pct": 96.31
         },
         {
           "game": "100 Power Hot",
-          "observed_pct": 109.87,
+          "observed_pct": 91.14,
+          "theoretical_pct": 96.45
+        },
+        {
+          "game": "100 Power Hot Dice Edition",
+          "observed_pct": 100.33,
           "theoretical_pct": 96.45
         },
         {
           "game": "100 Power Hot Dice Edition Golden Coins Link",
-          "observed_pct": 63.04,
+          "observed_pct": 105.41,
           "theoretical_pct": 96.5
         },
         {
           "game": "100 Power Hot Golden Coins Link",
-          "observed_pct": 73.64,
+          "observed_pct": 78.27,
           "theoretical_pct": 96.5
         },
         {
           "game": "100 Super Hot",
-          "observed_pct": 86,
+          "observed_pct": 91.01,
           "theoretical_pct": 95.76
         },
         {
+          "game": "20 Aztec Coins",
+          "observed_pct": 98.44,
+          "theoretical_pct": 95.88
+        },
+        {
           "game": "20 Bulky Dice",
-          "observed_pct": 76.15,
+          "observed_pct": 96.56,
           "theoretical_pct": 96.42
         },
         {
           "game": "20 Bulky Fruits",
-          "observed_pct": 106.56,
+          "observed_pct": 93.25,
           "theoretical_pct": 96.42
         },
         {
           "game": "20 Bulky Fruits Buy Bonus",
-          "observed_pct": 66.4,
+          "observed_pct": 89.86,
           "theoretical_pct": 96.42
         },
         {
           "game": "20 Burning Hot",
-          "observed_pct": 88.01,
+          "observed_pct": 92.33,
           "theoretical_pct": 95.88
         },
         {
           "game": "20 Burning Hot Buy Bonus",
-          "observed_pct": 91.47,
+          "observed_pct": 85.51,
           "theoretical_pct": 96.42
         },
         {
           "game": "20 Dazzling Hot",
-          "observed_pct": 93.09,
+          "observed_pct": 76.16,
           "theoretical_pct": 95.95
         },
         {
           "game": "20 Diamond Plus",
-          "observed_pct": 0,
+          "observed_pct": 89.89,
           "theoretical_pct": 96.1
         },
         {
           "game": "20 Diamonds",
-          "observed_pct": 82.8,
+          "observed_pct": 99.34,
           "theoretical_pct": 95.79
         },
         {
           "game": "20 Extra Crown",
-          "observed_pct": 152.37,
+          "observed_pct": 88.74,
           "theoretical_pct": 96.08
         },
         {
           "game": "20 Extra Crown - Buy Bonus",
-          "observed_pct": 86.77,
+          "observed_pct": 99.46,
           "theoretical_pct": 96.08
         },
         {
           "game": "20 Glossy Hot",
-          "observed_pct": 89.6,
+          "observed_pct": 77.33,
           "theoretical_pct": 96.09
         },
         {
           "game": "20 Glossy Hot Golden Coins Link",
-          "observed_pct": 38.57,
+          "observed_pct": 15.38,
           "theoretical_pct": 96.5
         },
         {
           "game": "20 Golden Coins",
-          "observed_pct": 92.25,
+          "observed_pct": 93.81,
           "theoretical_pct": 95.88
         },
         {
           "game": "20 Golden Coins - Christmas Edition",
-          "observed_pct": 93.77,
+          "observed_pct": 94.54,
           "theoretical_pct": 95.88
         },
         {
           "game": "20 Golden Coins Dice Edition",
-          "observed_pct": 97.09,
+          "observed_pct": 93.94,
           "theoretical_pct": 96.31
         },
         {
           "game": "20 Golden Coins: Reel Fishing",
-          "observed_pct": 63.66,
+          "observed_pct": 87.99,
           "theoretical_pct": 95.88
         },
         {
           "game": "20 Hot Blast",
-          "observed_pct": 83.05,
+          "observed_pct": 114.08,
           "theoretical_pct": 95.87
         },
         {
           "game": "20 Pirate Bombs",
-          "observed_pct": 107.02,
+          "observed_pct": 64.33,
           "theoretical_pct": 95.87
         },
         {
           "game": "20 Power Hot",
-          "observed_pct": 93.52,
+          "observed_pct": 97.97,
           "theoretical_pct": 96.44
         },
         {
           "game": "20 Power Hot Dice Edition",
-          "observed_pct": 67.39,
+          "observed_pct": 105.94,
           "theoretical_pct": 96.44
         },
         {
           "game": "20 Super Hot",
-          "observed_pct": 91.38,
+          "observed_pct": 98.09,
           "theoretical_pct": 95.79
         },
         {
           "game": "20 Vampire Beast",
-          "observed_pct": 111,
+          "observed_pct": 77.2,
           "theoretical_pct": 96.05
         },
         {
           "game": "20 Wild Goals",
-          "observed_pct": 112.8,
+          "observed_pct": 86.82,
           "theoretical_pct": 95.87
         },
         {
           "game": "20 Wild Goals Dice",
-          "observed_pct": 79.35,
+          "observed_pct": 74.15,
           "theoretical_pct": 95.87
         },
         {
           "game": "27 Eternal Hot",
-          "observed_pct": 93.14,
+          "observed_pct": 95.56,
           "theoretical_pct": 96.37
         },
         {
           "game": "27 Wild Shots",
-          "observed_pct": 92.07,
+          "observed_pct": 71.55,
           "theoretical_pct": 95.98
         },
         {
           "game": "27 Wild Shots Dice",
-          "observed_pct": 101.26,
+          "observed_pct": 102.03,
           "theoretical_pct": 95.98
         },
         {
           "game": "27 Wins",
-          "observed_pct": 91.03,
+          "observed_pct": 109.61,
           "theoretical_pct": 95.96
         },
         {
           "game": "30 Spicy Fruits",
-          "observed_pct": 124.57,
+          "observed_pct": 98.98,
           "theoretical_pct": 95.8
         },
         {
           "game": "40 Alebrijes Eternal",
-          "observed_pct": 119.64,
+          "observed_pct": 82.74,
           "theoretical_pct": 96.08
         },
         {
+          "game": "40 Art Of Gold 6 Reels Dice Edition",
+          "observed_pct": 0,
+          "theoretical_pct": 96.05
+        },
+        {
+          "game": "40 Art Of Gold Dice Edition",
+          "observed_pct": 35.38,
+          "theoretical_pct": 96.25
+        },
+        {
           "game": "40 Art Of Gold Dice Edition Golden Coins Link",
-          "observed_pct": 96.8,
+          "observed_pct": 59.03,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Bulky Dice",
-          "observed_pct": 0,
+          "observed_pct": 47.75,
           "theoretical_pct": 96.32
         },
         {
           "game": "40 Bulky Dice 6 Reels",
-          "observed_pct": 65.53,
+          "observed_pct": 102.38,
           "theoretical_pct": 96.43
         },
         {
           "game": "40 Bulky Dice Golden Coins Link",
-          "observed_pct": 87.98,
+          "observed_pct": 101.44,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Bulky Fruits",
-          "observed_pct": 82.91,
+          "observed_pct": 96.9,
           "theoretical_pct": 96.32
         },
         {
           "game": "40 Bulky Fruits 6 Reels",
-          "observed_pct": 74.7,
+          "observed_pct": 50.95,
           "theoretical_pct": 96.43
         },
         {
           "game": "40 Bulky Fruits Buy Bonus",
-          "observed_pct": 101.64,
+          "observed_pct": 68.18,
           "theoretical_pct": 96.32
         },
         {
           "game": "40 Bulky Fruits Golden Coins Link",
-          "observed_pct": 71.87,
+          "observed_pct": 57.1,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Burning Hot",
-          "observed_pct": 80.03,
+          "observed_pct": 95.4,
           "theoretical_pct": 95.93
         },
         {
           "game": "40 Burning Hot 6 Reels",
-          "observed_pct": 111.78,
+          "observed_pct": 93.59,
           "theoretical_pct": 95.9
         },
         {
           "game": "40 Burning Hot Buy Bonus",
-          "observed_pct": 78.79,
+          "observed_pct": 90.66,
           "theoretical_pct": 96.32
         },
         {
-          "game": "40 Diamond Plus",
-          "observed_pct": 0,
-          "theoretical_pct": 96.1
+          "game": "40 Extra Crown",
+          "observed_pct": 64.12,
+          "theoretical_pct": 96.08
         },
         {
-          "game": "40 Extra Crown",
-          "observed_pct": 82.18,
+          "game": "40 Extra Crown - Buy Bonus",
+          "observed_pct": 76.46,
           "theoretical_pct": 96.08
         },
         {
           "game": "40 Extra Crown Classic Dice",
-          "observed_pct": 55.62,
+          "observed_pct": 0,
           "theoretical_pct": 96.08
         },
         {
           "game": "40 Extra Crown Classic Dice Golden Coins Link",
-          "observed_pct": 79.78,
+          "observed_pct": 97.68,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Extra Crown Golden Coins Link",
-          "observed_pct": 87.7,
+          "observed_pct": 25.71,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Extra Crown Triple Boost Golden Coins Link",
-          "observed_pct": 113.46,
+          "observed_pct": 95.52,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Fruits & Gold",
-          "observed_pct": 66.67,
+          "observed_pct": 63.01,
           "theoretical_pct": 96.32
         },
         {
+          "game": "40 Glossy Hot",
+          "observed_pct": 70.83,
+          "theoretical_pct": 96.07
+        },
+        {
           "game": "40 Golden Coins",
-          "observed_pct": 84.77,
+          "observed_pct": 83.62,
           "theoretical_pct": 96.52
         },
         {
           "game": "40 Golden Coins Dice Edition",
-          "observed_pct": 66.34,
+          "observed_pct": 88.29,
           "theoretical_pct": 96.52
         },
         {
           "game": "40 Golden Coins: Reel Fishing",
-          "observed_pct": 21,
+          "observed_pct": 119.31,
           "theoretical_pct": 96.52
         },
         {
           "game": "40 Hot & Cash",
-          "observed_pct": 68.57,
+          "observed_pct": 86.08,
           "theoretical_pct": 95.75
         },
         {
           "game": "40 Lucky King",
-          "observed_pct": 172.24,
+          "observed_pct": 87.04,
           "theoretical_pct": 95.53
         },
         {
           "game": "40 Lucky Wilds Hot",
-          "observed_pct": 20,
+          "observed_pct": 68.2,
           "theoretical_pct": 96.32
         },
         {
           "game": "40 Lucky Wilds Hot Golden Coins Link",
-          "observed_pct": 49.68,
+          "observed_pct": 89.78,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Mega Clover",
-          "observed_pct": 74.78,
+          "observed_pct": 91.33,
           "theoretical_pct": 95.93
         },
         {
           "game": "40 Mystic Gem",
-          "observed_pct": 99.45,
+          "observed_pct": 0,
           "theoretical_pct": 96.08
         },
         {
           "game": "40 Mystic Gem Golden Coins Link",
-          "observed_pct": 90.73,
+          "observed_pct": 49.9,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Power Hot",
-          "observed_pct": 116.07,
+          "observed_pct": 95.07,
+          "theoretical_pct": 96.27
+        },
+        {
+          "game": "40 Power Hot Dice Edition",
+          "observed_pct": 45.66,
           "theoretical_pct": 96.27
         },
         {
           "game": "40 Power Hot Golden Coins Link",
-          "observed_pct": 91.93,
+          "observed_pct": 181.14,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Power Hot Triple Boost Golden Coins Link",
-          "observed_pct": 63.04,
+          "observed_pct": 68.16,
           "theoretical_pct": 96.5
         },
         {
           "game": "40 Super Hot",
-          "observed_pct": 94.56,
+          "observed_pct": 87.7,
           "theoretical_pct": 95.81
         },
         {
           "game": "40 Vampire Beast",
-          "observed_pct": 78.97,
+          "observed_pct": 91.07,
           "theoretical_pct": 96.44
         },
         {
           "game": "5 Burning Heart",
-          "observed_pct": 94.66,
+          "observed_pct": 97.17,
           "theoretical_pct": 95.94
         },
         {
           "game": "5 Dazzling Hot",
-          "observed_pct": 77.69,
+          "observed_pct": 98.07,
           "theoretical_pct": 95.74
         },
         {
           "game": "5 Diamond Plus",
-          "observed_pct": 67.07,
+          "observed_pct": 93,
           "theoretical_pct": 96.1
         },
         {
           "game": "5 Extra Crown",
-          "observed_pct": 95.18,
+          "observed_pct": 90.73,
           "theoretical_pct": 96.19
         },
         {
           "game": "5 Glossy Dice",
-          "observed_pct": 88.53,
+          "observed_pct": 108.27,
           "theoretical_pct": 96.41
         },
         {
           "game": "5 Glossy Hot",
-          "observed_pct": 88.22,
+          "observed_pct": 100.3,
           "theoretical_pct": 96.41
         },
         {
           "game": "5 Great Star",
-          "observed_pct": 92.87,
+          "observed_pct": 86.05,
           "theoretical_pct": 95.96
         },
         {
           "game": "5 Juggle Fruits",
-          "observed_pct": 79.33,
+          "observed_pct": 121.16,
           "theoretical_pct": 95.9
         },
         {
           "game": "5 Power Hot",
-          "observed_pct": 91.51,
+          "observed_pct": 103.58,
           "theoretical_pct": 96.44
         },
         {
           "game": "50 Amazons' Battle",
-          "observed_pct": 89.54,
+          "observed_pct": 140.56,
           "theoretical_pct": 96.12
         },
         {
-          "game": "50 Horses",
-          "observed_pct": 102.39,
-          "theoretical_pct": 96.11
-        },
-        {
           "game": "7 & Crystals",
-          "observed_pct": 93.03,
+          "observed_pct": 91.71,
           "theoretical_pct": 96.62
         },
         {
           "game": "7 & Crystals Dice",
-          "observed_pct": 114.33,
+          "observed_pct": 109,
           "theoretical_pct": 96.62
         },
         {
           "game": "81 Wins",
-          "observed_pct": 59.35,
+          "observed_pct": 82.59,
           "theoretical_pct": 95.88
         },
         {
           "game": "Age of Troy",
-          "observed_pct": 224.87,
+          "observed_pct": 98.42,
           "theoretical_pct": 96.01
         },
         {
           "game": "Amazons' Battle",
-          "observed_pct": 85.02,
+          "observed_pct": 89.73,
           "theoretical_pct": 96.17
         },
         {
+          "game": "Ancient Coins",
+          "observed_pct": 81.76,
+          "theoretical_pct": 96.33
+        },
+        {
           "game": "Art of Gold",
-          "observed_pct": 78.62,
+          "observed_pct": 55.09,
           "theoretical_pct": 96.25
         },
         {
+          "game": "Art Of Gold 6 Reels",
+          "observed_pct": 119.14,
+          "theoretical_pct": 96.05
+        },
+        {
+          "game": "Asian Palace",
+          "observed_pct": 29.96,
+          "theoretical_pct": 96.45
+        },
+        {
           "game": "Aztec Dice",
-          "observed_pct": 2846.67,
+          "observed_pct": 90.95,
           "theoretical_pct": 96.16
         },
         {
           "game": "Aztec Forest",
-          "observed_pct": 88.67,
+          "observed_pct": 110.24,
           "theoretical_pct": 96.16
         },
         {
+          "game": "Bier O'Meter",
+          "observed_pct": 50.6,
+          "theoretical_pct": 95.25
+        },
+        {
           "game": "Bier O'Meter Dice",
-          "observed_pct": 47.95,
+          "observed_pct": 56.37,
           "theoretical_pct": 95.25
         },
         {
           "game": "Blue Heart",
-          "observed_pct": 96.39,
+          "observed_pct": 80.69,
           "theoretical_pct": 96.03
         },
         {
           "game": "Book of Magic",
-          "observed_pct": 152.08,
+          "observed_pct": 51.85,
           "theoretical_pct": 96.09
         },
         {
           "game": "Book of Waka-Waka",
-          "observed_pct": 95.42,
+          "observed_pct": 17.98,
           "theoretical_pct": 96.23
         },
         {
           "game": "Bulky Dice",
-          "observed_pct": 100.77,
+          "observed_pct": 90.46,
           "theoretical_pct": 96.48
         },
         {
           "game": "Bulky Fruits",
-          "observed_pct": 86.21,
+          "observed_pct": 92.14,
           "theoretical_pct": 96.48
         },
         {
           "game": "Bulky Fruits Buy Bonus",
-          "observed_pct": 76.59,
+          "observed_pct": 96.42,
           "theoretical_pct": 96.48
         },
         {
           "game": "Burning Hot",
-          "observed_pct": 91.75,
+          "observed_pct": 91.62,
           "theoretical_pct": 96.45
         },
         {
           "game": "Burning Hot 6 Reels",
-          "observed_pct": 81.4,
+          "observed_pct": 84.3,
           "theoretical_pct": 95.97
         },
         {
           "game": "Burning Hot Buy Bonus",
-          "observed_pct": 88.7,
+          "observed_pct": 79.42,
           "theoretical_pct": 96.48
         },
         {
           "game": "Cairo Dice",
-          "observed_pct": 76.24,
+          "observed_pct": 112.18,
           "theoretical_pct": 96.53
         },
         {
           "game": "Candy Dice",
-          "observed_pct": 41.29,
+          "observed_pct": 55.42,
           "theoretical_pct": 96.45
         },
         {
           "game": "Candy Palace",
-          "observed_pct": 87.79,
+          "observed_pct": 85.33,
+          "theoretical_pct": 96.45
+        },
+        {
+          "game": "Candy Palace - Christmas Edition",
+          "observed_pct": 162.01,
           "theoretical_pct": 96.45
         },
         {
           "game": "Caramel Hot",
-          "observed_pct": 97.78,
+          "observed_pct": 93.84,
+          "theoretical_pct": 95.77
+        },
+        {
+          "game": "Caramel Hot - Christmas Edition",
+          "observed_pct": 95.88,
           "theoretical_pct": 95.77
         },
         {
           "game": "Caramelo Sortudo",
-          "observed_pct": 84.23,
+          "observed_pct": 107.58,
           "theoretical_pct": 95.96
         },
         {
-          "game": "Cashybara Football Edition",
+          "game": "Caramelo Sortudo - Crash edition",
           "observed_pct": 0,
-          "theoretical_pct": 97
+          "theoretical_pct": 94.17
+        },
+        {
+          "game": "Cashybara Golf edition",
+          "observed_pct": 0,
+          "theoretical_pct": 94.17
         },
         {
           "game": "Circus Brilliant",
-          "observed_pct": 172.46,
+          "observed_pct": 73.4,
           "theoretical_pct": 96.14
         },
         {
           "game": "Clover Islands",
-          "observed_pct": 70.57,
+          "observed_pct": 70.49,
           "theoretical_pct": 96.64
         },
         {
           "game": "Cocktail Dice",
-          "observed_pct": 77.26,
+          "observed_pct": 76.54,
           "theoretical_pct": 96.41
         },
         {
           "game": "Cocktail Rush",
-          "observed_pct": 86.52,
+          "observed_pct": 89.02,
           "theoretical_pct": 96.41
         },
         {
           "game": "Cocktail Rush - Easter Edition",
-          "observed_pct": 113.13,
+          "observed_pct": 98.99,
           "theoretical_pct": 96.41
         },
         {
           "game": "Cocktail Rush Buy Bonus",
-          "observed_pct": 67.67,
+          "observed_pct": 92.9,
           "theoretical_pct": 96.41
         },
         {
+          "game": "Coin Gobbler",
+          "observed_pct": 58.86,
+          "theoretical_pct": 96.27
+        },
+        {
           "game": "Coin Gobbler - Christmas Edition",
-          "observed_pct": 25,
+          "observed_pct": 0,
           "theoretical_pct": 96.27
         },
         {
           "game": "Crazy Octopus",
-          "observed_pct": 68.98,
+          "observed_pct": 66.99,
           "theoretical_pct": 96.25
         },
         {
           "game": "Dancing Dead",
-          "observed_pct": 65.98,
+          "observed_pct": 77.33,
           "theoretical_pct": 96.46
         },
         {
           "game": "Diamond Plus",
-          "observed_pct": 71.57,
+          "observed_pct": 60.67,
           "theoretical_pct": 96.73
         },
         {
           "game": "Diamond Plus - Valentines Edition",
-          "observed_pct": 81.12,
+          "observed_pct": 71.3,
           "theoretical_pct": 96.73
         },
         {
           "game": "Diamond Plus Football Edition",
-          "observed_pct": 99.37,
+          "observed_pct": 81.49,
           "theoretical_pct": 96.73
         },
         {
+          "game": "Dice & Dinosaurs",
+          "observed_pct": 51.16,
+          "theoretical_pct": 96.25
+        },
+        {
           "game": "Dice & Roll",
-          "observed_pct": 105.84,
+          "observed_pct": 110.92,
           "theoretical_pct": 95.76
         },
         {
           "game": "Dice & Roll - Christmas Edition",
-          "observed_pct": 113.24,
+          "observed_pct": 97.17,
           "theoretical_pct": 95.76
         },
         {
           "game": "Dice Deco",
-          "observed_pct": 92.93,
+          "observed_pct": 89.43,
           "theoretical_pct": 96.33
         },
         {
           "game": "Dice Deco Super Pot",
-          "observed_pct": 126.58,
+          "observed_pct": 101.75,
           "theoretical_pct": 96.19
         },
         {
           "game": "Dice of Magic - Easter Edition",
-          "observed_pct": 60.39,
+          "observed_pct": 83.27,
           "theoretical_pct": 96.1
         },
         {
           "game": "Dice of Sherwood",
-          "observed_pct": 97.81,
+          "observed_pct": 75.7,
           "theoretical_pct": 96.89
         },
         {
           "game": "Dice Vikings",
-          "observed_pct": 69.55,
+          "observed_pct": 114.24,
           "theoretical_pct": 96.65
         },
         {
           "game": "Dice Ways",
-          "observed_pct": 69.09,
+          "observed_pct": 103.71,
           "theoretical_pct": 96.55
         },
         {
           "game": "Dorothys Fairyland",
-          "observed_pct": 77.55,
+          "observed_pct": 122.33,
           "theoretical_pct": 96.17
         },
         {
+          "game": "Dragon Reels",
+          "observed_pct": 32,
+          "theoretical_pct": 96.44
+        },
+        {
           "game": "Drops of Water",
-          "observed_pct": 161.13,
+          "observed_pct": 116.93,
           "theoretical_pct": 96.62
         },
         {
           "game": "Easter Frog",
-          "observed_pct": 83.75,
+          "observed_pct": 146.71,
           "theoretical_pct": 96.03
         },
         {
           "game": "Egypt Sky",
-          "observed_pct": 99.4,
+          "observed_pct": 42.16,
           "theoretical_pct": 96.3
         },
         {
           "game": "Empress Charm",
-          "observed_pct": 21.94,
+          "observed_pct": 86.2,
           "theoretical_pct": 96.27
         },
         {
           "game": "Extra Crown",
-          "observed_pct": 93.2,
+          "observed_pct": 96.4,
           "theoretical_pct": 96.31
         },
         {
           "game": "Extra Crown Classic",
-          "observed_pct": 94.71,
+          "observed_pct": 90.23,
           "theoretical_pct": 96.01
         },
         {
           "game": "Extra Crown Classic - Buy Bonus",
-          "observed_pct": 92.85,
+          "observed_pct": 110.68,
           "theoretical_pct": 96.01
         },
         {
           "game": "Extra Crown Classic Dice",
-          "observed_pct": 106.62,
+          "observed_pct": 55.39,
           "theoretical_pct": 96.01
         },
         {
           "game": "Extra Crown Deluxe",
-          "observed_pct": 98.5,
+          "observed_pct": 93.5,
           "theoretical_pct": 97.2
         },
         {
           "game": "Extra Crown Dice",
-          "observed_pct": 74.19,
+          "observed_pct": 78.02,
           "theoretical_pct": 96.31
         },
         {
           "game": "Extra Stars",
-          "observed_pct": 97.93,
+          "observed_pct": 76.2,
           "theoretical_pct": 95.78
         },
         {
           "game": "Extremely Hot",
-          "observed_pct": 97.38,
+          "observed_pct": 90.89,
           "theoretical_pct": 95.74
         },
         {
           "game": "Falling Coins",
-          "observed_pct": 85.64,
+          "observed_pct": 0,
           "theoretical_pct": 94.17
         },
         {
           "game": "Flaming Hot",
-          "observed_pct": 43.9,
+          "observed_pct": 73.09,
           "theoretical_pct": 95.53
         },
         {
           "game": "Flaming Hot 6 reels",
-          "observed_pct": 77.86,
+          "observed_pct": 52.2,
           "theoretical_pct": 95.83
         },
         {
           "game": "Flaming Hot Extreme",
-          "observed_pct": 97.42,
+          "observed_pct": 85.67,
           "theoretical_pct": 95.96
         },
         {
           "game": "Fortune Spells",
-          "observed_pct": 129.35,
+          "observed_pct": 60.12,
           "theoretical_pct": 96.09
         },
         {
           "game": "Frog Story",
-          "observed_pct": 77.92,
+          "observed_pct": 105.71,
           "theoretical_pct": 95.87
         },
         {
           "game": "Fruits & Gold",
-          "observed_pct": 91.4,
+          "observed_pct": 85.39,
           "theoretical_pct": 96.85
         },
         {
           "game": "Fruits & Gold Dice",
-          "observed_pct": 76.04,
+          "observed_pct": 95.07,
           "theoretical_pct": 96.85
         },
         {
           "game": "Fruits Kingdom",
-          "observed_pct": 68.77,
+          "observed_pct": 64.68,
           "theoretical_pct": 96.25
         },
         {
           "game": "Fruity Time",
-          "observed_pct": 56.02,
+          "observed_pct": 123.24,
           "theoretical_pct": 96.46
         },
         {
           "game": "Game of Luck",
-          "observed_pct": 70.82,
+          "observed_pct": 71,
           "theoretical_pct": 95.76
         },
         {
           "game": "Gold & Crystals",
-          "observed_pct": 87.25,
+          "observed_pct": 76.21,
           "theoretical_pct": 96.27
         },
         {
           "game": "Grace of Cleopatra",
-          "observed_pct": 75.76,
+          "observed_pct": 80.3,
           "theoretical_pct": 96.23
         },
         {
           "game": "Great 27",
-          "observed_pct": 94.45,
+          "observed_pct": 90.39,
           "theoretical_pct": 95.98
         },
         {
-          "game": "Hippo Splash",
-          "observed_pct": 22.22,
-          "theoretical_pct": 94.17
+          "game": "Greek Fortune",
+          "observed_pct": 37.86,
+          "theoretical_pct": 96.37
         },
         {
           "game": "Hot & Cash",
-          "observed_pct": 105.44,
+          "observed_pct": 78.92,
           "theoretical_pct": 96.08
         },
         {
           "game": "Hot Deco",
-          "observed_pct": 95.5,
+          "observed_pct": 97.13,
           "theoretical_pct": 96.33
         },
         {
           "game": "Hot Deco Super Pot",
-          "observed_pct": 93.69,
+          "observed_pct": 94.98,
           "theoretical_pct": 96.19
         },
         {
-          "game": "Hot Racing",
-          "observed_pct": 176.52,
-          "theoretical_pct": 94.17
-        },
-        {
           "game": "Ice Valley",
-          "observed_pct": 9.44,
+          "observed_pct": 89.99,
           "theoretical_pct": 96.02
         },
         {
           "game": "Kamakura",
-          "observed_pct": 6.15,
+          "observed_pct": 131.1,
           "theoretical_pct": 95.98
         },
         {
           "game": "Kemet's Dice",
-          "observed_pct": 12.51,
+          "observed_pct": 104.91,
           "theoretical_pct": 96.38
         },
         {
           "game": "Kemet's Treasure",
-          "observed_pct": 58.86,
+          "observed_pct": 127.99,
           "theoretical_pct": 96.38
         },
         {
           "game": "Latin Heart",
-          "observed_pct": 52.7,
+          "observed_pct": 40.48,
           "theoretical_pct": 96
         },
         {
           "game": "Latin Heart Dice",
-          "observed_pct": 25.6,
+          "observed_pct": 45,
           "theoretical_pct": 96
         },
         {
           "game": "Lucky & Wild",
-          "observed_pct": 100.5,
+          "observed_pct": 66.8,
           "theoretical_pct": 95.76
         },
         {
           "game": "Lucky Hot",
-          "observed_pct": 98.44,
+          "observed_pct": 101.41,
           "theoretical_pct": 95.32
         },
         {
           "game": "Lucky Wood",
-          "observed_pct": 77.39,
+          "observed_pct": 67.75,
           "theoretical_pct": 95.98
         },
         {
           "game": "Magellan",
-          "observed_pct": 102.99,
+          "observed_pct": 115.68,
           "theoretical_pct": 96.14
         },
         {
+          "game": "Magic Guardians",
+          "observed_pct": 23.4,
+          "theoretical_pct": 96.02
+        },
+        {
           "game": "Majestic Forest",
-          "observed_pct": 56.43,
+          "observed_pct": 56.74,
           "theoretical_pct": 96.19
         },
         {
           "game": "Mayan Spirit",
-          "observed_pct": 87.03,
+          "observed_pct": 88.38,
           "theoretical_pct": 96.05
         },
         {
           "game": "Mighty Sparta",
-          "observed_pct": 119.1,
+          "observed_pct": 75.26,
           "theoretical_pct": 96.04
         },
         {
           "game": "More Dice & Roll",
-          "observed_pct": 99.61,
+          "observed_pct": 93.77,
           "theoretical_pct": 96.12
         },
         {
+          "game": "More Lucky & Wild",
+          "observed_pct": 57.19,
+          "theoretical_pct": 96
+        },
+        {
           "game": "Mystic Tiger",
-          "observed_pct": 170.69,
+          "observed_pct": 0,
           "theoretical_pct": 96.01
         },
         {
           "game": "Mythical Treasure",
-          "observed_pct": 98.01,
+          "observed_pct": 90.45,
           "theoretical_pct": 96.1
         },
         {
           "game": "Oil Company II",
-          "observed_pct": 75.92,
+          "observed_pct": 106.49,
           "theoretical_pct": 96.04
         },
         {
           "game": "Olympus Glory",
-          "observed_pct": 102.41,
+          "observed_pct": 30.87,
           "theoretical_pct": 96.23
         },
         {
-          "game": "Orient Story",
-          "observed_pct": 85.4,
-          "theoretical_pct": 96.35
-        },
-        {
           "game": "Orient Story Deluxe",
-          "observed_pct": 95.89,
+          "observed_pct": 96.08,
           "theoretical_pct": 97.2
         },
         {
           "game": "Panda's Gold Golden Coins Link",
-          "observed_pct": 57.46,
+          "observed_pct": 100.83,
           "theoretical_pct": 96.5
         },
         {
+          "game": "Penguin Style",
+          "observed_pct": 193.53,
+          "theoretical_pct": 96.08
+        },
+        {
           "game": "Phoenix Star",
-          "observed_pct": 88.78,
+          "observed_pct": 157.09,
           "theoretical_pct": 96.25
         },
         {
           "game": "Phoenix Star Super Pot",
-          "observed_pct": 359.52,
+          "observed_pct": 81.67,
           "theoretical_pct": 96.21
         },
         {
           "game": "Porko Collect Super Pot",
-          "observed_pct": 93.42,
+          "observed_pct": 84.03,
           "theoretical_pct": 96.21
         },
         {
           "game": "Power Hot",
-          "observed_pct": 72.53,
+          "observed_pct": 17,
           "theoretical_pct": 96.55
         },
         {
           "game": "Rich World",
-          "observed_pct": 115.42,
+          "observed_pct": 76.06,
           "theoretical_pct": 96.11
         },
         {
-          "game": "Richness Dice",
-          "observed_pct": 2.27,
+          "game": "Richness Factory",
+          "observed_pct": 99.94,
           "theoretical_pct": 96.55
         },
         {
           "game": "Rise of RA",
-          "observed_pct": 96.99,
+          "observed_pct": 68.21,
           "theoretical_pct": 95.97
         },
         {
           "game": "Rocket Trail",
-          "observed_pct": 19.23,
+          "observed_pct": 300,
           "theoretical_pct": 97
         },
         {
           "game": "Roman Coins",
-          "observed_pct": 60.2,
+          "observed_pct": 71.05,
           "theoretical_pct": 96.33
         },
         {
           "game": "Royal Secrets",
-          "observed_pct": 98.02,
+          "observed_pct": 92.32,
           "theoretical_pct": 96.37
         },
         {
           "game": "Secrets of Alchemy",
-          "observed_pct": 80.74,
+          "observed_pct": 81.71,
           "theoretical_pct": 96.1
         },
         {
           "game": "Secrets of Cairo",
-          "observed_pct": 90.55,
+          "observed_pct": 60.07,
           "theoretical_pct": 96.53
         },
         {
           "game": "Secrets of Sherwood",
-          "observed_pct": 94.38,
+          "observed_pct": 88.66,
           "theoretical_pct": 96.89
         },
         {
           "game": "Shining Crown",
-          "observed_pct": 94.97,
+          "observed_pct": 98.24,
           "theoretical_pct": 96.37
         },
         {
           "game": "Shining Crown Buy Bonus",
-          "observed_pct": 94.94,
+          "observed_pct": 97.39,
           "theoretical_pct": 96.37
         },
         {
-          "game": "Space Chase",
-          "observed_pct": 209,
-          "theoretical_pct": 94.17
-        },
-        {
-          "game": "Sparta Dice",
-          "observed_pct": 59.49,
-          "theoretical_pct": 96.01
-        },
-        {
           "game": "Sparta Legend",
-          "observed_pct": 57.76,
+          "observed_pct": 8.18,
           "theoretical_pct": 96.01
         },
         {
           "game": "Stoichkov 8",
-          "observed_pct": 104.02,
+          "observed_pct": 63.26,
           "theoretical_pct": 96.35
         },
         {
-          "game": "Stoichkov 8 Crash edition",
-          "observed_pct": 163,
-          "theoretical_pct": 97
-        },
-        {
           "game": "Super 20",
-          "observed_pct": 84.34,
+          "observed_pct": 95.97,
           "theoretical_pct": 95.79
         },
         {
           "game": "Supreme Hot",
-          "observed_pct": 103.33,
+          "observed_pct": 108.45,
           "theoretical_pct": 96.24
         },
         {
           "game": "The Story of Alexander",
-          "observed_pct": 120.51,
+          "observed_pct": 68.84,
           "theoretical_pct": 96.02
         },
         {
           "game": "Tiki Tiki Boo Boo",
-          "observed_pct": 100.18,
+          "observed_pct": 66.99,
           "theoretical_pct": 95.98
         },
         {
           "game": "Toad Super Pot",
-          "observed_pct": 89.18,
+          "observed_pct": 90.79,
           "theoretical_pct": 96.19
         },
         {
           "game": "Treasure Dive",
-          "observed_pct": 154.14,
+          "observed_pct": 256.71,
           "theoretical_pct": 94.17
         },
         {
           "game": "Trophy Rush Triple Boost Golden Coins Link",
-          "observed_pct": 63.62,
+          "observed_pct": 163.8,
           "theoretical_pct": 96.5
         },
         {
           "game": "Ultimate Hot",
-          "observed_pct": 100.2,
+          "observed_pct": 87.41,
           "theoretical_pct": 95.51
         },
         {
           "game": "Vampire Beast",
-          "observed_pct": 81.18,
+          "observed_pct": 77.8,
           "theoretical_pct": 96.59
         },
         {
           "game": "Vampire Bites",
-          "observed_pct": 81.18,
+          "observed_pct": 64.86,
           "theoretical_pct": 96.59
         },
         {
           "game": "Vampire Dice",
-          "observed_pct": 72.35,
+          "observed_pct": 101.84,
           "theoretical_pct": 96.59
         },
         {
           "game": "Vampire Night",
-          "observed_pct": 96.93,
+          "observed_pct": 93.91,
           "theoretical_pct": 95.98
         },
         {
           "game": "Versailles Gold",
-          "observed_pct": 84.24,
+          "observed_pct": 102.71,
           "theoretical_pct": 96.09
         },
         {
           "game": "Viking Rising",
-          "observed_pct": 316.45,
+          "observed_pct": 121.19,
           "theoretical_pct": 96.65
         },
         {
           "game": "Water Dice",
-          "observed_pct": 44.44,
+          "observed_pct": 61.36,
           "theoretical_pct": 96.62
         },
         {
+          "game": "Wenshi Lion",
+          "observed_pct": 42.5,
+          "theoretical_pct": 96.12
+        },
+        {
           "game": "Wild Fortune",
-          "observed_pct": 18.15,
+          "observed_pct": 78.7,
           "theoretical_pct": 96.12
         },
         {
           "game": "Wild Traces",
-          "observed_pct": 76.18,
+          "observed_pct": 100.41,
           "theoretical_pct": 96.21
         },
         {
           "game": "Wonderheart",
-          "observed_pct": 97.32,
+          "observed_pct": 104.34,
           "theoretical_pct": 96.14
         },
         {
           "game": "Zodiac Wheel",
-          "observed_pct": 90.1,
+          "observed_pct": 96.64,
           "theoretical_pct": 96.45
         }
       ]
@@ -4059,62 +4129,67 @@
       "provider": "APOLLO GAMES",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:54:28.967Z",
+      "collected_utc": "2026-12-04T12:36:28.928Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 16 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 18 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
+          "game": "Apollo X",
+          "observed_pct": 76.92,
+          "theoretical_pct": 95.09
+        },
+        {
           "game": "Blissful Jack 40",
-          "observed_pct": 109.01,
+          "observed_pct": 89.09,
           "theoretical_pct": 95
         },
         {
           "game": "Blood Revival",
-          "observed_pct": 88.29,
+          "observed_pct": 118.28,
           "theoretical_pct": 94.71
         },
         {
-          "game": "Boofa",
-          "observed_pct": 42.58,
-          "theoretical_pct": 94.97
-        },
-        {
-          "game": "Dice 81",
-          "observed_pct": 138.46,
-          "theoretical_pct": 94.76
-        },
-        {
-          "game": "Gladorius",
-          "observed_pct": 66.67,
-          "theoretical_pct": 94.64
-        },
-        {
-          "game": "Golden Age Multireels",
-          "observed_pct": 0,
-          "theoretical_pct": 94.97
-        },
-        {
-          "game": "Golden Basket 27",
-          "observed_pct": 38.1,
-          "theoretical_pct": 94.56
-        },
-        {
-          "game": "Lucky 81",
-          "observed_pct": 100,
+          "game": "Bonus Joker 81",
+          "observed_pct": 58.9,
           "theoretical_pct": 95
         },
         {
-          "game": "Neon Funk 40",
-          "observed_pct": 81.9,
+          "game": "Boofa",
+          "observed_pct": 26.83,
+          "theoretical_pct": 94.97
+        },
+        {
+          "game": "Gladorius",
+          "observed_pct": 85.55,
+          "theoretical_pct": 94.64
+        },
+        {
+          "game": "Golden Basket 27",
+          "observed_pct": 162.5,
+          "theoretical_pct": 94.56
+        },
+        {
+          "game": "Joker Double 81",
+          "observed_pct": 0,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Lucky 81",
+          "observed_pct": 0,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Mystery Apollo 81",
+          "observed_pct": 90.85,
           "theoretical_pct": 95
         },
         {
           "game": "Oldskool Spin 243",
-          "observed_pct": 64.29,
+          "observed_pct": 46.43,
           "theoretical_pct": 95
         },
         {
@@ -4123,29 +4198,34 @@
           "theoretical_pct": 94.64
         },
         {
-          "game": "Pinky Cat",
-          "observed_pct": 35.41,
-          "theoretical_pct": 94.98
+          "game": "Respin Lady",
+          "observed_pct": 5.56,
+          "theoretical_pct": 95
         },
         {
-          "game": "Respin Lady",
+          "game": "Slot Birds 81",
+          "observed_pct": 39.39,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Smiling Joker II",
+          "observed_pct": 201.45,
+          "theoretical_pct": 94.44
+        },
+        {
+          "game": "Spin Machine 81",
+          "observed_pct": 93.74,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Turbo Slots 27",
           "observed_pct": 100,
           "theoretical_pct": 95
         },
         {
-          "game": "Scary Night",
-          "observed_pct": 19.05,
-          "theoretical_pct": 94.96
-        },
-        {
-          "game": "Spin Machine 81",
-          "observed_pct": 70,
+          "game": "Wild Darlings",
+          "observed_pct": 0,
           "theoretical_pct": 95
-        },
-        {
-          "game": "Synthy Fruzzy",
-          "observed_pct": 95.75,
-          "theoretical_pct": 94.71
         }
       ]
     },
@@ -4153,17 +4233,17 @@
       "provider": "AVIATRIX",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:54:46.892Z",
+      "collected_utc": "2026-12-04T12:36:46.860Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 1 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 1 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "Aviatrix",
-          "observed_pct": 106.15,
+          "observed_pct": 101.37,
           "theoretical_pct": 97
         }
       ]
@@ -4172,102 +4252,82 @@
       "provider": "BETIXON",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:55:04.814Z",
+      "collected_utc": "2026-12-04T12:37:04.781Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 18 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 14 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
-          "game": "777 Mania",
-          "observed_pct": 67.58,
-          "theoretical_pct": 95.21
-        },
-        {
-          "game": "Anika Axton Inferno",
-          "observed_pct": 211.43,
-          "theoretical_pct": 93.19
-        },
-        {
-          "game": "Atlantis Sacred Stones",
-          "observed_pct": 161.99,
-          "theoretical_pct": 95.07
-        },
-        {
           "game": "Book of Sheba",
-          "observed_pct": 77.31,
+          "observed_pct": 129.4,
           "theoretical_pct": 93.48
         },
         {
           "game": "Boots Of Luck",
-          "observed_pct": 94.62,
+          "observed_pct": 85.75,
           "theoretical_pct": 94.8
         },
         {
           "game": "Buffalo Gold Chase",
-          "observed_pct": 55.21,
+          "observed_pct": 124.39,
           "theoretical_pct": 93.3
         },
         {
-          "game": "Dionysus Party",
-          "observed_pct": 148.1,
-          "theoretical_pct": 95.28
-        },
-        {
           "game": "Don Juan el Picante",
-          "observed_pct": 129,
+          "observed_pct": 110.39,
           "theoretical_pct": 95.28
         },
         {
-          "game": "Falling Xmas Gifts",
-          "observed_pct": 46.25,
-          "theoretical_pct": 95.7
+          "game": "Eloras quest",
+          "observed_pct": 77.06,
+          "theoretical_pct": 93.8
         },
         {
-          "game": "Gold Madness",
-          "observed_pct": 87.96,
-          "theoretical_pct": 93.04
+          "game": "Grandma Billionaire",
+          "observed_pct": 57.5,
+          "theoretical_pct": 95.28
         },
         {
           "game": "Hungry Dragons",
-          "observed_pct": 71.49,
+          "observed_pct": 39.17,
           "theoretical_pct": 93.6
         },
         {
-          "game": "Magic Panda",
-          "observed_pct": 146.43,
-          "theoretical_pct": 93.19
+          "game": "Jocker Charm Jackpots",
+          "observed_pct": 256.67,
+          "theoretical_pct": 95.21
+        },
+        {
+          "game": "Lucas Band Revenge",
+          "observed_pct": 34.88,
+          "theoretical_pct": 95.07
         },
         {
           "game": "Phoenix Ashes",
-          "observed_pct": 148.44,
+          "observed_pct": 129.95,
           "theoretical_pct": 95.78
         },
         {
+          "game": "Piggy Emperor",
+          "observed_pct": 260,
+          "theoretical_pct": 95.28
+        },
+        {
           "game": "Reign of Zeus",
-          "observed_pct": 0,
+          "observed_pct": 110.96,
           "theoretical_pct": 94.22
         },
         {
-          "game": "Starbloom Fortune",
-          "observed_pct": 79.95,
-          "theoretical_pct": 93.04
-        },
-        {
-          "game": "Tales of Alvara",
-          "observed_pct": 34.09,
-          "theoretical_pct": 93
-        },
-        {
           "game": "Vampire call",
-          "observed_pct": 68.29,
+          "observed_pct": 98.97,
           "theoretical_pct": 94.24
         },
         {
           "game": "Wild Wolf",
-          "observed_pct": 69.15,
+          "observed_pct": 79.6,
           "theoretical_pct": 93.92
         }
       ]
@@ -4276,117 +4336,107 @@
       "provider": "BETSOFT",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:55:22.750Z",
+      "collected_utc": "2026-12-04T12:37:22.752Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 21 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 19 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
-          "game": "3 Pots of Lunar Wolf - Hold & Win",
-          "observed_pct": 968.89,
-          "theoretical_pct": 94.07
+          "game": "April Fury And The Chamber Of Scarabs",
+          "observed_pct": 160.73,
+          "theoretical_pct": 94.05
         },
         {
           "game": "Book of Darkness",
-          "observed_pct": 45.11,
+          "observed_pct": 49.17,
           "theoretical_pct": 96.2
         },
         {
           "game": "Book of Helios",
-          "observed_pct": 198.58,
+          "observed_pct": 100.99,
           "theoretical_pct": 95.58
         },
         {
           "game": "Carnival Rush",
-          "observed_pct": 3.33,
+          "observed_pct": 63,
           "theoretical_pct": 94.82
         },
         {
-          "game": "Coins Of Alkemor Extreme Magic",
-          "observed_pct": 28.57,
-          "theoretical_pct": 94.08
+          "game": "Charms And Clovers NJP",
+          "observed_pct": 34.6,
+          "theoretical_pct": 95.02
         },
         {
-          "game": "Coins of Ra",
-          "observed_pct": 56.95,
+          "game": "Chilli Pop",
+          "observed_pct": 82.6,
+          "theoretical_pct": 96.07
+        },
+        {
+          "game": "Coins Of Alkemor",
+          "observed_pct": 21.71,
           "theoretical_pct": 94.17
         },
         {
-          "game": "Fruit Diamonds",
-          "observed_pct": 115.28,
-          "theoretical_pct": 94.01
+          "game": "Coins Of Ra Deluxe",
+          "observed_pct": 0,
+          "theoretical_pct": 94.04
         },
         {
           "game": "Fruit Zen",
-          "observed_pct": 90.64,
+          "observed_pct": 103.54,
           "theoretical_pct": 97.3
         },
         {
           "game": "Gold Nugget Rush",
-          "observed_pct": 25,
+          "observed_pct": 60.89,
           "theoretical_pct": 94.11
         },
         {
           "game": "Hat Trick Hero",
-          "observed_pct": 96.33,
+          "observed_pct": 76.51,
           "theoretical_pct": 96.23
         },
         {
           "game": "More Gold Diggin'",
-          "observed_pct": 43.84,
+          "observed_pct": 55.48,
           "theoretical_pct": 93.66
         },
         {
           "game": "Pho Sho",
-          "observed_pct": 55.69,
+          "observed_pct": 49.1,
           "theoretical_pct": 94.05
         },
         {
           "game": "Primal Hunt",
-          "observed_pct": 68.65,
+          "observed_pct": 46.12,
           "theoretical_pct": 96.1
         },
         {
-          "game": "Rags To Witches",
-          "observed_pct": 71.17,
-          "theoretical_pct": 94.04
-        },
-        {
-          "game": "Rise of Triton",
-          "observed_pct": 31.9,
-          "theoretical_pct": 94.09
-        },
-        {
           "game": "Rook's Revenge",
-          "observed_pct": 76.1,
+          "observed_pct": 106.39,
           "theoretical_pct": 93.66
         },
         {
-          "game": "Sugar pop 2",
-          "observed_pct": 61.65,
-          "theoretical_pct": 96.46
-        },
-        {
           "game": "Sugar Pop!",
-          "observed_pct": 100.7,
+          "observed_pct": 153.67,
           "theoretical_pct": 97.7
         },
         {
           "game": "Take The Kingdom",
-          "observed_pct": 96.94,
+          "observed_pct": 86.72,
           "theoretical_pct": 96.53
         },
         {
-          "game": "The Tipsy Tourist: Beach Bonanza - Hold & Win",
-          "observed_pct": 17.34,
-          "theoretical_pct": 94.04
+          "game": "Tower of Fortuna",
+          "observed_pct": 89.9,
+          "theoretical_pct": 96.09
         },
         {
           "game": "Wilds of Fortune",
-          "observed_pct": 93.3,
+          "observed_pct": 41.67,
           "theoretical_pct": 96.33
         }
       ]
@@ -4395,48 +4445,93 @@
       "provider": "BF GAMES",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:55:40.684Z",
+      "collected_utc": "2026-12-04T12:37:40.744Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 7 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 16 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "777 Golden Hit",
-          "observed_pct": 103.64,
+          "observed_pct": 0,
           "theoretical_pct": 94.1
         },
         {
-          "game": "777 Winter Hit",
-          "observed_pct": 0,
-          "theoretical_pct": 94
+          "game": "Blasting Rubies",
+          "observed_pct": 32.35,
+          "theoretical_pct": 94.07
         },
         {
           "game": "Book of Gods",
-          "observed_pct": 97.25,
+          "observed_pct": 332.51,
           "theoretical_pct": 96.12
         },
         {
-          "game": "Burning Slots 20",
-          "observed_pct": 59.13,
-          "theoretical_pct": 96.04
+          "game": "Buffalo Trail",
+          "observed_pct": 37,
+          "theoretical_pct": 94.11
+        },
+        {
+          "game": "Buffalo Trail Ultra",
+          "observed_pct": 942.5,
+          "theoretical_pct": 96.02
         },
         {
           "game": "Burning Slots 40",
-          "observed_pct": 0,
+          "observed_pct": 66.37,
           "theoretical_pct": 96.04
         },
         {
+          "game": "Burning Slots Cash Mesh",
+          "observed_pct": 15.5,
+          "theoretical_pct": 96.07
+        },
+        {
+          "game": "Fiery Slots Cash Mesh Ultra",
+          "observed_pct": 27.03,
+          "theoretical_pct": 94.02
+        },
+        {
+          "game": "Golem Mystery Wilds",
+          "observed_pct": 0,
+          "theoretical_pct": 94.07
+        },
+        {
           "game": "Magnetic Coins",
-          "observed_pct": 73.1,
+          "observed_pct": 150.53,
           "theoretical_pct": 94.17
         },
         {
+          "game": "Megacity Football Fever",
+          "observed_pct": 44.44,
+          "theoretical_pct": 94.13
+        },
+        {
+          "game": "Royal Win Remastered",
+          "observed_pct": 53.57,
+          "theoretical_pct": 96.17
+        },
+        {
+          "game": "Stunning 27 Remastered",
+          "observed_pct": 120.75,
+          "theoretical_pct": 96.05
+        },
+        {
           "game": "Stunning Crown",
-          "observed_pct": 64.65,
+          "observed_pct": 51.74,
           "theoretical_pct": 94.06
+        },
+        {
+          "game": "Stunning Hot 20 Deluxe Remastered",
+          "observed_pct": 81.82,
+          "theoretical_pct": 96.01
+        },
+        {
+          "game": "Werewolf Hour",
+          "observed_pct": 64.47,
+          "theoretical_pct": 94.15
         }
       ]
     },
@@ -4444,142 +4539,132 @@
       "provider": "BIG TIME GAMING",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:55:58.614Z",
+      "collected_utc": "2026-12-04T12:37:58.641Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 26 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 24 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "Bonanza",
-          "observed_pct": 87.06,
+          "observed_pct": 96.89,
           "theoretical_pct": 96
         },
         {
           "game": "Bonanza Falls",
-          "observed_pct": 86.57,
+          "observed_pct": 80.39,
           "theoretical_pct": 94.74
         },
         {
           "game": "Boo",
-          "observed_pct": 44.44,
+          "observed_pct": 50,
           "theoretical_pct": 94.06
         },
         {
           "game": "Book of Gods",
-          "observed_pct": 50.27,
+          "observed_pct": 82.49,
           "theoretical_pct": 96.03
         },
         {
           "game": "Christmas Bonanza",
-          "observed_pct": 92.5,
+          "observed_pct": 87.18,
           "theoretical_pct": 96
         },
         {
           "game": "Christmas Catch",
-          "observed_pct": 98.69,
+          "observed_pct": 112.64,
           "theoretical_pct": 96.53
         },
         {
           "game": "Donuts",
-          "observed_pct": 79.61,
+          "observed_pct": 67.4,
           "theoretical_pct": 96.51
         },
         {
           "game": "Dragon Born",
-          "observed_pct": 31.43,
+          "observed_pct": 202.79,
           "theoretical_pct": 96.48
         },
         {
           "game": "Extra Chilli",
-          "observed_pct": 97.76,
+          "observed_pct": 100.64,
           "theoretical_pct": 96.42
         },
         {
           "game": "Extra Chilli More Chilli",
-          "observed_pct": 118.79,
+          "observed_pct": 77.17,
           "theoretical_pct": 94.15
         },
         {
           "game": "Gold Megaways",
-          "observed_pct": 88.95,
+          "observed_pct": 85.82,
           "theoretical_pct": 96.42
         },
         {
           "game": "Holy Diver",
-          "observed_pct": 137.28,
+          "observed_pct": 30,
           "theoretical_pct": 96.55
         },
         {
           "game": "King Maker",
-          "observed_pct": 56.25,
+          "observed_pct": 80.33,
           "theoretical_pct": 96.54
         },
         {
           "game": "Lil Devil",
-          "observed_pct": 316.53,
+          "observed_pct": 69.03,
           "theoretical_pct": 96.43
         },
         {
           "game": "Max Megaways",
-          "observed_pct": 67.97,
+          "observed_pct": 74.78,
           "theoretical_pct": 96.37
         },
         {
-          "game": "Millionaire Tapcards",
-          "observed_pct": 46.77,
-          "theoretical_pct": 94.46
-        },
-        {
           "game": "Monopoly Wild Christmas",
-          "observed_pct": 101.79,
+          "observed_pct": 75.36,
           "theoretical_pct": 94.2
         },
         {
           "game": "Opal Fruits",
-          "observed_pct": 95.16,
+          "observed_pct": 88.54,
           "theoretical_pct": 96.67
         },
         {
-          "game": "Panda Money",
-          "observed_pct": 27.5,
-          "theoretical_pct": 96.1
-        },
-        {
           "game": "Queen of Riches",
-          "observed_pct": 37.72,
+          "observed_pct": 28.89,
           "theoretical_pct": 96.9
         },
         {
           "game": "Royal Mint",
-          "observed_pct": 67.25,
+          "observed_pct": 117.62,
           "theoretical_pct": 95.5
         },
         {
           "game": "Star Cluster",
-          "observed_pct": 87.79,
+          "observed_pct": 85.18,
           "theoretical_pct": 96.54
         },
         {
+          "game": "Temple Quest Spinfinity",
+          "observed_pct": 18.33,
+          "theoretical_pct": 96.22
+        },
+        {
           "game": "The Final Countdown",
-          "observed_pct": 14.47,
+          "observed_pct": 237.12,
           "theoretical_pct": 96.65
         },
         {
-          "game": "The Race",
-          "observed_pct": 67.7,
-          "theoretical_pct": 96.27
-        },
-        {
           "game": "White Rabbit",
-          "observed_pct": 86.31,
+          "observed_pct": 83.77,
           "theoretical_pct": 96.42
         },
         {
           "game": "Who Wants to be a Millionaire",
-          "observed_pct": 88.81,
+          "observed_pct": 95.24,
           "theoretical_pct": 96.3
         }
       ]
@@ -4588,902 +4673,977 @@
       "provider": "BLUEPRINT",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:56:16.552Z",
+      "collected_utc": "2026-12-04T12:38:16.553Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 178 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 193 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "3 Skulls Of Voodoo",
-          "observed_pct": 216.62,
+          "observed_pct": 61.95,
           "theoretical_pct": 95
         },
         {
           "game": "6 in the Chamber",
-          "observed_pct": 69.17,
+          "observed_pct": 84.95,
           "theoretical_pct": 94.5
         },
         {
           "game": "777 Deluxe",
-          "observed_pct": 76.73,
+          "observed_pct": 93.07,
           "theoretical_pct": 93
         },
         {
           "game": "7's Deluxe Jackpot King",
-          "observed_pct": 121.21,
+          "observed_pct": 0,
           "theoretical_pct": 96.51
         },
         {
           "game": "7s Deluxe Repeater",
-          "observed_pct": 99.32,
+          "observed_pct": 75.39,
           "theoretical_pct": 95.99
         },
         {
           "game": "7's Deluxe Wild Fortune Play",
-          "observed_pct": 93.95,
+          "observed_pct": 81.43,
           "theoretical_pct": 94.9
         },
         {
+          "game": "90s Mania Megaways",
+          "observed_pct": 31.05,
+          "theoretical_pct": 96.43
+        },
+        {
           "game": "Almighty Mustang Express",
-          "observed_pct": 111.72,
+          "observed_pct": 116.66,
           "theoretical_pct": 95
         },
         {
           "game": "Bankin' Bacon",
-          "observed_pct": 93.48,
+          "observed_pct": 29.29,
           "theoretical_pct": 95
         },
         {
-          "game": "Bankin' Bacon Jackpot King",
-          "observed_pct": 32.5,
-          "theoretical_pct": 96.5
-        },
-        {
           "game": "Bankin More Bacon",
-          "observed_pct": 50.57,
+          "observed_pct": 33.59,
           "theoretical_pct": 94
         },
         {
           "game": "Bar X Safecracker Megaways",
-          "observed_pct": 94.98,
+          "observed_pct": 69.79,
           "theoretical_pct": 96.5
         },
         {
           "game": "Big Cat Gold",
-          "observed_pct": 52.27,
+          "observed_pct": 84.86,
           "theoretical_pct": 93.02
         },
         {
           "game": "Big Catch Bass Fishing",
-          "observed_pct": 65.22,
+          "observed_pct": 81.98,
           "theoretical_pct": 95
         },
         {
           "game": "Big Catch Bass Fishing JPK",
-          "observed_pct": 85.27,
+          "observed_pct": 135.98,
           "theoretical_pct": 94.5
         },
         {
           "game": "Big Catch Bass Fishing Win Stepper",
-          "observed_pct": 64.75,
+          "observed_pct": 64.08,
           "theoretical_pct": 95
         },
         {
           "game": "Big Catch Even Bigger Bass",
-          "observed_pct": 113.27,
+          "observed_pct": 99.31,
           "theoretical_pct": 95
         },
         {
           "game": "Big Catch Even Bigger Bass 2",
-          "observed_pct": 54.19,
+          "observed_pct": 73.29,
           "theoretical_pct": 93
         },
         {
           "game": "Big Hit Blazinator Jackpot King",
-          "observed_pct": 76.91,
+          "observed_pct": 8.9,
           "theoretical_pct": 96.57
         },
         {
           "game": "Bigger Catch Bass Fishing",
-          "observed_pct": 79.6,
+          "observed_pct": 77.75,
           "theoretical_pct": 95
         },
         {
           "game": "Bison Bonanza",
-          "observed_pct": 74.07,
+          "observed_pct": 85.33,
           "theoretical_pct": 95.5
         },
         {
           "game": "Bison Rising Megaways",
-          "observed_pct": 81.05,
+          "observed_pct": 89.24,
           "theoretical_pct": 96.5
         },
         {
           "game": "Bison Rising Megaways Jackpot King",
-          "observed_pct": 51.84,
+          "observed_pct": 95.88,
           "theoretical_pct": 98
         },
         {
           "game": "Blazing Cash",
-          "observed_pct": 102.49,
+          "observed_pct": 29.97,
           "theoretical_pct": 95
         },
         {
           "game": "Blazing Star",
-          "observed_pct": 81.57,
+          "observed_pct": 85.15,
           "theoretical_pct": 96.31
         },
         {
           "game": "Bon Bomb Bonanza",
-          "observed_pct": 97.3,
+          "observed_pct": 39.23,
           "theoretical_pct": 96.26
         },
         {
           "game": "Bon Bomb Luxpots",
-          "observed_pct": 0,
+          "observed_pct": 64.42,
           "theoretical_pct": 96.2
         },
         {
           "game": "Bullion Blitz",
-          "observed_pct": 101.03,
+          "observed_pct": 88.63,
           "theoretical_pct": 95
         },
         {
           "game": "Cash Strike",
-          "observed_pct": 87.01,
+          "observed_pct": 74.38,
           "theoretical_pct": 94
         },
         {
           "game": "Cash Strike Fire Lock",
-          "observed_pct": 61.39,
+          "observed_pct": 119.07,
           "theoretical_pct": 92.01
         },
         {
           "game": "Cash Strike Hotstepper",
-          "observed_pct": 84.5,
+          "observed_pct": 90.96,
           "theoretical_pct": 96
         },
         {
           "game": "Cash Strike Hotstepper 2",
-          "observed_pct": 34.75,
+          "observed_pct": 160.12,
           "theoretical_pct": 95
         },
         {
           "game": "Cash Strike Hotstepper 2 Jackpot King",
-          "observed_pct": 75.94,
+          "observed_pct": 81,
           "theoretical_pct": 92.5
         },
         {
           "game": "Cash Strike Hotstepper Megaways",
-          "observed_pct": 66.14,
+          "observed_pct": 127.52,
           "theoretical_pct": 95
         },
         {
           "game": "Cash Strike Jackpot King",
-          "observed_pct": 43.95,
+          "observed_pct": 89.74,
           "theoretical_pct": 93.5
         },
         {
           "game": "Cash Strike Power 5",
-          "observed_pct": 80.47,
+          "observed_pct": 93.97,
           "theoretical_pct": 95
         },
         {
           "game": "Cash Strike Power Force 5",
-          "observed_pct": 55.48,
+          "observed_pct": 100.02,
           "theoretical_pct": 95
         },
         {
           "game": "Cash Strike Power Force 5 Megaways",
-          "observed_pct": 129.83,
+          "observed_pct": 27.86,
           "theoretical_pct": 92
         },
         {
           "game": "Cash Strike Power Up",
-          "observed_pct": 93.42,
+          "observed_pct": 85.69,
           "theoretical_pct": 93
         },
         {
           "game": "Cash Strike Triple Fire",
-          "observed_pct": 71.27,
+          "observed_pct": 92.93,
           "theoretical_pct": 95
         },
         {
           "game": "Cash Strike X-Cash",
-          "observed_pct": 68.23,
+          "observed_pct": 84.94,
           "theoretical_pct": 95.02
         },
         {
           "game": "Chilli Picante Megaways",
-          "observed_pct": 54.5,
+          "observed_pct": 61.08,
           "theoretical_pct": 95.55
         },
         {
           "game": "Coins on Fire",
-          "observed_pct": 39.29,
+          "observed_pct": 87.66,
           "theoretical_pct": 96.28
         },
         {
           "game": "Convertus Aurum",
-          "observed_pct": 60.2,
+          "observed_pct": 126.12,
           "theoretical_pct": 95.96
         },
         {
           "game": "Cop The Lot Even More Swag Megaways",
-          "observed_pct": 128.73,
+          "observed_pct": 77.16,
           "theoretical_pct": 93
         },
         {
           "game": "Cop the Lot Jackpot King",
-          "observed_pct": 52.48,
+          "observed_pct": 24.98,
           "theoretical_pct": 97.06
         },
         {
           "game": "Crabbin For Cash Extra Big Catch",
-          "observed_pct": 87.43,
+          "observed_pct": 81.94,
           "theoretical_pct": 95
         },
         {
-          "game": "Crabbin For Cash Extra Big Catch JK",
-          "observed_pct": 122.9,
-          "theoretical_pct": 96.5
-        },
-        {
           "game": "Crabbin' for Cash Extra Big Splash",
-          "observed_pct": 76.16,
+          "observed_pct": 90.21,
           "theoretical_pct": 93
         },
         {
           "game": "Crabbin For Christmas",
-          "observed_pct": 84.26,
+          "observed_pct": 82,
           "theoretical_pct": 93
         },
         {
           "game": "Crown Gems",
-          "observed_pct": 69.72,
+          "observed_pct": 75.05,
           "theoretical_pct": 95.07
         },
         {
           "game": "Crown Gems Jackpot King",
-          "observed_pct": 51.71,
+          "observed_pct": 54.43,
           "theoretical_pct": 96
         },
         {
           "game": "Crypt of the Dead",
-          "observed_pct": 80.58,
+          "observed_pct": 89.56,
           "theoretical_pct": 95.49
         },
         {
           "game": "Diamond Mine 2",
-          "observed_pct": 139.67,
+          "observed_pct": 125.11,
           "theoretical_pct": 95
         },
         {
           "game": "Diamond Mine megaways",
-          "observed_pct": 80.07,
+          "observed_pct": 95.7,
           "theoretical_pct": 96.43
         },
         {
           "game": "Diamond Mine Megaways Jackpot King",
-          "observed_pct": 52.73,
+          "observed_pct": 109.18,
           "theoretical_pct": 96.5
         },
         {
           "game": "Divine Links",
-          "observed_pct": 65.38,
+          "observed_pct": 59.27,
           "theoretical_pct": 94.99
         },
         {
           "game": "Double Triple Chance",
-          "observed_pct": 71.97,
+          "observed_pct": 92.76,
           "theoretical_pct": 95.65
         },
         {
           "game": "El Jackpotto",
-          "observed_pct": 97.26,
+          "observed_pct": 83.27,
           "theoretical_pct": 96
         },
         {
           "game": "Eternal Phoenix Megaways",
-          "observed_pct": 99.21,
+          "observed_pct": 95.68,
           "theoretical_pct": 95.45
         },
         {
           "game": "Extra Wild",
-          "observed_pct": 78,
+          "observed_pct": 91.26,
           "theoretical_pct": 95.79
         },
         {
           "game": "Eye of Horus",
-          "observed_pct": 118.26,
+          "observed_pct": 76.03,
           "theoretical_pct": 96.31
         },
         {
           "game": "Eye of Horus 4 Slots",
-          "observed_pct": 17.39,
+          "observed_pct": 34.1,
           "theoretical_pct": 96.35
         },
         {
           "game": "Eye of Horus JK",
-          "observed_pct": 107.5,
+          "observed_pct": 88,
           "theoretical_pct": 97.46
         },
         {
           "game": "Eye of Horus megaways",
-          "observed_pct": 79.7,
+          "observed_pct": 73.08,
           "theoretical_pct": 95.49
         },
         {
           "game": "Eye of Horus Rise of Egypt",
-          "observed_pct": 177.19,
+          "observed_pct": 114.53,
           "theoretical_pct": 94.5
         },
         {
           "game": "Eye Of Horus Tablets Destiny",
-          "observed_pct": 274.46,
+          "observed_pct": 66.67,
           "theoretical_pct": 95
         },
         {
           "game": "Eye Of Horus Tablets Of Destiny Megaways",
-          "observed_pct": 65.07,
+          "observed_pct": 78.3,
           "theoretical_pct": 93
         },
         {
           "game": "Eye of Horus The Golden Tablet",
-          "observed_pct": 147.17,
+          "observed_pct": 73.73,
           "theoretical_pct": 95.2
         },
         {
           "game": "Fat Stacks Miami Cash",
-          "observed_pct": 94.01,
+          "observed_pct": 53.1,
           "theoretical_pct": 94.52
         },
         {
           "game": "Fishin' Frenzy",
-          "observed_pct": 80.67,
+          "observed_pct": 50,
           "theoretical_pct": 96.12
         },
         {
           "game": "Fishin Frenzy megaways",
-          "observed_pct": 70.38,
+          "observed_pct": 84.96,
           "theoretical_pct": 96.1
         },
         {
+          "game": "Fishin Frenzy Power 4 slots",
+          "observed_pct": 16.12,
+          "theoretical_pct": 96.06
+        },
+        {
           "game": "Fishin Frenzy: Big Catch",
-          "observed_pct": 108.55,
+          "observed_pct": 60.56,
           "theoretical_pct": 95.32
         },
         {
           "game": "Fishing Frenzy Even Bigger Catch",
-          "observed_pct": 128.65,
+          "observed_pct": 122.07,
           "theoretical_pct": 95
         },
         {
           "game": "Fishing Frenzy The Big Splash",
-          "observed_pct": 174.39,
+          "observed_pct": 129.29,
           "theoretical_pct": 95
         },
         {
           "game": "Fortunes of Sparta",
-          "observed_pct": 39.76,
+          "observed_pct": 0,
           "theoretical_pct": 97.04
         },
         {
           "game": "Frankenstein's Fortune",
-          "observed_pct": 80.13,
+          "observed_pct": 88.68,
           "theoretical_pct": 93
         },
         {
           "game": "Fruitinator Jackpot King",
-          "observed_pct": 61.22,
+          "observed_pct": 65.4,
           "theoretical_pct": 95.32
         },
         {
           "game": "Game of Thrones",
-          "observed_pct": 74.06,
+          "observed_pct": 80.35,
           "theoretical_pct": 93
         },
         {
           "game": "Game of Thrones Jackpot King",
-          "observed_pct": 78.65,
+          "observed_pct": 87.72,
           "theoretical_pct": 93.5
         },
         {
           "game": "Genie Jackpot Wishmaker",
-          "observed_pct": 106.11,
+          "observed_pct": 98.05,
           "theoretical_pct": 96.06
         },
         {
+          "game": "Genie Jackpots Jackpot King",
+          "observed_pct": 19.92,
+          "theoretical_pct": 94.73
+        },
+        {
           "game": "Genie Jackpots Megaways",
-          "observed_pct": 94.91,
+          "observed_pct": 99.79,
           "theoretical_pct": 96.52
         },
         {
           "game": "Gold Frenzy Jackpot King",
-          "observed_pct": 0,
+          "observed_pct": 11.36,
           "theoretical_pct": 93.32
         },
         {
           "game": "Gold Strike",
-          "observed_pct": 90.4,
+          "observed_pct": 90.66,
           "theoretical_pct": 94
         },
         {
           "game": "Gold Strike 2",
-          "observed_pct": 57.53,
+          "observed_pct": 132.1,
           "theoretical_pct": 95
         },
         {
           "game": "Gold Strike Bonanza",
-          "observed_pct": 54.23,
+          "observed_pct": 87.18,
           "theoretical_pct": 95
         },
         {
           "game": "Gold Strike Bonanza JK",
-          "observed_pct": 2.38,
+          "observed_pct": 252.94,
           "theoretical_pct": 95.35
         },
         {
           "game": "Gorilla Gold Megaways Power 4 Slots",
-          "observed_pct": 84.53,
+          "observed_pct": 38.52,
           "theoretical_pct": 96
         },
         {
           "game": "Hot Frootastic",
-          "observed_pct": 95.57,
+          "observed_pct": 73.31,
           "theoretical_pct": 95.41
         },
         {
           "game": "House of the Dragon",
-          "observed_pct": 96.54,
+          "observed_pct": 89.21,
           "theoretical_pct": 93
         },
         {
           "game": "Irish Frenzy",
-          "observed_pct": 68.12,
+          "observed_pct": 16.67,
           "theoretical_pct": 96.12
         },
         {
           "game": "Irish Riches Megaways Jackpot King",
-          "observed_pct": 87.14,
+          "observed_pct": 92.85,
           "theoretical_pct": 97.93
         },
         {
+          "game": "Jewel Strike",
+          "observed_pct": 85.03,
+          "theoretical_pct": 96.09
+        },
+        {
+          "game": "Jungle Jackpots",
+          "observed_pct": 10.66,
+          "theoretical_pct": 95.63
+        },
+        {
           "game": "King Kong Cash",
-          "observed_pct": 67.51,
+          "observed_pct": 75.76,
           "theoretical_pct": 95.79
         },
         {
           "game": "King Kong Cash Even Bigger Bananas",
-          "observed_pct": 148.83,
+          "observed_pct": 92.32,
           "theoretical_pct": 94
         },
         {
           "game": "King Kong Cash Even Bigger Bananas 2",
-          "observed_pct": 43.94,
+          "observed_pct": 82.99,
           "theoretical_pct": 95
         },
         {
           "game": "King Kong Cash Even Bigger Bananas 4",
-          "observed_pct": 123.67,
+          "observed_pct": 98.18,
           "theoretical_pct": 95
         },
         {
           "game": "King Kong Cash Go Bananas Jackpot King",
-          "observed_pct": 71.29,
+          "observed_pct": 70.46,
           "theoretical_pct": 97
         },
         {
           "game": "King Kong Cash Jackpot King",
-          "observed_pct": 84.99,
+          "observed_pct": 418.2,
           "theoretical_pct": 97.01
         },
         {
           "game": "King Kong Cash Prize Lines",
-          "observed_pct": 77.27,
+          "observed_pct": 91.31,
           "theoretical_pct": 96.03
         },
         {
           "game": "King Kong Cashpot",
-          "observed_pct": 47.83,
+          "observed_pct": 39.51,
           "theoretical_pct": 95.5
         },
         {
+          "game": "King Kong Cashpot Jackpot King",
+          "observed_pct": 56.34,
+          "theoretical_pct": 97
+        },
+        {
           "game": "King Kong Splash",
-          "observed_pct": 78.06,
+          "observed_pct": 35.09,
           "theoretical_pct": 92
         },
         {
           "game": "King Kong Splash Jackpot King",
-          "observed_pct": 40.77,
+          "observed_pct": 52.26,
           "theoretical_pct": 93.5
         },
         {
           "game": "King Kong Splash Power Play",
-          "observed_pct": 103.36,
+          "observed_pct": 86.72,
           "theoretical_pct": 94
         },
         {
           "game": "King of the West",
-          "observed_pct": 58.25,
+          "observed_pct": 74.53,
           "theoretical_pct": 95.49
         },
         {
           "game": "Kong 3 Even Bigger Bonus",
-          "observed_pct": 86.18,
+          "observed_pct": 96.92,
           "theoretical_pct": 95
         },
         {
           "game": "Kong Even Bigger Balls",
-          "observed_pct": 115.27,
+          "observed_pct": 93.64,
           "theoretical_pct": 94
         },
         {
           "game": "Kong Even More Money",
-          "observed_pct": 0,
+          "observed_pct": 77.11,
           "theoretical_pct": 93
         },
         {
           "game": "Legacy of Ra Megaways",
-          "observed_pct": 44.93,
+          "observed_pct": 117.05,
           "theoretical_pct": 96.01
         },
         {
           "game": "Legacy of the Gods Megaways",
-          "observed_pct": 78.81,
+          "observed_pct": 66.73,
           "theoretical_pct": 96.47
         },
         {
           "game": "Luck O' The Irish Fortune Play",
-          "observed_pct": 4.76,
+          "observed_pct": 25,
           "theoretical_pct": 95.32
         },
         {
           "game": "Luck O' The Irish Fortune Spins",
-          "observed_pct": 93.83,
+          "observed_pct": 102.36,
           "theoretical_pct": 95.05
         },
         {
           "game": "Luck O' The Irish Fortune Spins 2",
-          "observed_pct": 68.5,
+          "observed_pct": 67.77,
           "theoretical_pct": 95.06
         },
         {
+          "game": "Luck O' The Irish Gold Spins",
+          "observed_pct": 78.55,
+          "theoretical_pct": 95
+        },
+        {
           "game": "Lucky Pharaoh",
-          "observed_pct": 22.48,
+          "observed_pct": 91.79,
           "theoretical_pct": 94
         },
         {
           "game": "Magic Mirror Deluxe II",
-          "observed_pct": 35.2,
+          "observed_pct": 85.05,
           "theoretical_pct": 95.63
         },
         {
           "game": "Majestic Fury Megaways",
-          "observed_pct": 82.42,
+          "observed_pct": 148.22,
           "theoretical_pct": 95
         },
         {
           "game": "Majestic Fury Megaways Unleashed",
-          "observed_pct": 142.83,
+          "observed_pct": 111.13,
           "theoretical_pct": 93
         },
         {
           "game": "Majestic Fury Power 5",
-          "observed_pct": 27.54,
+          "observed_pct": 54.39,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Majestic Fury Win Stepper",
+          "observed_pct": 129.82,
           "theoretical_pct": 95
         },
         {
           "game": "Maradona",
-          "observed_pct": 94.04,
+          "observed_pct": 84.77,
           "theoretical_pct": 95.54
         },
         {
           "game": "Maradona El Diez",
-          "observed_pct": 87.84,
+          "observed_pct": 89.32,
           "theoretical_pct": 95
         },
         {
           "game": "Maradona Full House",
-          "observed_pct": 6.87,
+          "observed_pct": 77.25,
           "theoretical_pct": 95.1
         },
         {
           "game": "Maradona Golden Goal",
-          "observed_pct": 104.93,
+          "observed_pct": 84.59,
           "theoretical_pct": 93
         },
         {
           "game": "Maradona:El Pibe De Oro",
-          "observed_pct": 99.92,
+          "observed_pct": 55.93,
           "theoretical_pct": 96.04
         },
         {
-          "game": "Mega Bars FortuneWheel JPK",
-          "observed_pct": 48.72,
-          "theoretical_pct": 95
-        },
-        {
-          "game": "Mega Bars Jackpot King",
-          "observed_pct": 63.45,
-          "theoretical_pct": 97.5
-        },
-        {
           "game": "Mega Charged Cash",
-          "observed_pct": 92.05,
+          "observed_pct": 41.82,
           "theoretical_pct": 95
         },
         {
           "game": "Midas King of Gold",
-          "observed_pct": 52.3,
+          "observed_pct": 80.57,
           "theoretical_pct": 95
         },
         {
           "game": "Mighty Griffin Megaways Jackpot King",
-          "observed_pct": 77.93,
+          "observed_pct": 82.86,
           "theoretical_pct": 97.46
         },
         {
           "game": "Multi Wild",
-          "observed_pct": 95.42,
+          "observed_pct": 90.26,
           "theoretical_pct": 96.9
         },
         {
           "game": "Napoleaon 2 Fat Stacks",
-          "observed_pct": 61.36,
+          "observed_pct": 68.12,
           "theoretical_pct": 94.4
         },
         {
           "game": "Napoleon Deluxe",
-          "observed_pct": 87.25,
+          "observed_pct": 63.76,
           "theoretical_pct": 94
         },
         {
           "game": "Napoleon Megaways",
-          "observed_pct": 79.05,
+          "observed_pct": 48.44,
           "theoretical_pct": 92
         },
         {
           "game": "Napoleon: Rise of an Empire",
-          "observed_pct": 95.77,
+          "observed_pct": 82.43,
           "theoretical_pct": 95.96
         },
         {
           "game": "Pirates Bounty Megaways",
-          "observed_pct": 83.59,
+          "observed_pct": 75.08,
           "theoretical_pct": 96.5
         },
         {
           "game": "Pirates Frenzy",
-          "observed_pct": 95.22,
+          "observed_pct": 90.28,
           "theoretical_pct": 96.12
         },
         {
           "game": "Plenty O' Fish",
-          "observed_pct": 40.7,
+          "observed_pct": 36.22,
           "theoretical_pct": 93
         },
         {
+          "game": "Primal Megaways",
+          "observed_pct": 78.63,
+          "theoretical_pct": 96.76
+        },
+        {
           "game": "Red Hot Catch",
-          "observed_pct": 105.1,
+          "observed_pct": 109.46,
           "theoretical_pct": 93
         },
         {
           "game": "Red Hot Chili",
-          "observed_pct": 97.83,
+          "observed_pct": 93.42,
           "theoretical_pct": 93
         },
         {
           "game": "Reel King Hot To Pot Jackpot King",
-          "observed_pct": 66.13,
+          "observed_pct": 68.62,
           "theoretical_pct": 92.5
         },
         {
           "game": "Return of Kong megaways",
-          "observed_pct": 81.2,
+          "observed_pct": 92.69,
           "theoretical_pct": 96.03
         },
         {
           "game": "Rick & Morty Strike Back",
-          "observed_pct": 123,
+          "observed_pct": 81.8,
           "theoretical_pct": 95
         },
         {
           "game": "Rick and Morty Megaways",
-          "observed_pct": 74.83,
+          "observed_pct": 97.81,
           "theoretical_pct": 96.55
         },
         {
           "game": "Rick and Morty WLDD",
-          "observed_pct": 81.34,
+          "observed_pct": 97.85,
           "theoretical_pct": 96.14
         },
         {
           "game": "Rick and Morty WLDD JK",
-          "observed_pct": 99.67,
+          "observed_pct": 88.89,
           "theoretical_pct": 97
         },
         {
+          "game": "Rise Of Atlantis",
+          "observed_pct": 51.32,
+          "theoretical_pct": 96.01
+        },
+        {
           "game": "Rise of Atlantis II",
-          "observed_pct": 90.5,
+          "observed_pct": 115.85,
           "theoretical_pct": 94
         },
         {
+          "game": "Rise Of Atlantis Legacy",
+          "observed_pct": 100.54,
+          "theoretical_pct": 93
+        },
+        {
+          "game": "Rome: Rise of an Empire",
+          "observed_pct": 81.2,
+          "theoretical_pct": 94.51
+        },
+        {
           "game": "Safari Gold Megaways",
-          "observed_pct": 95.16,
+          "observed_pct": 69.2,
           "theoretical_pct": 96.5
         },
         {
           "game": "Saint Nicked",
-          "observed_pct": 77.26,
+          "observed_pct": 113.61,
           "theoretical_pct": 96.25
         },
         {
           "game": "Saint Nicked 2",
-          "observed_pct": 138.03,
+          "observed_pct": 90.8,
           "theoretical_pct": 96
         },
         {
           "game": "Saint Nicked 2 Jackpot King",
-          "observed_pct": 54.09,
+          "observed_pct": 81.84,
           "theoretical_pct": 92.5
         },
         {
+          "game": "Saint Nicked 3",
+          "observed_pct": 56.15,
+          "theoretical_pct": 95
+        },
+        {
           "game": "Sweet Success Megaways",
-          "observed_pct": 86.77,
+          "observed_pct": 112.61,
           "theoretical_pct": 96.06
         },
         {
           "game": "Ted",
-          "observed_pct": 89.77,
+          "observed_pct": 95.8,
           "theoretical_pct": 95.8
         },
         {
           "game": "Ted Cashlock",
-          "observed_pct": 154,
+          "observed_pct": 67.02,
           "theoretical_pct": 95.07
         },
         {
           "game": "Ted Jackpot King",
-          "observed_pct": 80.33,
+          "observed_pct": 61.04,
           "theoretical_pct": 95.2
         },
         {
           "game": "Ted Megaways",
-          "observed_pct": 71.63,
+          "observed_pct": 112.03,
           "theoretical_pct": 96.03
         },
         {
           "game": "Temple of Treasure Megaways",
-          "observed_pct": 76.89,
+          "observed_pct": 67.55,
           "theoretical_pct": 96.46
         },
         {
+          "game": "Thai Flower megaways",
+          "observed_pct": 101.62,
+          "theoretical_pct": 95.49
+        },
+        {
           "game": "The Flinstones",
-          "observed_pct": 36.69,
+          "observed_pct": 18.52,
           "theoretical_pct": 95
         },
         {
           "game": "The Flintstones Rocky Riches",
-          "observed_pct": 448.05,
+          "observed_pct": 90.15,
           "theoretical_pct": 92
         },
         {
+          "game": "The Flintstones Rocky Riches Jackpot King",
+          "observed_pct": 0,
+          "theoretical_pct": 92.5
+        },
+        {
           "game": "The G.O.A.T.",
-          "observed_pct": 6.92,
+          "observed_pct": 149.36,
           "theoretical_pct": 95.51
         },
         {
           "game": "The Goonies",
-          "observed_pct": 93.37,
+          "observed_pct": 84.79,
           "theoretical_pct": 96
         },
         {
           "game": "The Goonies Cash Inferno",
-          "observed_pct": 82.9,
+          "observed_pct": 73.72,
           "theoretical_pct": 93
         },
         {
           "game": "The Goonies Hey you guys!",
-          "observed_pct": 46.21,
+          "observed_pct": 75.7,
           "theoretical_pct": 95
         },
         {
           "game": "The Goonies Jackpot King",
-          "observed_pct": 70.76,
+          "observed_pct": 79.95,
           "theoretical_pct": 95.06
         },
         {
           "game": "The Goonies Megaways",
-          "observed_pct": 73.63,
+          "observed_pct": 109.62,
           "theoretical_pct": 95
         },
         {
           "game": "The Goonies Megaways Quest For Treasure Jackpot King",
-          "observed_pct": 99.13,
+          "observed_pct": 123.53,
           "theoretical_pct": 94.5
         },
         {
           "game": "The Goonies Quest For Treasure 2",
-          "observed_pct": 94.49,
+          "observed_pct": 85.55,
           "theoretical_pct": 95
         },
         {
           "game": "The Goonies Quest for Treasure 3",
-          "observed_pct": 92.99,
+          "observed_pct": 86.47,
           "theoretical_pct": 94
         },
         {
           "game": "The Goonies Return",
-          "observed_pct": 86.01,
+          "observed_pct": 90.9,
           "theoretical_pct": 95.5
         },
         {
+          "game": "The Pig Wizard Cash Lock",
+          "observed_pct": 62.81,
+          "theoretical_pct": 93
+        },
+        {
+          "game": "The Pig Wizard Jackpot King",
+          "observed_pct": 96.55,
+          "theoretical_pct": 92.66
+        },
+        {
           "game": "Tiki Treasures Megaways Jackpot King",
-          "observed_pct": 70.6,
+          "observed_pct": 31.33,
           "theoretical_pct": 97
         },
         {
           "game": "Triple Action Cash Strike",
-          "observed_pct": 114.65,
+          "observed_pct": 67.68,
           "theoretical_pct": 92
         },
         {
+          "game": "Valletta Megaways",
+          "observed_pct": 29.73,
+          "theoretical_pct": 96.45
+        },
+        {
           "game": "Vikings Unleashed megaways",
-          "observed_pct": 105.54,
+          "observed_pct": 77.32,
           "theoretical_pct": 96.5
         },
         {
           "game": "Voodoo Temple",
-          "observed_pct": 114.95,
+          "observed_pct": 88.22,
           "theoretical_pct": 94.5
         },
         {
           "game": "Wild Antics",
-          "observed_pct": 65.69,
+          "observed_pct": 77.58,
           "theoretical_pct": 95.51
         },
         {
           "game": "Wish Upon a Jackpot",
-          "observed_pct": 89.18,
+          "observed_pct": 72.21,
           "theoretical_pct": 92.46
         },
         {
           "game": "Wish Upon a Jackpot Megaways",
-          "observed_pct": 57,
+          "observed_pct": 85.7,
           "theoretical_pct": 95.99
         },
         {
+          "game": "Wish Upon a Leprechaun Jackpot King",
+          "observed_pct": 76.34,
+          "theoretical_pct": 94.56
+        },
+        {
           "game": "Wish Upon a Leprechaun Megaways",
-          "observed_pct": 98.65,
+          "observed_pct": 73.68,
           "theoretical_pct": 95.5
         },
         {
-          "game": "Wolf Fury Fire Blitz",
-          "observed_pct": 7.81,
-          "theoretical_pct": 92
-        },
-        {
           "game": "Wolf Legend Gold Megaways",
-          "observed_pct": 105.26,
+          "observed_pct": 116.82,
           "theoretical_pct": 95
         },
         {
           "game": "Wolf Legend Megaways",
-          "observed_pct": 108.06,
+          "observed_pct": 102.33,
           "theoretical_pct": 96.21
         },
         {
           "game": "Wolf Legend Spin Boost",
-          "observed_pct": 72.81,
+          "observed_pct": 147.28,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Yogi Bear",
+          "observed_pct": 6.25,
           "theoretical_pct": 95
         },
         {
           "game": "Yogi Bear Jackpot King",
-          "observed_pct": 544.44,
+          "observed_pct": 50,
           "theoretical_pct": 92.5
         }
       ]
@@ -5492,647 +5652,687 @@
       "provider": "BOOMING",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:56:34.480Z",
+      "collected_utc": "2026-12-04T12:38:34.505Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 127 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 135 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "64 Gold Coins Hold and Win",
-          "observed_pct": 53.33,
+          "observed_pct": 52.29,
           "theoretical_pct": 95.9
         },
         {
-          "game": "64 Presents Hold and Win",
-          "observed_pct": 186.84,
+          "game": "64 Gold Coins Hold and Win 20000",
+          "observed_pct": 24.75,
+          "theoretical_pct": 96
+        },
+        {
+          "game": "64 Nuggets Hold and Win",
+          "observed_pct": 27.78,
           "theoretical_pct": 95.9
         },
         {
           "game": "Arabian Spins",
-          "observed_pct": 85.51,
+          "observed_pct": 79.77,
           "theoretical_pct": 96.55
         },
         {
           "game": "Bamboo Wilds",
-          "observed_pct": 20,
+          "observed_pct": 88.95,
           "theoretical_pct": 95.6
         },
         {
           "game": "Bang Bang",
-          "observed_pct": 72.42,
+          "observed_pct": 72.73,
           "theoretical_pct": 96
         },
         {
-          "game": "Berserkin' Buffalo Power Hit",
-          "observed_pct": 58.89,
-          "theoretical_pct": 96
+          "game": "Bang Bang Reloaded",
+          "observed_pct": 13.75,
+          "theoretical_pct": 95.7
         },
         {
           "game": "Big Apple Wins",
-          "observed_pct": 59.82,
+          "observed_pct": 96.3,
           "theoretical_pct": 96
         },
         {
           "game": "Billy Bob Boom",
-          "observed_pct": 93.41,
+          "observed_pct": 97.15,
           "theoretical_pct": 95.2
         },
         {
           "game": "Black Friday Cart Craze",
-          "observed_pct": 78.94,
+          "observed_pct": 57.44,
           "theoretical_pct": 95.6
         },
         {
           "game": "Blazin' Bonus",
-          "observed_pct": 97.32,
+          "observed_pct": 73.11,
           "theoretical_pct": 95.9
         },
         {
           "game": "Blazing Bullets: Hold and Win",
-          "observed_pct": 84.97,
+          "observed_pct": 92.04,
           "theoretical_pct": 95.8
         },
         {
           "game": "Bonza Bucks Hold and Win Extreme 10000",
-          "observed_pct": 69.89,
+          "observed_pct": 96.48,
           "theoretical_pct": 95.9
         },
         {
           "game": "Book of Poseidon",
-          "observed_pct": 58.94,
+          "observed_pct": 99.24,
           "theoretical_pct": 95.7
         },
         {
           "game": "Book of Tombs",
-          "observed_pct": 74.32,
+          "observed_pct": 67.42,
           "theoretical_pct": 95.4
         },
         {
           "game": "Booming Bananas",
-          "observed_pct": 88.84,
+          "observed_pct": 84.16,
           "theoretical_pct": 96.55
         },
         {
           "game": "Booming Buffalo Hold and Win Extreme 25000",
-          "observed_pct": 28.57,
+          "observed_pct": 173.68,
           "theoretical_pct": 96.1
         },
         {
           "game": "Booming Seven Deluxe",
-          "observed_pct": 106.56,
+          "observed_pct": 71.69,
           "theoretical_pct": 96.55
         },
         {
           "game": "Booming Seven Deluxe Legacy",
-          "observed_pct": 0,
+          "observed_pct": 97.61,
           "theoretical_pct": 96.1
         },
         {
+          "game": "Boomshakalaka",
+          "observed_pct": 75.39,
+          "theoretical_pct": 95.85
+        },
+        {
           "game": "Boomstick Blast: Link & Loot",
-          "observed_pct": 52.88,
+          "observed_pct": 91.36,
           "theoretical_pct": 96
         },
         {
           "game": "Buffalo Hold and Win",
-          "observed_pct": 46.93,
+          "observed_pct": 96.75,
           "theoretical_pct": 95.9
         },
         {
           "game": "Buffalo Hold and Win Extreme",
-          "observed_pct": 93.52,
+          "observed_pct": 93.74,
           "theoretical_pct": 95.5
         },
         {
           "game": "Buffalo Hold and Win Extreme 10000",
-          "observed_pct": 96.22,
+          "observed_pct": 96.08,
           "theoretical_pct": 95.9
         },
         {
           "game": "Burning Classics",
-          "observed_pct": 97.12,
+          "observed_pct": 92.91,
           "theoretical_pct": 96.1
         },
         {
           "game": "Burning Classics 2",
-          "observed_pct": 77.88,
+          "observed_pct": 85.97,
           "theoretical_pct": 96.1
         },
         {
           "game": "Burning Classics 5000",
-          "observed_pct": 150.77,
+          "observed_pct": 84.38,
           "theoretical_pct": 96
         },
         {
+          "game": "Burning Classics go Wild",
+          "observed_pct": 90.75,
+          "theoretical_pct": 95.9
+        },
+        {
           "game": "Burning Classics Royal Edition",
-          "observed_pct": 73.61,
+          "observed_pct": 154.51,
           "theoretical_pct": 96.1
         },
         {
           "game": "Burning love",
-          "observed_pct": 76.62,
+          "observed_pct": 63.85,
           "theoretical_pct": 96.1
         },
         {
-          "game": "Butterfly Charms",
-          "observed_pct": 50.71,
-          "theoretical_pct": 95.5
-        },
-        {
           "game": "Cash Pig",
-          "observed_pct": 60.66,
+          "observed_pct": 87.01,
           "theoretical_pct": 95.11
         },
         {
           "game": "Cash Pig 2",
-          "observed_pct": 72.46,
+          "observed_pct": 73.46,
           "theoretical_pct": 95.6
         },
         {
           "game": "Cash Pig 2 15000",
-          "observed_pct": 83.43,
+          "observed_pct": 100.35,
           "theoretical_pct": 95.8
         },
         {
           "game": "Classic Coins",
-          "observed_pct": 55.11,
+          "observed_pct": 95.47,
           "theoretical_pct": 95.6
         },
         {
           "game": "Classic Fantastic",
-          "observed_pct": 95.44,
+          "observed_pct": 87.56,
           "theoretical_pct": 97
         },
         {
           "game": "Classico",
-          "observed_pct": 87.81,
+          "observed_pct": 96.36,
           "theoretical_pct": 96
         },
         {
           "game": "Coin Crusher",
-          "observed_pct": 48.48,
+          "observed_pct": 13.5,
           "theoretical_pct": 95.8
         },
         {
           "game": "Crack the Bank Hold and Win",
-          "observed_pct": 138.73,
+          "observed_pct": 155.4,
           "theoretical_pct": 95.7
         },
         {
           "game": "Diamond Forge: Link & Loot",
-          "observed_pct": 61.69,
+          "observed_pct": 89.55,
           "theoretical_pct": 96
         },
         {
+          "game": "Diamond Hits",
+          "observed_pct": 66.55,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Diamond Hits Trio: InstaStrike",
+          "observed_pct": 87.98,
+          "theoretical_pct": 95.7
+        },
+        {
           "game": "Diamond Riches",
-          "observed_pct": 66.78,
+          "observed_pct": 62.8,
           "theoretical_pct": 95.5
         },
         {
           "game": "Diamonds of Liberty",
-          "observed_pct": 68.62,
+          "observed_pct": 61.98,
           "theoretical_pct": 95.5
         },
         {
           "game": "Dice Dice Baby",
-          "observed_pct": 166.4,
+          "observed_pct": 81.63,
           "theoretical_pct": 95.4
         },
         {
           "game": "Dog Heist Shift 'N' Win",
-          "observed_pct": 117.48,
+          "observed_pct": 107.25,
           "theoretical_pct": 95.8
         },
         {
+          "game": "Dynamite Trio",
+          "observed_pct": 100,
+          "theoretical_pct": 95.6
+        },
+        {
           "game": "Fish Tales Colossal Catch: Link & Loot",
-          "observed_pct": 113,
+          "observed_pct": 121.17,
           "theoretical_pct": 96
         },
         {
           "game": "Fish Tales Double Catch",
-          "observed_pct": 84.17,
+          "observed_pct": 93.91,
           "theoretical_pct": 96.1
         },
         {
           "game": "Fish Tales Halloween",
-          "observed_pct": 58.57,
-          "theoretical_pct": 96.1
-        },
-        {
-          "game": "Fish Tales Monster Bass",
-          "observed_pct": 62.96,
+          "observed_pct": 64.99,
           "theoretical_pct": 96.1
         },
         {
           "game": "Fish Tales Monster Bass 10000",
-          "observed_pct": 99.39,
+          "observed_pct": 105.35,
           "theoretical_pct": 95.9
         },
         {
           "game": "Fish Tales: Double Catch Max Scatter",
-          "observed_pct": 96.38,
+          "observed_pct": 97.01,
           "theoretical_pct": 96
         },
         {
           "game": "Flaming Chillies",
-          "observed_pct": 89.72,
+          "observed_pct": 85.6,
           "theoretical_pct": 95.5
         },
         {
+          "game": "Fortune & Finery",
+          "observed_pct": 138.07,
+          "theoretical_pct": 95.1
+        },
+        {
+          "game": "Fortune Paw",
+          "observed_pct": 64.51,
+          "theoretical_pct": 96.1
+        },
+        {
           "game": "Fortune Surge",
-          "observed_pct": 94.67,
+          "observed_pct": 96.93,
           "theoretical_pct": 96.1
         },
         {
           "game": "Freezing Classics",
-          "observed_pct": 96.74,
+          "observed_pct": 92.31,
           "theoretical_pct": 96
         },
         {
-          "game": "Fruit Heaven Hold and Win",
-          "observed_pct": 16.84,
-          "theoretical_pct": 96
-        },
-        {
-          "game": "Gates of Hercules 10000",
-          "observed_pct": 150.15,
+          "game": "Gamblelicious Hold and Win",
+          "observed_pct": 48.11,
           "theoretical_pct": 95.9
         },
         {
+          "game": "Gates of Hercules 10000",
+          "observed_pct": 130.13,
+          "theoretical_pct": 95.9
+        },
+        {
+          "game": "Gold and Glamour Hold and Win",
+          "observed_pct": 31.2,
+          "theoretical_pct": 95.6
+        },
+        {
           "game": "Gold Gold Gold",
-          "observed_pct": 84.03,
+          "observed_pct": 85.8,
           "theoretical_pct": 96
         },
         {
           "game": "Gold Gold Gold 5000",
-          "observed_pct": 96.99,
+          "observed_pct": 82.89,
           "theoretical_pct": 96
         },
         {
           "game": "Gold Gold Gold Hold and Win",
-          "observed_pct": 137.17,
+          "observed_pct": 78.84,
           "theoretical_pct": 95.6
         },
         {
-          "game": "Gold Hunter",
-          "observed_pct": 45.81,
-          "theoretical_pct": 95.5
-        },
-        {
           "game": "Golden Profits",
-          "observed_pct": 86.87,
+          "observed_pct": 96.33,
           "theoretical_pct": 96.99
         },
         {
+          "game": "Greedy for Gold Power Hit",
+          "observed_pct": 47.22,
+          "theoretical_pct": 95.9
+        },
+        {
           "game": "Greedy for Gold: Hold and Win",
-          "observed_pct": 72.3,
+          "observed_pct": 116.05,
           "theoretical_pct": 95.6
         },
         {
           "game": "Greek Legends",
-          "observed_pct": 80.87,
+          "observed_pct": 59.9,
           "theoretical_pct": 96
         },
         {
           "game": "Henhouse Hustle: Hold and Win",
-          "observed_pct": 25,
+          "observed_pct": 0,
           "theoretical_pct": 95.8
         },
         {
           "game": "Holly Jolly Bonanza",
-          "observed_pct": 39.17,
+          "observed_pct": 47.08,
           "theoretical_pct": 96.6
         },
         {
-          "game": "Holly Jolly Bonanza 2",
-          "observed_pct": 58.77,
-          "theoretical_pct": 96.1
-        },
-        {
-          "game": "Hooked",
-          "observed_pct": 18.97,
-          "theoretical_pct": 95.44
-        },
-        {
           "game": "Horror House",
-          "observed_pct": 90.91,
+          "observed_pct": 64.7,
           "theoretical_pct": 96
         },
         {
           "game": "Howling Wolves",
-          "observed_pct": 88.21,
+          "observed_pct": 118.17,
           "theoretical_pct": 95.49
         },
         {
           "game": "Howling Wolves Megaways",
-          "observed_pct": 0,
+          "observed_pct": 389.53,
           "theoretical_pct": 96
         },
         {
           "game": "Inferno Fortune InstaStrike",
-          "observed_pct": 42.27,
+          "observed_pct": 120,
           "theoretical_pct": 95.5
         },
         {
           "game": "Inferno Fortune Power Hit",
-          "observed_pct": 160.13,
+          "observed_pct": 81.72,
           "theoretical_pct": 96
         },
         {
           "game": "Jam Bonanza",
-          "observed_pct": 66.4,
+          "observed_pct": 148.27,
           "theoretical_pct": 96.6
         },
         {
           "game": "Jester's Bells Bonanza",
-          "observed_pct": 46.76,
+          "observed_pct": 78.7,
           "theoretical_pct": 95.9
         },
         {
           "game": "Khan's Wild Quest",
-          "observed_pct": 135.21,
+          "observed_pct": 189.54,
           "theoretical_pct": 96
         },
         {
           "game": "King Cobra",
-          "observed_pct": 140.22,
+          "observed_pct": 69.34,
           "theoretical_pct": 95.6
         },
         {
           "game": "Legendary Diamond",
-          "observed_pct": 115.65,
+          "observed_pct": 66.44,
           "theoretical_pct": 95.6
         },
         {
+          "game": "Liberty and Freedom Hold and Win Extreme 10000",
+          "observed_pct": 32.22,
+          "theoretical_pct": 95.1
+        },
+        {
           "game": "Lucky Charms Trio",
-          "observed_pct": 225.17,
+          "observed_pct": 65.2,
           "theoretical_pct": 95.4
         },
         {
           "game": "Lucky Oasis",
-          "observed_pct": 76.52,
+          "observed_pct": 56.31,
           "theoretical_pct": 96
         },
         {
           "game": "Lucky Scarabs",
-          "observed_pct": 86.57,
+          "observed_pct": 39.54,
           "theoretical_pct": 95.48
         },
         {
           "game": "Mammoth Tundra",
-          "observed_pct": 63.48,
+          "observed_pct": 37.5,
           "theoretical_pct": 95.4
         },
         {
           "game": "Megahops Megaways",
-          "observed_pct": 98.5,
+          "observed_pct": 87.56,
           "theoretical_pct": 96.7
         },
         {
+          "game": "Money Inc",
+          "observed_pct": 75.25,
+          "theoretical_pct": 95.5
+        },
+        {
           "game": "Mr. Oinksters Hold and Win",
-          "observed_pct": 82.86,
+          "observed_pct": 90.81,
           "theoretical_pct": 95.6
         },
         {
           "game": "Mr. Oinkster's Hold and Win 10000",
-          "observed_pct": 80.47,
+          "observed_pct": 94.07,
           "theoretical_pct": 95.6
         },
         {
           "game": "Mr. Oinkster's Key to Riches",
-          "observed_pct": 83.16,
+          "observed_pct": 88.39,
           "theoretical_pct": 95.8
         },
         {
           "game": "Paris Nights",
-          "observed_pct": 71.42,
+          "observed_pct": 98.93,
           "theoretical_pct": 96
         },
         {
           "game": "Payday Pig",
-          "observed_pct": 65.16,
+          "observed_pct": 84.38,
           "theoretical_pct": 95.6
         },
         {
           "game": "Pinata Wildz",
-          "observed_pct": 55.6,
+          "observed_pct": 100.1,
           "theoretical_pct": 95.4
         },
         {
           "game": "Polar Buffalo Hold and Win Extreme 25000",
-          "observed_pct": 87.12,
+          "observed_pct": 51.82,
           "theoretical_pct": 96.1
         },
         {
-          "game": "Power of Atlantis Trio",
-          "observed_pct": 89.56,
-          "theoretical_pct": 95.6
+          "game": "Power of Hercules Bonanza",
+          "observed_pct": 43.05,
+          "theoretical_pct": 95.9
         },
         {
           "game": "Power of Olympus",
-          "observed_pct": 51.73,
+          "observed_pct": 65.26,
           "theoretical_pct": 95.6
         },
         {
           "game": "Power of Rome",
-          "observed_pct": 16.95,
+          "observed_pct": 75.83,
           "theoretical_pct": 95.6
         },
         {
           "game": "Primal Buffalo PowerGrid",
-          "observed_pct": 98.17,
+          "observed_pct": 90.26,
           "theoretical_pct": 96.1
         },
         {
+          "game": "Raccoon Raiders",
+          "observed_pct": 125,
+          "theoretical_pct": 95.6
+        },
+        {
           "game": "Ra's Relics Bonanza",
-          "observed_pct": 54.42,
+          "observed_pct": 45.29,
           "theoretical_pct": 96.1
         },
         {
           "game": "Reels Paradise",
-          "observed_pct": 94.35,
+          "observed_pct": 112.22,
           "theoretical_pct": 95.9
         },
         {
           "game": "Regal Coins Hold and Win",
-          "observed_pct": 93.08,
+          "observed_pct": 76.45,
           "theoretical_pct": 95.7
         },
         {
           "game": "Rhino Hold and Win",
-          "observed_pct": 1437.5,
+          "observed_pct": 0,
           "theoretical_pct": 95.9
         },
         {
           "game": "Roll the Dice",
-          "observed_pct": 92.52,
+          "observed_pct": 91.98,
           "theoretical_pct": 96.2
         },
         {
           "game": "Ronaldinho Spins",
-          "observed_pct": 99.12,
+          "observed_pct": 106.25,
           "theoretical_pct": 95.5
         },
         {
           "game": "Ronaldinho's Streetball Bonanza",
-          "observed_pct": 74.07,
+          "observed_pct": 96.25,
           "theoretical_pct": 96.1
         },
         {
-          "game": "Sacred Buffalo",
-          "observed_pct": 176.37,
-          "theoretical_pct": 95.6
-        },
-        {
           "game": "Santa in Vegas",
-          "observed_pct": 47.99,
+          "observed_pct": 72.66,
           "theoretical_pct": 95.6
         },
         {
           "game": "Secret Book of Amun Ra",
-          "observed_pct": 82.62,
+          "observed_pct": 79.03,
           "theoretical_pct": 95.4
         },
         {
           "game": "Show Master",
-          "observed_pct": 293.38,
+          "observed_pct": 116.78,
           "theoretical_pct": 95.5
         },
         {
           "game": "Show Me The Mummy",
-          "observed_pct": 44.97,
+          "observed_pct": 144.06,
           "theoretical_pct": 95.36
         },
         {
           "game": "Sphinx Fortune",
-          "observed_pct": 18.89,
+          "observed_pct": 37.53,
           "theoretical_pct": 95.3
         },
         {
+          "game": "Spooktacular Bonanza",
+          "observed_pct": 666.27,
+          "theoretical_pct": 96.6
+        },
+        {
           "game": "Starlight Riches",
-          "observed_pct": 45.79,
+          "observed_pct": 117.93,
           "theoretical_pct": 95.5
         },
         {
           "game": "Sticky Bombs",
-          "observed_pct": 33.41,
+          "observed_pct": 31.56,
           "theoretical_pct": 95.8
         },
         {
           "game": "Sugar Skulls",
-          "observed_pct": 40.63,
+          "observed_pct": 57.67,
           "theoretical_pct": 95.93
         },
         {
           "game": "Super Duper",
-          "observed_pct": 94.58,
+          "observed_pct": 88.35,
           "theoretical_pct": 97
         },
         {
           "game": "Tasty Bonanza",
-          "observed_pct": 97.24,
+          "observed_pct": 80.62,
           "theoretical_pct": 96.1
         },
         {
           "game": "Tasty Bonanza 10000",
-          "observed_pct": 120.09,
+          "observed_pct": 63.92,
           "theoretical_pct": 95.9
         },
         {
           "game": "Tasty Bonanza Max Scatter",
-          "observed_pct": 85.86,
+          "observed_pct": 95.61,
           "theoretical_pct": 96.1
         },
         {
-          "game": "Tasty Rush Sweet Spots",
-          "observed_pct": 66.27,
-          "theoretical_pct": 95.9
-        },
-        {
           "game": "The Mighty Toro",
-          "observed_pct": 83.37,
+          "observed_pct": 103.27,
           "theoretical_pct": 95.6
         },
         {
           "game": "The Wild Wings of Phoenix",
-          "observed_pct": 77.97,
+          "observed_pct": 72.05,
           "theoretical_pct": 95.4
         },
         {
           "game": "The Wild Wings of Phoenix Deluxe",
-          "observed_pct": 98.87,
+          "observed_pct": 89.17,
           "theoretical_pct": 95.5
         },
         {
           "game": "Thunder Eagle Hold and Win Extreme 10000",
-          "observed_pct": 103.44,
+          "observed_pct": 101.42,
           "theoretical_pct": 95.9
         },
         {
           "game": "TNT Bonanza",
-          "observed_pct": 96.23,
+          "observed_pct": 161.37,
           "theoretical_pct": 96.6
         },
         {
           "game": "Trollfufu Bonanza",
-          "observed_pct": 126.25,
+          "observed_pct": 74.96,
           "theoretical_pct": 96.1
         },
         {
           "game": "Twin Buffalo: Hold & Win",
-          "observed_pct": 83.06,
+          "observed_pct": 115.91,
           "theoretical_pct": 95.6
         },
         {
           "game": "Ultimate Hold 'N' Win",
-          "observed_pct": 88.44,
+          "observed_pct": 191.63,
           "theoretical_pct": 95.4
         },
         {
+          "game": "Ultra Buffalo Hold and Win",
+          "observed_pct": 71.26,
+          "theoretical_pct": 95.6
+        },
+        {
           "game": "Valley Of Pharaohs",
-          "observed_pct": 101.31,
+          "observed_pct": 64.95,
           "theoretical_pct": 95.51
         },
         {
           "game": "Vampires: Blood Moon",
-          "observed_pct": 80.17,
+          "observed_pct": 98.89,
           "theoretical_pct": 95.8
         },
         {
           "game": "Vegas Wins",
-          "observed_pct": 114.12,
+          "observed_pct": 90.3,
           "theoretical_pct": 96
         },
         {
           "game": "Way of the Wolf Hold and Win Extreme 10000",
-          "observed_pct": 83.77,
+          "observed_pct": 95.85,
           "theoretical_pct": 95.9
         },
         {
           "game": "Wild Bonus Re-Spins",
-          "observed_pct": 52.35,
+          "observed_pct": 58.25,
           "theoretical_pct": 96
         },
         {
           "game": "Wild Diamond 7x",
-          "observed_pct": 89.26,
+          "observed_pct": 81.33,
           "theoretical_pct": 96.69
         },
         {
-          "game": "Wild Pride",
-          "observed_pct": 103.85,
-          "theoretical_pct": 95.08
-        },
-        {
           "game": "Wild Wild Vegas",
-          "observed_pct": 71.88,
+          "observed_pct": 76.29,
           "theoretical_pct": 96
         },
         {
+          "game": "Witches Wild Brew",
+          "observed_pct": 98.18,
+          "theoretical_pct": 95.13
+        },
+        {
           "game": "Wizarding Wins",
-          "observed_pct": 256.08,
+          "observed_pct": 75.4,
           "theoretical_pct": 95.9
         }
       ]
@@ -6141,102 +6341,1004 @@
       "provider": "BRAGG",
       "status": "CAPTURED_UNVERIFIED",
       "window_type": "daily",
-      "date_from": "30/11/2026",
-      "date_to": "30/11/2026",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
       "source_url": "https://www.betflag.it/RtpTable.aspx",
-      "collected_utc": "2026-12-04T06:56:52.490Z",
+      "collected_utc": "2026-12-04T12:38:52.429Z",
       "pages": 1,
       "expected_rows": null,
-      "message": "Cattura automatica Chrome V2.4: 17 righe visualizzate per il 30/11/2026; nessuna paginazione rilevata. Completezza del catalogo non certificata dalla fonte.",
+      "message": "Chrome V2.5.1: 24 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
       "rows": [
         {
           "game": "40 Hot Diamond Desire",
-          "observed_pct": 13.33,
+          "observed_pct": 32.5,
           "theoretical_pct": 94.04
         },
         {
           "game": "5 Flaring Fruits",
-          "observed_pct": 24.94,
+          "observed_pct": 97.53,
           "theoretical_pct": 94.13
         },
         {
+          "game": "7 Fates",
+          "observed_pct": 23.64,
+          "theoretical_pct": 94.08
+        },
+        {
           "game": "Book of Oasis",
-          "observed_pct": 64.75,
+          "observed_pct": 10.76,
           "theoretical_pct": 94.09
         },
         {
-          "game": "Books & Bulls",
-          "observed_pct": 43.76,
-          "theoretical_pct": 94.11
+          "game": "Carts of Cash",
+          "observed_pct": 37.16,
+          "theoretical_pct": 94.12
+        },
+        {
+          "game": "Crazy Jokers",
+          "observed_pct": 43.92,
+          "theoretical_pct": 94.13
         },
         {
           "game": "Devil's Lock",
-          "observed_pct": 11.02,
+          "observed_pct": 9.47,
           "theoretical_pct": 94
         },
         {
-          "game": "Dollars & Dreams Egyptian Magic",
-          "observed_pct": 6.45,
+          "game": "Diamond Safari",
+          "observed_pct": 0,
+          "theoretical_pct": 94.48
+        },
+        {
+          "game": "Dreamy Genie",
+          "observed_pct": 105.31,
           "theoretical_pct": 94.02
         },
         {
           "game": "Fancy Fruits",
-          "observed_pct": 85.29,
+          "observed_pct": 0,
           "theoretical_pct": 94.13
         },
         {
           "game": "Fruit Mania",
-          "observed_pct": 33.33,
+          "observed_pct": 0,
           "theoretical_pct": 94.14
         },
         {
+          "game": "Golden Gals Cash Towers",
+          "observed_pct": 40.91,
+          "theoretical_pct": 92.27
+        },
+        {
           "game": "Golden Treasures",
-          "observed_pct": 47.86,
+          "observed_pct": 38.57,
           "theoretical_pct": 94.01
         },
         {
+          "game": "Happy Lucky",
+          "observed_pct": 200,
+          "theoretical_pct": 93.99
+        },
+        {
           "game": "La Dolce Vita",
-          "observed_pct": 47.37,
+          "observed_pct": 415.94,
           "theoretical_pct": 94.13
         },
         {
-          "game": "Mermaid Pays 50",
-          "observed_pct": 5.33,
-          "theoretical_pct": 93.97
+          "game": "Lava Lions",
+          "observed_pct": 53.04,
+          "theoretical_pct": 94.11
+        },
+        {
+          "game": "Maiale Da Soldi",
+          "observed_pct": 27.5,
+          "theoretical_pct": 94.13
+        },
+        {
+          "game": "Mermaid Pays 100",
+          "observed_pct": 0,
+          "theoretical_pct": 93.99
+        },
+        {
+          "game": "Professor Big Win",
+          "observed_pct": 62.06,
+          "theoretical_pct": 94.07
         },
         {
           "game": "Ramses Book",
-          "observed_pct": 57.41,
+          "observed_pct": 14.89,
           "theoretical_pct": 94.09
         },
         {
-          "game": "Roman Legion",
-          "observed_pct": 31.65,
-          "theoretical_pct": 94.12
+          "game": "Roman Legion Extreme",
+          "observed_pct": 32.09,
+          "theoretical_pct": 96.1
         },
         {
-          "game": "Royal Seven XXL",
-          "observed_pct": 35.5,
-          "theoretical_pct": 94.12
-        },
-        {
-          "game": "Sea of Plenty",
-          "observed_pct": 63.11,
+          "game": "Sevens & Suns",
+          "observed_pct": 22.1,
           "theoretical_pct": 94
         },
         {
-          "game": "Sevens Fire",
-          "observed_pct": 107.69,
+          "game": "Take 5",
+          "observed_pct": 0,
           "theoretical_pct": 94.13
         },
         {
-          "game": "Take 5",
-          "observed_pct": 264.86,
+          "game": "The Book Beyond",
+          "observed_pct": 50.82,
+          "theoretical_pct": 94.06
+        }
+      ]
+    },
+    "BRYOGAMES": {
+      "provider": "BRYOGAMES",
+      "status": "CAPTURED_UNVERIFIED",
+      "window_type": "daily",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
+      "source_url": "https://www.betflag.it/RtpTable.aspx",
+      "collected_utc": "2026-12-04T12:39:10.363Z",
+      "pages": 1,
+      "expected_rows": null,
+      "message": "Chrome V2.5.1: 4 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
+      "rows": [
+        {
+          "game": "Bank Raid",
+          "observed_pct": 62,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Cleopatra's Wild",
+          "observed_pct": 133.79,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Gems of Persia Wild",
+          "observed_pct": 34,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Jungle Gamble",
+          "observed_pct": 47.03,
+          "theoretical_pct": 95.5
+        }
+      ]
+    },
+    "CAPECOD": {
+      "provider": "CAPECOD",
+      "status": "CAPTURED_UNVERIFIED",
+      "window_type": "daily",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
+      "source_url": "https://www.betflag.it/RtpTable.aspx",
+      "collected_utc": "2026-12-04T12:39:28.300Z",
+      "pages": 1,
+      "expected_rows": null,
+      "message": "Chrome V2.5.1: 130 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
+      "rows": [
+        {
+          "game": "3 Monkeys",
+          "observed_pct": 83.92,
+          "theoretical_pct": 93.95
+        },
+        {
+          "game": "Acme Bank - Take the Money and Run",
+          "observed_pct": 89.24,
+          "theoretical_pct": 93.31
+        },
+        {
+          "game": "Alaska Fever",
+          "observed_pct": 100.1,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "Antica Roma",
+          "observed_pct": 102.46,
+          "theoretical_pct": 95.58
+        },
+        {
+          "game": "Anubi's Treasure",
+          "observed_pct": 116.44,
+          "theoretical_pct": 94.95
+        },
+        {
+          "game": "Arsenio Lupin - Il Ladro Gentiluomo",
+          "observed_pct": 95.34,
+          "theoretical_pct": 94.71
+        },
+        {
+          "game": "Atlantis Kingdom",
+          "observed_pct": 47.26,
+          "theoretical_pct": 95.3
+        },
+        {
+          "game": "Bandit Saloon",
+          "observed_pct": 124.23,
+          "theoretical_pct": 96.43
+        },
+        {
+          "game": "Bank Job",
+          "observed_pct": 105.22,
+          "theoretical_pct": 95.66
+        },
+        {
+          "game": "Bell Fruit",
+          "observed_pct": 86.43,
+          "theoretical_pct": 95.8
+        },
+        {
+          "game": "Bella Napoli",
+          "observed_pct": 92.32,
+          "theoretical_pct": 95.14
+        },
+        {
+          "game": "Bella Napoli 2nd Chance",
+          "observed_pct": 84.07,
+          "theoretical_pct": 95.28
+        },
+        {
+          "game": "Black Gold Flight of Riches",
+          "observed_pct": 73.81,
+          "theoretical_pct": 97
+        },
+        {
+          "game": "Black Gold Texas Riches",
+          "observed_pct": 110.19,
+          "theoretical_pct": 97.3
+        },
+        {
+          "game": "Black Gold Wheel of Riches!",
+          "observed_pct": 86.95,
+          "theoretical_pct": 95.19
+        },
+        {
+          "game": "Black Queen",
+          "observed_pct": 86.57,
+          "theoretical_pct": 95.32
+        },
+        {
+          "game": "Bomber Fruit",
+          "observed_pct": 69.97,
+          "theoretical_pct": 95.19
+        },
+        {
+          "game": "Book of Aton",
+          "observed_pct": 64.43,
+          "theoretical_pct": 94.26
+        },
+        {
+          "game": "Book of Hades",
+          "observed_pct": 68.68,
+          "theoretical_pct": 94.26
+        },
+        {
+          "game": "Brain Dead",
+          "observed_pct": 59.71,
+          "theoretical_pct": 94.97
+        },
+        {
+          "game": "Calaveras",
+          "observed_pct": 85.08,
+          "theoretical_pct": 94.85
+        },
+        {
+          "game": "Candy Bang",
+          "observed_pct": 185.35,
+          "theoretical_pct": 94.01
+        },
+        {
+          "game": "Candy Land",
+          "observed_pct": 88.35,
+          "theoretical_pct": 96.8
+        },
+        {
+          "game": "Candy Wave",
+          "observed_pct": 104.94,
+          "theoretical_pct": 97
+        },
+        {
+          "game": "Captain Bloodgold",
+          "observed_pct": 103.88,
+          "theoretical_pct": 95.38
+        },
+        {
+          "game": "Cat's Fortune",
+          "observed_pct": 35.48,
+          "theoretical_pct": 95.73
+        },
+        {
+          "game": "Cavernicoli",
+          "observed_pct": 94.95,
+          "theoretical_pct": 96.48
+        },
+        {
+          "game": "Charming Witches",
+          "observed_pct": 57.35,
+          "theoretical_pct": 95.27
+        },
+        {
+          "game": "Charming Witches Magic Flight",
+          "observed_pct": 32.77,
+          "theoretical_pct": 97
+        },
+        {
+          "game": "Charming Witches Wheel of Riches",
+          "observed_pct": 121.54,
+          "theoretical_pct": 94.76
+        },
+        {
+          "game": "Chef & Zen",
+          "observed_pct": 79.24,
+          "theoretical_pct": 94.56
+        },
+        {
+          "game": "Christmas Surprize",
+          "observed_pct": 50.56,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "Chunky Fruit",
+          "observed_pct": 89.67,
+          "theoretical_pct": 96.02
+        },
+        {
+          "game": "Cleopatra's Temple",
+          "observed_pct": 110.73,
+          "theoretical_pct": 93.99
+        },
+        {
+          "game": "Cold War",
+          "observed_pct": 80.75,
+          "theoretical_pct": 95.22
+        },
+        {
+          "game": "Conquistadores",
+          "observed_pct": 87.25,
+          "theoretical_pct": 95.02
+        },
+        {
+          "game": "County Fair",
+          "observed_pct": 89.71,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "Crazy Doc",
+          "observed_pct": 63.02,
+          "theoretical_pct": 95.22
+        },
+        {
+          "game": "Cuba Libre",
+          "observed_pct": 93.21,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Diamond Heat Bengals Treasures",
+          "observed_pct": 110.49,
+          "theoretical_pct": 95
+        },
+        {
+          "game": "Diamond Heat Savannah s Treasure",
+          "observed_pct": 47.9,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Don Corlimone",
+          "observed_pct": 90.21,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "Dragon Jewels",
+          "observed_pct": 62.31,
+          "theoretical_pct": 95.46
+        },
+        {
+          "game": "Drift King",
+          "observed_pct": 99.52,
+          "theoretical_pct": 95.33
+        },
+        {
+          "game": "El Mata Toro",
+          "observed_pct": 40,
+          "theoretical_pct": 95.2
+        },
+        {
+          "game": "Er Colosseo 95",
+          "observed_pct": 96.69,
+          "theoretical_pct": 95.26
+        },
+        {
+          "game": "Ercole",
+          "observed_pct": 99.23,
+          "theoretical_pct": 94.52
+        },
+        {
+          "game": "Excalibur Gold",
+          "observed_pct": 69.51,
+          "theoretical_pct": 95.64
+        },
+        {
+          "game": "Fairy's Treasure",
+          "observed_pct": 148.49,
+          "theoretical_pct": 95.39
+        },
+        {
+          "game": "Fire Department",
+          "observed_pct": 107.24,
+          "theoretical_pct": 94.96
+        },
+        {
+          "game": "Fruits",
+          "observed_pct": 92.09,
+          "theoretical_pct": 96.58
+        },
+        {
+          "game": "Fruits n Bells",
+          "observed_pct": 99.59,
+          "theoretical_pct": 95.58
+        },
+        {
+          "game": "Fruity Breeze",
+          "observed_pct": 123.88,
+          "theoretical_pct": 96.1
+        },
+        {
+          "game": "Gems of Egypt",
+          "observed_pct": 64.17,
+          "theoretical_pct": 95.68
+        },
+        {
+          "game": "Genius",
+          "observed_pct": 113.48,
+          "theoretical_pct": 95.04
+        },
+        {
+          "game": "Ghost Quest",
+          "observed_pct": 64.49,
+          "theoretical_pct": 95.83
+        },
+        {
+          "game": "Gods of Asgard",
+          "observed_pct": 88.33,
+          "theoretical_pct": 95.57
+        },
+        {
+          "game": "Gold of El Dorado",
+          "observed_pct": 94.63,
+          "theoretical_pct": 95.63
+        },
+        {
+          "game": "Guardians of the Kingdom",
+          "observed_pct": 85.42,
+          "theoretical_pct": 96.21
+        },
+        {
+          "game": "Horus Gold",
+          "observed_pct": 99.01,
+          "theoretical_pct": 95.09
+        },
+        {
+          "game": "I Moschettieri",
+          "observed_pct": 81.46,
+          "theoretical_pct": 95.03
+        },
+        {
+          "game": "I Pirati del Bounty",
+          "observed_pct": 83.97,
+          "theoretical_pct": 94.2
+        },
+        {
+          "game": "Il Brigantino",
+          "observed_pct": 157.13,
           "theoretical_pct": 94.13
+        },
+        {
+          "game": "Immortal Blood",
+          "observed_pct": 89.21,
+          "theoretical_pct": 96.34
+        },
+        {
+          "game": "Immortal Blood Buy Bonus",
+          "observed_pct": 101.42,
+          "theoretical_pct": 95.31
+        },
+        {
+          "game": "IX Legio",
+          "observed_pct": 96.02,
+          "theoretical_pct": 95.37
+        },
+        {
+          "game": "Jungle Land",
+          "observed_pct": 94.92,
+          "theoretical_pct": 95.26
+        },
+        {
+          "game": "Jupiter",
+          "observed_pct": 89.29,
+          "theoretical_pct": 94.6
+        },
+        {
+          "game": "King of Riches",
+          "observed_pct": 102.38,
+          "theoretical_pct": 94.97
+        },
+        {
+          "game": "Klondike Fever",
+          "observed_pct": 99.58,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "La Gitana",
+          "observed_pct": 104.54,
+          "theoretical_pct": 94.96
+        },
+        {
+          "game": "Les Folies",
+          "observed_pct": 104.33,
+          "theoretical_pct": 95.37
+        },
+        {
+          "game": "Lido",
+          "observed_pct": 97.86,
+          "theoretical_pct": 94.44
+        },
+        {
+          "game": "Little Duck",
+          "observed_pct": 119.47,
+          "theoretical_pct": 96.12
+        },
+        {
+          "game": "Little Italy",
+          "observed_pct": 55.46,
+          "theoretical_pct": 95.83
+        },
+        {
+          "game": "Los Muertos",
+          "observed_pct": 59.33,
+          "theoretical_pct": 94.38
+        },
+        {
+          "game": "Lucky BBQ",
+          "observed_pct": 60.13,
+          "theoretical_pct": 93.98
+        },
+        {
+          "game": "Lucky Star",
+          "observed_pct": 85.37,
+          "theoretical_pct": 95.34
+        },
+        {
+          "game": "Magic Land",
+          "observed_pct": 98.75,
+          "theoretical_pct": 95.31
+        },
+        {
+          "game": "Magic Woods",
+          "observed_pct": 86.22,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Mario's cup",
+          "observed_pct": 95.76,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "Marshall Starr",
+          "observed_pct": 76.79,
+          "theoretical_pct": 94.99
+        },
+        {
+          "game": "Mayan Adventure",
+          "observed_pct": 101.18,
+          "theoretical_pct": 97.28
+        },
+        {
+          "game": "Mayan Temple Advance",
+          "observed_pct": 107.65,
+          "theoretical_pct": 95.09
+        },
+        {
+          "game": "Mayan Temple Revenge",
+          "observed_pct": 86.88,
+          "theoretical_pct": 94.16
+        },
+        {
+          "game": "Mighty Duck",
+          "observed_pct": 108.55,
+          "theoretical_pct": 97
+        },
+        {
+          "game": "Mighty Duck Wheel Of Riches",
+          "observed_pct": 79.31,
+          "theoretical_pct": 94.76
+        },
+        {
+          "game": "Miss Ocean",
+          "observed_pct": 93.66,
+          "theoretical_pct": 95.42
+        },
+        {
+          "game": "Molly's Ranch",
+          "observed_pct": 91.99,
+          "theoretical_pct": 94.9
+        },
+        {
+          "game": "Money Pig",
+          "observed_pct": 79.28,
+          "theoretical_pct": 95.5
+        },
+        {
+          "game": "Mythic Crown",
+          "observed_pct": 23,
+          "theoretical_pct": 94.94
+        },
+        {
+          "game": "New Orlean",
+          "observed_pct": 164.31,
+          "theoretical_pct": 94.91
+        },
+        {
+          "game": "Oktoberfest",
+          "observed_pct": 99.97,
+          "theoretical_pct": 95.52
+        },
+        {
+          "game": "Penguin Safari",
+          "observed_pct": 92.39,
+          "theoretical_pct": 96.37
+        },
+        {
+          "game": "Pin Up Diner",
+          "observed_pct": 118.89,
+          "theoretical_pct": 95.35
+        },
+        {
+          "game": "PokeMoon",
+          "observed_pct": 48.01,
+          "theoretical_pct": 95.81
+        },
+        {
+          "game": "Portals & Dragons",
+          "observed_pct": 90.71,
+          "theoretical_pct": 98.11
+        },
+        {
+          "game": "Portals & Dragons Buy Bonus",
+          "observed_pct": 90.01,
+          "theoretical_pct": 95.11
+        },
+        {
+          "game": "Puppies & Kittens",
+          "observed_pct": 99.11,
+          "theoretical_pct": 94.99
+        },
+        {
+          "game": "Purplebeard Treasure Map Wheel of Riches",
+          "observed_pct": 64.91,
+          "theoretical_pct": 94.94
+        },
+        {
+          "game": "Purplebeard Treasure Trip",
+          "observed_pct": 110,
+          "theoretical_pct": 97
+        },
+        {
+          "game": "Pyramid Escape",
+          "observed_pct": 91.47,
+          "theoretical_pct": 95.28
+        },
+        {
+          "game": "Reel Coaster",
+          "observed_pct": 114.09,
+          "theoretical_pct": 95.25
+        },
+        {
+          "game": "Rio",
+          "observed_pct": 74.89,
+          "theoretical_pct": 94.55
+        },
+        {
+          "game": "Roswell Secrets",
+          "observed_pct": 168.67,
+          "theoretical_pct": 95.17
+        },
+        {
+          "game": "Secrets of the Universe",
+          "observed_pct": 79.6,
+          "theoretical_pct": 95.9
+        },
+        {
+          "game": "Seven Wonders",
+          "observed_pct": 89.63,
+          "theoretical_pct": 95.15
+        },
+        {
+          "game": "Shangri La",
+          "observed_pct": 99.03,
+          "theoretical_pct": 94.25
+        },
+        {
+          "game": "Space Mission",
+          "observed_pct": 97.53,
+          "theoretical_pct": 95.25
+        },
+        {
+          "game": "St. Patrick's Gold",
+          "observed_pct": 82.07,
+          "theoretical_pct": 95.19
+        },
+        {
+          "game": "Stardust Evolution",
+          "observed_pct": 95.2,
+          "theoretical_pct": 96.02
+        },
+        {
+          "game": "Stardust Extended",
+          "observed_pct": 89.08,
+          "theoretical_pct": 95.99
+        },
+        {
+          "game": "T Rex Adventure",
+          "observed_pct": 65.39,
+          "theoretical_pct": 95.35
+        },
+        {
+          "game": "Tex Mex",
+          "observed_pct": 71.92,
+          "theoretical_pct": 95.34
+        },
+        {
+          "game": "Tiki's Dream",
+          "observed_pct": 86.56,
+          "theoretical_pct": 94.99
+        },
+        {
+          "game": "Time Machine Creator",
+          "observed_pct": 74.11,
+          "theoretical_pct": 95.45
+        },
+        {
+          "game": "Titanic 1912",
+          "observed_pct": 107.64,
+          "theoretical_pct": 95.71
+        },
+        {
+          "game": "Treasure Buster",
+          "observed_pct": 73.03,
+          "theoretical_pct": 93.99
+        },
+        {
+          "game": "Tuareg",
+          "observed_pct": 100.75,
+          "theoretical_pct": 95.21
+        },
+        {
+          "game": "Ulisse",
+          "observed_pct": 91.1,
+          "theoretical_pct": 94.03
+        },
+        {
+          "game": "Ulisse Buy Bonus",
+          "observed_pct": 87.08,
+          "theoretical_pct": 94.03
+        },
+        {
+          "game": "Ultra Joker",
+          "observed_pct": 91.41,
+          "theoretical_pct": 95.67
+        },
+        {
+          "game": "Venetian Dream",
+          "observed_pct": 92.81,
+          "theoretical_pct": 95.35
+        },
+        {
+          "game": "Vichinghi",
+          "observed_pct": 95.45,
+          "theoretical_pct": 97.05
+        },
+        {
+          "game": "Video Bar",
+          "observed_pct": 56.07,
+          "theoretical_pct": 95.09
+        },
+        {
+          "game": "Warrior Angels",
+          "observed_pct": 116.19,
+          "theoretical_pct": 97.51
+        },
+        {
+          "game": "West & Stars",
+          "observed_pct": 47.45,
+          "theoretical_pct": 95.39
+        },
+        {
+          "game": "Wild Galleon",
+          "observed_pct": 97.89,
+          "theoretical_pct": 95.19
+        },
+        {
+          "game": "Wild Gods",
+          "observed_pct": 175.69,
+          "theoretical_pct": 95.75
+        },
+        {
+          "game": "Wildlife",
+          "observed_pct": 87.38,
+          "theoretical_pct": 95.56
+        }
+      ]
+    },
+    "CRISTALTEC": {
+      "provider": "CRISTALTEC",
+      "status": "CAPTURED_UNVERIFIED",
+      "window_type": "daily",
+      "date_from": "01/12/2026",
+      "date_to": "01/12/2026",
+      "source_url": "https://www.betflag.it/RtpTable.aspx",
+      "collected_utc": "2026-12-04T12:39:46.272Z",
+      "pages": 1,
+      "expected_rows": null,
+      "message": "Chrome V2.5.1: 31 RTP per il giorno 01/12/2026. Nessuna paginazione rilevata, completezza catalogo non certificata.",
+      "rows": [
+        {
+          "game": "3 Queens Oriental Wild",
+          "observed_pct": 280,
+          "theoretical_pct": 93.41
+        },
+        {
+          "game": "3 Queens Oriental Wild Vlto",
+          "observed_pct": 580,
+          "theoretical_pct": 94.59
+        },
+        {
+          "game": "5 Wolf Fruits",
+          "observed_pct": 32.61,
+          "theoretical_pct": 94.06
+        },
+        {
+          "game": "7 Diamond",
+          "observed_pct": 87.02,
+          "theoretical_pct": 95.3
+        },
+        {
+          "game": "Arizona",
+          "observed_pct": 83.65,
+          "theoretical_pct": 95.01
+        },
+        {
+          "game": "Arizona Cash Link",
+          "observed_pct": 65.33,
+          "theoretical_pct": 94.21
+        },
+        {
+          "game": "Book of West",
+          "observed_pct": 30,
+          "theoretical_pct": 93.91
+        },
+        {
+          "game": "Burning Cherry",
+          "observed_pct": 200.4,
+          "theoretical_pct": 96.01
+        },
+        {
+          "game": "Carlitos Bum Bum",
+          "observed_pct": 9.64,
+          "theoretical_pct": 94.02
+        },
+        {
+          "game": "Chicken Factory Cash Link",
+          "observed_pct": 100.91,
+          "theoretical_pct": 94.21
+        },
+        {
+          "game": "Classic Blackout",
+          "observed_pct": 697.27,
+          "theoretical_pct": 92.49
+        },
+        {
+          "game": "Crown Hot Joker Cash Link Plus",
+          "observed_pct": 117.14,
+          "theoretical_pct": 96.52
+        },
+        {
+          "game": "Egyptian Mythology",
+          "observed_pct": 100,
+          "theoretical_pct": 94.02
+        },
+        {
+          "game": "Flash Gordon",
+          "observed_pct": 32.53,
+          "theoretical_pct": 93.69
+        },
+        {
+          "game": "Gallina D'Egitto",
+          "observed_pct": 53.85,
+          "theoretical_pct": 95.48
+        },
+        {
+          "game": "Gallina d'Egitto Classic",
+          "observed_pct": 111.29,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Gallina in Transilvania",
+          "observed_pct": 87.07,
+          "theoretical_pct": 96.5
+        },
+        {
+          "game": "Gallina Nucleare Hot Spin",
+          "observed_pct": 56.04,
+          "theoretical_pct": 94.2
+        },
+        {
+          "game": "Genius",
+          "observed_pct": 100,
+          "theoretical_pct": 95.05
+        },
+        {
+          "game": "Ghost Castle",
+          "observed_pct": 53.77,
+          "theoretical_pct": 94.48
+        },
+        {
+          "game": "Jokerman79 Fortune Slot",
+          "observed_pct": 23.08,
+          "theoretical_pct": 94.12
+        },
+        {
+          "game": "Lucky Capy",
+          "observed_pct": 1000,
+          "theoretical_pct": 96.27
+        },
+        {
+          "game": "Magic Illusion - The Show",
+          "observed_pct": 90.59,
+          "theoretical_pct": 94.44
+        },
+        {
+          "game": "Mandrake The Return",
+          "observed_pct": 27.27,
+          "theoretical_pct": 93.73
+        },
+        {
+          "game": "Mandrake VLT",
+          "observed_pct": 16.84,
+          "theoretical_pct": 94.03
+        },
+        {
+          "game": "Pirates Bomb",
+          "observed_pct": 219.57,
+          "theoretical_pct": 93.93
+        },
+        {
+          "game": "Poppea",
+          "observed_pct": 2.5,
+          "theoretical_pct": 93.93
+        },
+        {
+          "game": "Princess of Egypt",
+          "observed_pct": 83.93,
+          "theoretical_pct": 94.29
+        },
+        {
+          "game": "Tennessee Cash Link",
+          "observed_pct": 97.54,
+          "theoretical_pct": 94.07
+        },
+        {
+          "game": "Vampire",
+          "observed_pct": 116.95,
+          "theoretical_pct": 94.9
+        },
+        {
+          "game": "Vampire Evolution",
+          "observed_pct": 54.56,
+          "theoretical_pct": 92.28
         }
       ]
     }
   },
   "unverified_providers": {},
-  "last_daily_success_utc": "2026-12-04T11:20:23.358Z"
+  "last_daily_success_utc": "2026-12-04T12:39:46.272Z"
 }
