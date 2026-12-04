@@ -20,7 +20,8 @@ function betflagPageTask(command) {
     .map(o => ({value:o.value,label:norm(o.textContent)}));
   const selected = el => norm(el.selectedOptions?.[0]?.textContent);
   const basics = {status:'OK',url,category:selected(category),provider:selected(provider),
-    provider_value:provider.value,date_from:from.value,date_to:to.value,providers:options};
+    provider_value:provider.value,date_from:from.value,date_to:to.value,providers:options,
+    page_epoch:(typeof performance!=='undefined'?performance.timeOrigin:null)};
   const action = command?.action || 'inspect';
   if (action === 'inspect') return basics;
 
@@ -80,13 +81,13 @@ function betflagPageTask(command) {
     filter.click();
     return {...basics,status:'CLICKED'};
   }
-  if (action === 'capture') {
+  if (action === 'capture' || action === 'probe') {
     const normalizeDate=s=>{const x=norm(s);if(/^\d{4}-\d{2}-\d{2}$/.test(x))return x;
       const m=x.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:null;};
     const match = provider.value === String(command.value) && selected(provider)===command.label &&
       selected(category).toUpperCase()==='SLOT' && normalizeDate(from.value)===command.from &&
       normalizeDate(to.value)===command.to;
-    if (!match) return {...basics,status:'FILTER_MISMATCH'};
+    if (action === 'capture' && !match) return {...basics,status:'FILTER_MISMATCH'};
     const pct=v=>{
       const s=norm(v).replace(/%|\s/g,'');
       const n=Number(s.includes(',')?s.replace(/\./g,'').replace(',','.') :s);
@@ -125,7 +126,7 @@ function betflagPageTask(command) {
     const duplicateCount=best.rows.length - new Set(best.rows.map(r=>r.game)).size;
     let status=best.rows.length?'CAPTURED_UNVERIFIED':'NO_TABLE';
     if (next || duplicateCount || best.invalid)status='PARTIAL_UNVERIFIED';
-    return {...basics,status,rows:best.rows,count:best.rows.length,invalid:best.invalid,
+    return {...basics,status:action==='probe'?'PROBE':status,rows:best.rows,count:best.rows.length,invalid:best.invalid,
       duplicateCount,pagination:next,captured_at_utc:new Date().toISOString(),
       category:'SLOT',date_from:from.value,date_to:to.value,
       source_url:url,kind:'CAPTURE',schema_version:1};

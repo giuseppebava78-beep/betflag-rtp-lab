@@ -64,6 +64,20 @@ function validForCapture(data,task){
   return null;
 }
 function sampleKey(task){return `${task.provider.value}|${task.from}|${task.to}`;}
+
+function tableFingerprint(rows){
+  if(!Array.isArray(rows)||!rows.length)return null;
+  let h1=2166136261,h2=0x9e3779b9;
+  for(const r of rows){
+    const line=String(r.game)+'\u001f'+String(r.observed_pct)+'\u001f'+String(r.theoretical_pct)+'\n';
+    for(let i=0;i<line.length;i++){
+      const c=line.charCodeAt(i);
+      h1=Math.imul(h1^c,16777619)>>>0;
+      h2=(Math.imul(h2^c,2246822519)+3266489917)>>>0;
+    }
+  }
+  return rows.length+':'+h1.toString(16)+':'+h2.toString(16);
+}
 async function tick(){
   if(busy)return;
   busy=true;
@@ -119,9 +133,15 @@ async function tick(){
         await schedule(2500);return;
       }
       if(run.phase==='submit'){
+        const pre=await inspect(run.tabId,'probe');
+        if(pre.status==='NO_FORM'||pre.status==='WRONG_PAGE'){
+          await pause(run,'Pagina non leggibile prima del filtro ('+pre.status+').');return;
+        }
+        run.beforeSubmit={fingerprint:tableFingerprint(pre.rows),page_epoch:pre.page_epoch??null,
+          provider:pre.provider,date_from:pre.date_from,date_to:pre.date_to};
         run.phase='await-table';run.phaseStartedAt=now();run.nextDue=now()+4500;await saveRun(run);
         res=await inspect(run.tabId,'submit',{value:task.provider.value,label:task.provider.label,from:task.from,to:task.to});
-        if(res.status!=='CLICKED'){await pause(run,`FILTRA non eseguito (${res.status}).`);return;}
+        if(res.status!=='CLICKED'){await pause(run,'FILTRA non eseguito ('+res.status+').');return;}
         await schedule(4800);return;
       }
       if(run.phase==='await-table'){
@@ -154,14 +174,39 @@ async function tick(){
         }
         const problem=validForCapture(res,task);
         if(problem){await pause(run,problem);return;}
+        const fingerprint=tableFingerprint(res.rows);
+        const prior=run.captures.find(c=>c.provider_value!==task.provider.value &&
+          tableFingerprint(c.rows)===fingerprint);
+        const pre=run.beforeSubmit;
+        const staleOnSameDocument=Boolean(fingerprint&&pre?.fingerprint===fingerprint &&
+          pre.page_epoch!==null && res.page_epoch!==null &&
+          pre.page_epoch===res.page_epoch);
+        if(prior||staleOnSameDocument){
+          const reason=prior?'DUPLICATE_PROVIDER_CONTENT':'STALE_TABLE';
+          run.lastEvidence={at_utc:new Date().toISOString(),step:run.index,phase:run.phase,status:reason,
+            expected:{provider:task.provider.label,from:task.from,to:task.to},
+            actual:{provider:res.provider,from:res.date_from,to:res.date_to,
+              row_count:res.count,fingerprint,prior_provider:prior?.provider||null}};
+          if(now()-run.phaseStartedAt<12000){await schedule(2500);return;}
+          const key=sampleKey(task);
+          if(run.retryKey!==key){
+            run.retryKey=key;
+            run.message='La tabella non e cambiata dopo FILTRA. Un secondo tentativo controllato per '+task.provider.label+'.';
+            await advance(run,'category',5000);return;
+          }
+          await pause(run,prior
+            ? 'ERRORE: '+task.provider.label+' mostra esattamente i '+res.count+' giochi e RTP gia acquisiti per '+prior.provider+'. Provider non verificabile: non salvo questo risultato. Esporta JSON / Diagnostica.'
+            : 'ERRORE: la tabella e rimasta identica a prima di FILTRA, senza caricamento verificabile. Nessun nuovo dato salvato. Esporta JSON / Diagnostica.');
+          return;
+        }
         const {providers:ignored,...compact}=res;
         compact.provider=task.provider.label;compact.provider_value=task.provider.value;
         compact.status='CAPTURED_UNVERIFIED';compact.window_type=task.from===task.to?'daily':'range';
-        compact.capture_origin='chrome_extension_v2_batch';
+        compact.capture_origin='chrome_extension_v2_2_batch';
         compact.key=sampleKey(task);
         if(!run.captures.some(x=>x.key===compact.key))run.captures.push(compact);
         run.index++;
-        run.retryKey=null;
+        run.retryKey=null;run.beforeSubmit=null;
         run.lastEvidence={at_utc:new Date().toISOString(),step:run.index-1,status:'CAPTURED_UNVERIFIED',
           actual:{provider:compact.provider,from:compact.date_from,to:compact.date_to,row_count:compact.count}};
         run.message=`Acquisiti ${compact.count} giochi da ${compact.provider} (${compact.date_from}–${compact.date_to}).`;
@@ -209,7 +254,7 @@ async function startBatch(message){
     started_at_utc:new Date().toISOString(),tabId:tab.id,tabUrl:tab.url,mode,
     from,to,days,requested_providers:providers.map(p=>({value:p.value,label:p.label})),
     queue,index:0,captures:[],state:'running',phase:'category',phaseStartedAt:now(),
-    nextDue:now()+500,retryKey:null,lastEvidence:null,
+    nextDue:now()+500,retryKey:null,lastEvidence:null,beforeSubmit:null,
     message:'Avvio raccolta in sequenza, nessun accesso ai conti di gioco.'};
   await saveRun(run);await schedule(500);return {total:queue.length,providers:providers.length,days};
 }
@@ -229,7 +274,7 @@ chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
     }
     if(message?.type==='RESUME'){
       const run=await getRun();if(!run||run.state!=='paused')throw new Error('Nessuna raccolta sospesa da riprendere.');
-      run.state='running';run.phase='category';run.retryKey=null;
+      run.state='running';run.phase='category';run.retryKey=null;run.beforeSubmit=null;
       run.phaseStartedAt=now();run.nextDue=now()+400;
       await saveRun(run);await schedule(400);return {ok:true};
     }
