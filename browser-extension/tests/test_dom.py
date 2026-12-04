@@ -44,5 +44,10 @@ with sync_playwright() as pw:
     page.set_content(HTML)
     page.add_script_tag(content=test_source)
     assert call('inspect')['status']=='OK'
+    diag=call('diagnose')
+    assert diag['status']=='DIAGNOSE'
+    assert diag['date_field_names_empty'] is True
+    assert diag['date_fields'][0]['id']=='dataDa'
+    assert diag['date_fields'][1]['id']=='dataA'
     browser.close()
 print('PASS: form ASP.NET simulato, selezione provider/date, click FILTRA, 295%, 0%, duplicati e navigazione')
