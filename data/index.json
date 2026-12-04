@@ -2,6 +2,213 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T142305Z-10priority-providers-daily-20261127-20261129-parts-00004-00006",
+      "collected_utc": "2026-12-04T14:23:05.583Z",
+      "path": "snapshots/20261204T142305Z-10priority-providers-daily-20261127-20261129-parts-00004-00006.json",
+      "ok": 22,
+      "total": 22,
+      "providers": [
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "29/11/2026",
+          "date_to": "29/11/2026",
+          "count": 89,
+          "message": "Chrome V2.5.4: 89 RTP per 29/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "29/11/2026",
+          "date_to": "29/11/2026",
+          "count": 119,
+          "message": "Chrome V2.5.4: 119 RTP per 29/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "29/11/2026",
+          "date_to": "29/11/2026",
+          "count": 263,
+          "message": "Chrome V2.5.4: 263 RTP per 29/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "29/11/2026",
+          "date_to": "29/11/2026",
+          "count": 20,
+          "message": "Chrome V2.5.4: 20 RTP per 29/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "29/11/2026",
+          "date_to": "29/11/2026",
+          "count": 336,
+          "message": "Chrome V2.5.4: 336 RTP per 29/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "29/11/2026",
+          "date_to": "29/11/2026",
+          "count": 461,
+          "message": "Chrome V2.5.4: 461 RTP per 29/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 183,
+          "message": "Chrome V2.5.4: 183 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 22,
+          "message": "Chrome V2.5.4: 22 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 530,
+          "message": "Chrome V2.5.4: 530 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 87,
+          "message": "Chrome V2.5.4: 87 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 127,
+          "message": "Chrome V2.5.4: 127 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 265,
+          "message": "Chrome V2.5.4: 265 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 20,
+          "message": "Chrome V2.5.4: 20 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "PLAYNGO",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 344,
+          "message": "Chrome V2.5.4: 344 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "PRAGMATIC PLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "28/11/2026",
+          "date_to": "28/11/2026",
+          "count": 473,
+          "message": "Chrome V2.5.4: 473 RTP per 28/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "BLUEPRINT",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 182,
+          "message": "Chrome V2.5.4: 182 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "ENJOY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 22,
+          "message": "Chrome V2.5.4: 22 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "GAMES GLOBAL",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 506,
+          "message": "Chrome V2.5.4: 506 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "INSPIRED",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 90,
+          "message": "Chrome V2.5.4: 90 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "LIGHT & WONDER",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 124,
+          "message": "Chrome V2.5.4: 124 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "NOVOMATIC GREENTUBE",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 258,
+          "message": "Chrome V2.5.4: 258 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        },
+        {
+          "provider": "OCTOPLAY",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "daily",
+          "date_from": "27/11/2026",
+          "date_to": "27/11/2026",
+          "count": 20,
+          "message": "Chrome V2.5.4: 20 RTP per 27/11/2026. Catalogo completo non certificato, paginazione non rilevata."
+        }
+      ]
+    },
+    {
       "run_id": "20261204T142305Z-10priority-providers-daily-20261129-20261201-parts-00001-00003",
       "collected_utc": "2026-12-04T14:23:05.583Z",
       "path": "snapshots/20261204T142305Z-10priority-providers-daily-20261129-20261201-parts-00001-00003.json",

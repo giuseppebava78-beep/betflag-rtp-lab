@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_success_utc": "2026-12-04T14:27:14.598Z",
+  "last_success_utc": "2026-12-04T14:31:25.999Z",
   "providers": {
     "AGS": {
       "provider": "AGS",
@@ -17017,5 +17017,5 @@
     }
   },
   "unverified_providers": {},
-  "last_daily_success_utc": "2026-12-04T14:27:14.598Z"
+  "last_daily_success_utc": "2026-12-04T14:31:25.999Z"
 }
