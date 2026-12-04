@@ -2,6 +2,42 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T120056Z-browser-3providers-20261126-20261202-range-v24",
+      "collected_utc": "2026-12-04T12:00:56.823Z",
+      "path": "snapshots/20261204T120056Z-browser-3providers-20261126-20261202-range-v24.json",
+      "ok": 3,
+      "total": 3,
+      "providers": [
+        {
+          "provider": "3 OAKS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "26/11/2026",
+          "date_to": "02/12/2026",
+          "count": 57,
+          "message": "Cattura Chrome V2.4: 57 righe da 26/11/2026 a 02/12/2026; nessuna paginazione rilevata. Intervallo autentico letto da Betflag, non derivato dalla media dei giorni; completezza del catalogo non certificata."
+        },
+        {
+          "provider": "AGS",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "26/11/2026",
+          "date_to": "02/12/2026",
+          "count": 44,
+          "message": "Cattura Chrome V2.4: 44 righe da 26/11/2026 a 02/12/2026; nessuna paginazione rilevata. Intervallo autentico letto da Betflag, non derivato dalla media dei giorni; completezza del catalogo non certificata."
+        },
+        {
+          "provider": "AINSWORTH",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "26/11/2026",
+          "date_to": "02/12/2026",
+          "count": 36,
+          "message": "Cattura Chrome V2.4: 36 righe da 26/11/2026 a 02/12/2026; nessuna paginazione rilevata. Intervallo autentico letto da Betflag, non derivato dalla media dei giorni; completezza del catalogo non certificata."
+        }
+      ]
+    },
+    {
       "run_id": "20261204T111410Z-browser-3providers-20261126-20261202-daily-v24",
       "collected_utc": "2026-12-04T11:14:10.358Z",
       "path": "snapshots/20261204T111410Z-browser-3providers-20261126-20261202-daily-v24.json",
