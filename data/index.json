@@ -2,6 +2,42 @@
   "schema_version": 1,
   "runs": [
     {
+      "run_id": "20261204T120439Z-browser-3providers-20261125-20261202-range-v24",
+      "collected_utc": "2026-12-04T12:04:39.695Z",
+      "path": "snapshots/20261204T120439Z-browser-3providers-20261125-20261202-range-v24.json",
+      "ok": 3,
+      "total": 3,
+      "providers": [
+        {
+          "provider": "AINSWORTH",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "25/11/2026",
+          "date_to": "02/12/2026",
+          "count": 37,
+          "message": "Cattura automatica Chrome V2.4: 37 slot, intervallo 25/11/2026–02/12/2026 (8 giorni). Nessuna paginazione rilevata; completezza del catalogo non certificata."
+        },
+        {
+          "provider": "AMUSNET",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "25/11/2026",
+          "date_to": "02/12/2026",
+          "count": 268,
+          "message": "Cattura automatica Chrome V2.4: 268 slot, intervallo 25/11/2026–02/12/2026 (8 giorni). Nessuna paginazione rilevata; completezza del catalogo non certificata."
+        },
+        {
+          "provider": "APOLLO GAMES",
+          "status": "CAPTURED_UNVERIFIED",
+          "window_type": "range",
+          "date_from": "25/11/2026",
+          "date_to": "02/12/2026",
+          "count": 32,
+          "message": "Cattura automatica Chrome V2.4: 32 slot, intervallo 25/11/2026–02/12/2026 (8 giorni). Nessuna paginazione rilevata; completezza del catalogo non certificata."
+        }
+      ]
+    },
+    {
       "run_id": "20261204T120056Z-browser-3providers-20261126-20261202-range-v24",
       "collected_utc": "2026-12-04T12:00:56.823Z",
       "path": "snapshots/20261204T120056Z-browser-3providers-20261126-20261202-range-v24.json",
