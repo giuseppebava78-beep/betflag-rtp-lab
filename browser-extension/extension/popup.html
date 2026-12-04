@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Betflag RTP Capture V2.2</title>
+  <title>Betflag RTP Capture V2.3</title>
   <style>
     :root{color-scheme:dark;font:13px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
     *{box-sizing:border-box}body{width:390px;margin:0;padding:16px;background:#0a1322;color:#ecf4ff}
@@ -28,7 +28,7 @@
 </head>
 <body>
   <div class="eyebrow">BETFLAG RTP LAB / ESTENSIONE</div>
-  <h1>Acquisizione automatica V2.2</h1>
+  <h1>Acquisizione automatica V2.3</h1>
   <div class="small">Usa il browser già aperto su Betflag. Nessuna password, nessun invio automatico a servizi esterni.</div>
 
   <div class="panel">
@@ -63,6 +63,14 @@
     <div class="small" id="details">0 / 0</div>
     <div class="gridbuttons"><button id="pause" disabled>Sospendi</button><button id="resume" disabled>Riprendi</button><button id="stop" disabled>Interrompi</button><button id="export" disabled>Esporta JSON / Diagnostica</button></div>
     <p class="note">Se FILTRA ripristina le date o la tabella è incompleta, il lotto prova una sola volta e poi si sospende senza salvare dati falsi. Esporta la diagnostica anche con zero acquisizioni. Puoi riaprire questo popup per verificarne lo stato.</p>
+  </div>
+  <div class="panel">
+    <h2>3. Calendario Betflag / modalità assistita</h2>
+    <p class="note">Se FILTRA automatico ripristina le date, non ripetere il lotto. Imposta provider e date direttamente su Betflag, premi FILTRA e verifica il periodo. Poi puoi acquisire la tabella mostrata.</p>
+    <div class="gridbuttons"><button id="diagnose">Esporta diagnostica calendario</button><button id="manualCapture" class="primary">Cattura tabella attuale</button></div>
+    <div id="manualInfo" class="small">0 tabelle assistite</div>
+    <div class="gridbuttons"><button id="manualExport">Esporta lotto assistito</button><button id="manualReset">Azzera lotto assistito</button></div>
+    <p class="note">La diagnostica registra soltanto informazioni dei controlli RTP pubblici, senza credenziali, cookie o valori dei campi nascosti.</p>
   </div>
   <div class="footer">Solo RTP pubblici. Chrome e la scheda devono restare aperti; non aggiorna i dati a Mac spento. Gli RTP passati non predicono quelli futuri.</div>
   <script src="popup.js"></script>
