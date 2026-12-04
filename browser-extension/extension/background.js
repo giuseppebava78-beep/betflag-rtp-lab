@@ -3,6 +3,7 @@ importScripts('page_task.js');
 
 // Collects only the public table and menu controls of the official RTP page.
 // No direct HTTP requests, account access, cookies, credentials, or bypasses.
+const MANUAL_KEY='rtpManualV23';
 const RUN_KEY='rtpBatchV2'; // Keep V2 state when upgrading.
 const ALARM='rtpBatchV2Resume';
 const SITE=/^https:\/\/www\.betflag\.it\/RtpTable\.aspx(?:[?#]|$)/i;
@@ -12,6 +13,8 @@ let timer=null;
 const now=()=>Date.now();
 
 const getRun=async()=>(await chrome.storage.local.get(RUN_KEY))[RUN_KEY]||null;
+const getManual=async()=>(await chrome.storage.local.get(MANUAL_KEY))[MANUAL_KEY]||{schema_version:2,kind:'BATCH',captures:[]};
+const saveManual=async manual=>chrome.storage.local.set({[MANUAL_KEY]:manual});
 const saveRun=async run=>chrome.storage.local.set({[RUN_KEY]:run});
 const messageText=e=>String(e?.message||e);
 const matchesDates=(v,work)=>normalizeDate(v.date_from)===work.from && normalizeDate(v.date_to)===work.to;
@@ -226,6 +229,81 @@ async function tick(){
     }
   }finally{busy=false;}
 }
+// Read-only public RTP date diagnostics and assisted table collection.
+// Used when Betflag rejects scripted dates after FILTRA.
+async function activeTab(){
+  const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+  if(!tab?.id||!SITE.test(tab.url||''))throw new Error('Apri la pagina www.betflag.it/RtpTable.aspx.');
+  return tab;
+}
+async function currentDiagnostics(){
+  const tab=await activeTab();
+  const page=await inspect(tab.id,'diagnose');
+  if(page.status!=='DIAGNOSE')throw new Error('I controlli RTP non sono visibili: '+page.status);
+  let widgets={available:false,reason:'Impossibile leggere i dettagli del calendario'};
+  try{
+    const injected=await chrome.scripting.executeScript({target:{tabId:tab.id,allFrames:true},world:'MAIN',
+      func:()=>{
+        const a=['dataDa','dataA'].map(id=>document.getElementById(id));
+        if(a.some(el=>!el))return {available:false};
+        const j=window.jQuery;
+        let jquery=null;
+        if(j?.fn?.jquery){
+          jquery={version:j.fn.jquery,
+            datepicker_method:typeof j.fn.datepicker==='function',
+            daterangepicker_method:typeof j.fn.daterangepicker==='function',
+            inputs:a.map(el=>{
+              try{return {id:el.id,data_keys:Object.keys(j(el).data()||{}).slice(0,16)};}
+              catch{return {id:el.id,data_keys:[]};}
+            })};
+        }
+        return {available:true,jquery,
+          flatpickr_inputs:a.map(el=>Boolean(el?._flatpickr)),
+          air_datepicker_inputs:a.map(el=>Boolean(el?.airDatepicker))};
+      }});
+    widgets=injected.map(x=>x.result).find(x=>x?.available)||widgets;
+  }catch(err){widgets={available:false,reason:String(err?.message||err).slice(0,100)};}
+  const run=await getRun();
+  return {schema_version:1,kind:'DATE_DIAGNOSTIC',collected_at_utc:new Date().toISOString(),
+    page,widgets,previous_auto_run:run?{
+      state:run.state,phase:run.phase,message:run.message,
+      lastEvidence:run.lastEvidence||null,beforeSubmit:run.beforeSubmit||null,
+      next_task:run.queue?.[run.index]||null
+    }:null};
+}
+async function assistedCapture(){
+  const tab=await activeTab();
+  const res=await inspect(tab.id,'probe');
+  if(res.status!=='PROBE'||res.category!=='SLOT')throw new Error('La pagina non mostra la tabella SLOT: '+res.status);
+  const from=normalizeDate(res.date_from),to=normalizeDate(res.date_to);
+  if(!isDate(from)||!isDate(to)||from>to)throw new Error('Date non valide nei campi Betflag. Premi FILTRA manualmente e riprova.');
+  const provider=(res.providers||[]).find(p=>p.value===res.provider_value&&p.label===res.provider);
+  if(!provider)throw new Error('Provider selezionato non presente nel menu.');
+  if(res.pagination||res.invalid||res.duplicateCount||!res.rows?.length||res.count!==res.rows.length)
+    throw new Error('Tabella vuota/incompleta/paginata o con duplicati. Non salvata.');
+  const task={provider,from,to};
+  const checked={...res,status:'CAPTURED_UNVERIFIED'};
+  const issue=validForCapture(checked,task);
+  if(issue)throw new Error(issue);
+  const manual=await getManual();
+  const key=sampleKey(task);
+  if(manual.captures.some(c=>c.key===key))throw new Error('Questa coppia provider/date è già stata acquisita nel lotto assistito.');
+  const finger=tableFingerprint(res.rows);
+  const duplicate=manual.captures.find(c=>c.provider_value!==provider.value&&tableFingerprint(c.rows)===finger);
+  if(duplicate)throw new Error('La stessa tabella è già associata a '+duplicate.provider+'. Verifica FILTRA: non salvo giochi sotto un provider sbagliato.');
+  const {providers:ignored,...compact}=res;
+  compact.status='CAPTURED_UNVERIFIED';
+  compact.window_type=from===to?'daily':'range';
+  compact.capture_origin='chrome_extension_v2_3_assisted';
+  compact.key=key;
+  compact.captured_at_utc=new Date().toISOString();
+  compact.capture_note='L’utente ha applicato FILTRA manualmente. Il contenuto visibile è stato letto senza attivare filtri automatici; completezza non certificata.';
+  manual.started_at_utc ||= new Date().toISOString();
+  manual.captures.push(compact);
+  manual.items_captured=manual.captures.length;
+  await saveManual(manual);
+  return {provider:compact.provider,from:compact.date_from,to:compact.date_to,count:compact.count,total:manual.captures.length};
+}
 async function startBatch(message){
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
   if(!tab?.id||!SITE.test(tab.url||''))throw new Error('Apri https://www.betflag.it/RtpTable.aspx nella scheda attiva.');
@@ -260,6 +338,22 @@ async function startBatch(message){
 }
 chrome.runtime.onMessage.addListener((message,sender,sendResponse)=>{
   (async()=>{
+    if(message?.type==='DIAGNOSE_ACTIVE')return {diagnostic:await currentDiagnostics()};
+    if(message?.type==='CAPTURE_ASSISTED')return {saved:await assistedCapture()};
+    if(message?.type==='MANUAL_STATUS'){
+      const manual=await getManual();return {count:manual.captures.length};
+    }
+    if(message?.type==='EXPORT_ASSISTED'){
+      const manual=await getManual();
+      if(!manual.captures.length)throw new Error('Nessuna tabella acquisita in modalità assistita.');
+      return {batch:{...manual,mode:'assisted',items_expected:manual.captures.length,
+        items_captured:manual.captures.length,run_state:'assisted',exported_at_utc:new Date().toISOString()}};
+    }
+    if(message?.type==='RESET_ASSISTED'){
+      const manual=await getManual();
+      if(!manual.captures.length)return {ok:true};
+      await saveManual({schema_version:2,kind:'BATCH',captures:[]});return {ok:true};
+    }
     if(message?.type==='STATUS'){
       const run=await getRun();return {run};
     }
