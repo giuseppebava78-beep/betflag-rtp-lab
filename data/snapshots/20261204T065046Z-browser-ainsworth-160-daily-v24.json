@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "20261204T065046Z-browser-ainsworth-160-daily-v24",
+  "collected_utc": "2026-12-04T06:50:46.015Z",
+  "metadata": {
+    "origin": "user_browser_extension_v2_4_batch",
+    "category": "SLOT",
+    "requested_provider": "AINSWORTH",
+    "provider_id": "160",
+    "requested_from": "30/11/2026",
+    "requested_to": "30/11/2026",
+    "source_url": "https://www.betflag.it/RtpTable.aspx",
+    "page_table_row_count": 13,
+    "no_next_button_detected": true,
+    "batch_started_at_utc": "2026-12-04T06:49:56.317Z",
+    "batch_exported_at_utc": "2026-12-04T06:50:50.228Z",
+    "batch_total": 3,
+    "batch_captured": 3,
+    "cross_provider_name_overlap": 0,
+    "matched_previously_archived": [
+      {
+        "provider": "3 OAKS",
+        "count": 57,
+        "difference_count": 0
+      },
+      {
+        "provider": "AGS",
+        "count": 31,
+        "difference_count": 0
+      }
+    ],
+    "quality_note": "Tabella del solo 30/11/2026 verificata contro i riferimenti delle altre due case; completezza del catalogo non certificata",
+    "fatal_error": null
+  },
+  "providers": [
+    {
+      "provider": "AINSWORTH",
+      "status": "CAPTURED_UNVERIFIED",
+      "window_type": "daily",
+      "date_from": "30/11/2026",
+      "date_to": "30/11/2026",
+      "source_url": "https://www.betflag.it/RtpTable.aspx",
+      "collected_utc": "2026-12-04T06:50:46.015Z",
+      "pages": 1,
+      "expected_rows": null,
+      "message": "Cattura automatica Chrome V2.4: 13 slot (30/11/2026), nessuna paginazione rilevata; completezza non certificata dalla fonte. Lotto 3/3 verificato; AGS e 3 OAKS identici agli snapshot già archiviati.",
+      "rows": [
+        {
+          "game": "Amazon Gold",
+          "observed_pct": 81.48,
+          "theoretical_pct": 96.54
+        },
+        {
+          "game": "Black Eagle Triple Shot",
+          "observed_pct": 85.18,
+          "theoretical_pct": 94.39
+        },
+        {
+          "game": "Congo King",
+          "observed_pct": 5.71,
+          "theoretical_pct": 94.39
+        },
+        {
+          "game": "Cougar Cash",
+          "observed_pct": 23.18,
+          "theoretical_pct": 96.26
+        },
+        {
+          "game": "Crystal Cash",
+          "observed_pct": 83.36,
+          "theoretical_pct": 94.06
+        },
+        {
+          "game": "Golden Phoenix Rings of Fortune",
+          "observed_pct": 83.03,
+          "theoretical_pct": 96.08
+        },
+        {
+          "game": "Krakatoa",
+          "observed_pct": 669.05,
+          "theoretical_pct": 96.43
+        },
+        {
+          "game": "Mustang Spirit",
+          "observed_pct": 57.55,
+          "theoretical_pct": 96.04
+        },
+        {
+          "game": "San Fa Coins",
+          "observed_pct": 15.9,
+          "theoretical_pct": 94.39
+        },
+        {
+          "game": "Snake Spirit Gold",
+          "observed_pct": 12.93,
+          "theoretical_pct": 94.24
+        },
+        {
+          "game": "Triple Troves Rhino",
+          "observed_pct": 78.32,
+          "theoretical_pct": 94
+        },
+        {
+          "game": "Twice the Diamonds",
+          "observed_pct": 50,
+          "theoretical_pct": 96.51
+        },
+        {
+          "game": "Wealth And Happy Life",
+          "observed_pct": 25.19,
+          "theoretical_pct": 96.1
+        }
+      ]
+    }
+  ]
+}
