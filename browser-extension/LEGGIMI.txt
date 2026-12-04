@@ -1,5 +1,5 @@
-BETFLAG RTP CAPTURE V2.1 — RACCOLTA A LOTTI DA CHROME
-Versione sperimentale 0.2.1 · 3 dicembre 2026
+BETFLAG RTP CAPTURE V2.2 — RACCOLTA A LOTTI DA CHROME
+Versione sperimentale 0.2.2 · 3 dicembre 2026
 
 SCOPO
 Legge in sequenza le tabelle RTP pubbliche di Betflag attraverso il normale browser,
@@ -13,7 +13,7 @@ INSTALLAZIONE / AGGIORNAMENTO SU CHROME
 2. Apri chrome://extensions e abilita Modalità sviluppatore.
 3. Se avevi installato la V1 diagnostica, disabilitala o rimuovila per non confonderti.
 4. Premi Carica estensione non pacchettizzata e scegli la cartella "extension".
-   Se vuoi aggiornare un'installazione V2.1 già presente, sostituisci i file e premi
+   Se vuoi aggiornare un'installazione V2.2 già presente, sostituisci i file e premi
    il pulsante Ricarica nella scheda dell'estensione.
 5. Apri direttamente https://www.betflag.it/RtpTable.aspx con Chrome.
 6. Seleziona categoria SLOT e un provider, per esempio 3 OAKS.
@@ -75,8 +75,14 @@ CONTROLLI EFFETTUATI
 - Il comportamento effettivo del sito dopo più ricaricamenti resta da verificare
   con una prova reale di 3 provider effettuata dall'utente.
 
-AGGIORNAMENTO V2.1
+AGGIORNAMENTO V2.2
 - Se FILTRA ripristina le date, il sistema riprova una sola volta.
 - Se il periodo resta sbagliato, si sospende mostrando date effettive e richieste.
 - Il pulsante Esporta JSON / Diagnostica funziona anche con 0 acquisizioni.
 - Non acquisire tutti gli 81 provider prima di collaudare un provider reale.
+
+
+V2.2 — QUALITÀ DELLE TABELLE
+Il lotto precedente aveva attribuito gli stessi 57 giochi e RTP a 3 OAKS, AGS e AINSWORTH: NON trattarlo come un'acquisizione confermata.
+La V2.2 confronta la tabella prima e dopo FILTRA e fra provider diversi; attende e concede al massimo un secondo tentativo, poi sospende se i dati restano identici o non verificabili.
+Se le date tornano all'intervallo predefinito, il sito potrebbe non aver applicato i filtri. NON forzare la raccolta: esportare il JSON diagnostico. Questa correzione non garantisce ancora la compatibilità completa con il sito reale.
