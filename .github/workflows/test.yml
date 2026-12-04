@@ -7,6 +7,7 @@ on:
       - 'collector/**'
       - 'tests/**'
       - 'browser-extension/**'
+      - 'site/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,5 +28,7 @@ jobs:
         run: node browser-extension/tests/test_extension.js
       - name: Test form DOM simulato
         run: python browser-extension/tests/test_dom.py
+      - name: Verifica sintassi dashboard
+        run: node --check site/app.js
       - name: Test Flatpickr con date readonly
         run: node browser-extension/tests/test_flatpickr.js

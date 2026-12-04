@@ -32,8 +32,8 @@
           <div class="heading"><div><div class="eyebrow">CONTROL CENTER / BETFLAG</div><h1>Panoramica RTP</h1><p>Un archivio trasparente delle tabelle pubblicate da Betflag, senza proiezioni sui prossimi giri.</p></div><button class="btn-main" id="showGames">Esplora slot <span>→</span></button></div>
           <div id="alert" class="alert" role="status">La piattaforma è pronta. L'archivio si popolerà dopo la prima acquisizione reale verificata.</div>
           <div class="stats">
-            <div class="stat"><div class="stat-head">PROVIDER ACQUISITI <span>◫</span></div><div class="stat-number" id="statProviders">—</div><div class="stat-note">con almeno una tabella salvata</div></div>
-            <div class="stat"><div class="stat-head">SLOT IN ARCHIVIO <span>▤</span></div><div class="stat-number" id="statGames">—</div><div class="stat-note">righe per tutti i provider</div></div>
+            <div class="stat"><div class="stat-head">PROVIDER ACQUISITI <span>◫</span></div><div class="stat-number" id="statProviders">—</div><div class="stat-note">giornalieri o per intervallo</div></div>
+            <div class="stat"><div class="stat-head">SLOT ULTIME CATTURE <span>▤</span></div><div class="stat-number" id="statGames">—</div><div class="stat-note">un periodo per provider; lo storico resta separato</div></div>
             <div class="stat"><div class="stat-head">ACQUISIZIONI <span>◷</span></div><div class="stat-number" id="statRuns">—</div><div class="stat-note">sessioni registrate nel cloud</div></div>
             <div class="stat"><div class="stat-head">ULTIMO AGGIORNAMENTO <span>↻</span></div><div class="stat-number date" id="statLast">—</div><div class="stat-note" id="statLastNote">non ancora acquisito</div></div>
           </div>
@@ -51,8 +51,15 @@
             <div class="pager"><button id="prevPage">← Precedente</button><span id="pageLabel">Pagina 1 di 1</span><button id="nextPage">Successiva →</button></div>
           </div>
         </section>
-        <section id="history" class="view"><div class="heading"><div><div class="eyebrow">AUDIT / SNAPSHOT</div><h1>Storico acquisizioni</h1><p>Ogni raccolta è conservata separatamente: anche gli errori rimangono visibili.</p></div></div>
-          <div class="panel"><div class="filters history-controls"><label><span>ACQUISIZIONE</span><select id="runFilter"><option value="">Nessuna acquisizione</option></select></label><div id="runMeta" class="runmeta"></div></div><div id="historyResults"><div class="empty">Nessuna acquisizione registrata.</div></div></div>
+        <section id="history" class="view"><div class="heading"><div><div class="eyebrow">AUDIT / SNAPSHOT</div><h1>Storico acquisizioni</h1><p>Filtra per giornata o intervallo e provider. Le acquisizioni precedenti non vengono cancellate.</p></div></div>
+          <div class="panel"><div class="filters history-controls">
+            <label><span>TIPO DI PERIODO</span><select id="historyMode"><option value="all">Tutti</option><option value="daily">Singoli giorni</option><option value="range">Intervalli</option></select></label>
+            <label><span>GIORNO DA CONSULTARE</span><input id="historyDay" type="date" aria-label="Giorno compreso nel periodo"/></label>
+            <label><span>PROVIDER</span><select id="historyProvider"><option value="">Tutti i provider</option></select></label>
+            <label><span>ACQUISIZIONE</span><select id="runFilter"><option value="">Nessuna acquisizione</option></select></label>
+            <div class="runmeta" id="runMeta"></div>
+            <button type="button" class="text-action" id="historyClear">Azzera filtri</button>
+          </div><div id="historyResults"><div class="empty">Nessuna acquisizione registrata.</div></div></div>
         </section>
         <section id="contributions" class="view"><div class="heading"><div><div class="eyebrow">BONUS / REGOLE</div><h1>Contributi al rollover</h1><p>Le percentuali di contribuzione sono regole distinte dagli RTP dei giochi.</p></div></div><div class="panel"><div class="panel-head"><div><h2>Regole con fonte verificata</h2><p>Non sono generate dai valori RTP.</p></div></div><div id="contributionsList"><div class="empty">Nessuna regola confermata e caricata. Non verranno attribuite percentuali inventate ai giochi.</div></div><div class="callout">Le regole si aggiungono nel file cloud <code>data/contributions.json</code> con un link alla fonte pubblica verificata. Non pubblicare informazioni personali o sugli account.</div></div></section>
         <section id="guide" class="view"><div class="heading"><div><div class="eyebrow">DOCUMENTAZIONE / V1 FREE</div><h1>Come funziona</h1><p>Trasparenza sui dati, sui limiti e sul funzionamento gratuito.</p></div></div><div class="guide-grid">

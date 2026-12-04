@@ -11,7 +11,7 @@
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
   const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
-                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'rolling' };
+                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'rolling', snapshotDay:'' };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const text = (value) => String(value ?? '');
@@ -19,8 +19,21 @@
   function clear(e){ e.replaceChildren(); }
   function dt(t){ if (!t) return '—'; const d=new Date(t);return Number.isNaN(d.getTime()) ? String(t) : d.toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Rome'}); }
   function spanTag(status){ const [label,,variant] = STATUS[status] || [status||'Sconosciuto','','neutral']; return node('span','tag'+(variant?' '+variant:''),label); }
+  function dateISO(value){
+    const s=text(value).trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? m[3]+'-'+m[2]+'-'+m[1] : '';
+  }
+  function includesDay(p,day){
+    const from=dateISO(p.date_from), to=dateISO(p.date_to);
+    return Boolean(day && from && to && from<=day && day<=to);
+  }
   function allProviders(){
-    if(state.snapshot) return state.snapshot.providers || [];
+    if(state.snapshot){
+      const entries=state.snapshot.providers||[];
+      return state.snapshotDay ? entries.filter(p=>includesDay(p,state.snapshotDay)) : entries;
+    }
     const key=state.archiveMode === 'daily' ? 'daily_providers' : 'providers';
     return Object.values(state.latest[key]||{});
   }
@@ -47,7 +60,12 @@
     }
   }
   function renderOverview(){
-    const providers=Object.values(state.latest.providers||{});
+    // Display one latest capture per provider, prioritising the single-day
+    // capture when both daily and range histories are available.
+    const merged=new Map();
+    for(const p of Object.values(state.latest.providers||{}))merged.set(p.provider,p);
+    for(const p of Object.values(state.latest.daily_providers||{}))merged.set(p.provider,p);
+    const providers=[...merged.values()];
     const all=providers.flatMap(p=>p.rows||[]);
     $('statProviders').textContent=num.format(providers.length);
     $('statGames').textContent=num.format(all.length);
@@ -98,7 +116,8 @@
   function populateProviders(){
     const select=$('providerFilter');const old=select.value;
     clear(select);const all=node('option','','Tutti i provider');all.value='';select.append(all);
-    for(const p of allProviders().sort((a,b)=>a.provider.localeCompare(b.provider,'it'))){const opt=node('option','',p.provider);opt.value=p.provider;select.append(opt)}
+    const names=[...new Set(allProviders().map(p=>p.provider))].sort((a,b)=>a.localeCompare(b,'it'));
+    for(const name of names){const opt=node('option','',name);opt.value=name;select.append(opt)}
     if([...select.options].some(o=>o.value===old))select.value=old;else {select.value='';state.provider='';}
   }
   function currentRows(){ const term=state.term.toLocaleLowerCase('it-IT');return rowsAll().filter(r=>
@@ -137,34 +156,68 @@
     const link=document.createElement('a');link.href=objectUrl;link.download='betflag-rtp-'+new Date().toISOString().slice(0,10)+'.csv';
     link.click();setTimeout(()=>URL.revokeObjectURL(objectUrl),4000);
   }
+  function historyKind(p){
+    if(p.window_type==='daily'||p.window_type==='range') return p.window_type;
+    const from=dateISO(p.date_from),to=dateISO(p.date_to);
+    if(from&&to) return from===to?'daily':'range';
+    return 'unverified';
+  }
+  function historyMatches(p,mode,day,provider){
+    if(provider && p.provider!==provider) return false;
+    if(mode!=='all' && historyKind(p)!==mode) return false;
+    if(day && !includesDay(p,day)) return false;
+    return true;
+  }
   async function renderHistory(){
+    const providerSelect=$('historyProvider');const selectedProvider=providerSelect.value;
+    const unique=[...new Set((state.index.runs||[]).flatMap(r=>(r.providers||[]).map(p=>p.provider)))].sort((a,b)=>a.localeCompare(b,'it'));
+    clear(providerSelect);
+    const any=node('option','','Tutti i provider');any.value='';providerSelect.append(any);
+    for(const name of unique){const option=node('option','',name);option.value=name;providerSelect.append(option);}
+    providerSelect.value=unique.includes(selectedProvider)?selectedProvider:'';
+    const mode=$('historyMode').value,day=$('historyDay').value,provider=providerSelect.value;
+    const matching=(state.index.runs||[]).filter(r=>(r.providers||[]).some(p=>historyMatches(p,mode,day,provider)));
     const select=$('runFilter');const current=select.value;clear(select);
-    if(!state.index.runs?.length){const opt=node('option','','Nessuna acquisizione');opt.value='';select.append(opt);$('runMeta').textContent='';clear($('historyResults'));$('historyResults').append(node('div','empty','Nessuna acquisizione registrata.'));return;}
-    for(const run of state.index.runs){
-      const kind=run.providers?.[0]?.window_type;
-      const label=kind==='daily'?'giornaliero':kind==='range'?'finestra mobile':'intervallo da verificare';
-      const opt=node('option','',dt(run.collected_utc)+' · '+run.total+' provider · '+label);
+    if(!matching.length){
+      const opt=node('option','','Nessun risultato');opt.value='';select.append(opt);
+      $('runMeta').textContent='Nessuna acquisizione per i filtri selezionati.';
+      clear($('historyResults'));$('historyResults').append(node('div','empty','Non ci sono acquisizioni registrate per questo giorno, intervallo o provider.'));
+      return;
+    }
+    for(const run of matching){
+      const selectedEntries=(run.providers||[]).filter(p=>historyMatches(p,mode,day,provider));
+      const kinds=[...new Set(selectedEntries.map(historyKind))];
+      const label=kinds.length===1 ? (kinds[0]==='daily'?'Giornaliero':kinds[0]==='range'?'Intervallo':'Non verificato') : 'Periodi misti';
+      const dates=[...new Set(selectedEntries.map(p=>p.date_from && p.date_to ? (p.date_from===p.date_to?p.date_from:p.date_from+'–'+p.date_to) : 'date non note'))];
+      const when=dates.length===1?dates[0]:dates.length+' periodi';
+      const opt=node('option','',label+' · '+when+' · '+selectedEntries.length+' provider · acquisito '+dt(run.collected_utc));
       opt.value=run.run_id;select.append(opt);
     }
-    if(state.index.runs.some(r=>r.run_id===current))select.value=current;
-    const selected=state.index.runs.find(r=>r.run_id===select.value)||state.index.runs[0];
-    $('runMeta').textContent=num.format(selected.ok)+' provider con righe salvate su '+num.format(selected.total)+' esaminati';
+    if(matching.some(r=>r.run_id===current))select.value=current;
+    const selected=matching.find(r=>r.run_id===select.value)||matching[0];
+    const visible=(selected.providers||[]).filter(p=>historyMatches(p,mode,day,provider));
+    $('runMeta').textContent=num.format(visible.length)+' risultati nel lotto · '+num.format(selected.ok)+' provider con dati su '+num.format(selected.total)+' esaminati';
     const root=$('historyResults');clear(root);
     const list=node('div','run-grid');
-    for(const p of selected.providers||[]){
-      const item=node('div','history-item'),info=node('div');info.append(node('h3','',p.provider),node('p','',num.format(p.count)+' righe · '+(p.message||'Nessuna nota')));
-      const tag=spanTag(p.status);item.append(info,tag);list.append(item);
+    for(const p of visible){
+      const item=node('div','history-item'),info=node('div');
+      const period=(p.date_from && p.date_to)?(p.date_from===p.date_to?p.date_from:p.date_from+' → '+p.date_to):'periodo non verificato';
+      info.append(node('h3','',p.provider+' · '+period),node('p','',num.format(p.count)+' righe · '+(p.message||'Nessuna nota')));
+      item.append(info,spanTag(p.status));list.append(item);
     }
     root.append(list);
     const button=node('button','btn-main','Apri le slot di questa acquisizione →');button.style.marginTop='20px';
     button.onclick=async()=>{
       button.disabled=true;button.textContent='Caricamento…';
-      try{const response=await fetch('./data/'+selected.path,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+      try{
+        const response=await fetch('./data/'+selected.path,{cache:'no-store'});
+        if(!response.ok)throw new Error('HTTP '+response.status);
         const snapshot=await response.json();if(!Array.isArray(snapshot.providers))throw new Error('Formato snapshot non valido');
-        state.snapshot=snapshot;state.page=0;state.provider='';state.term='';state.quality='';$('gameSearch').value='';$('qualityFilter').value='';
-        view('games');
-        $('gamesCount').title='Dati storici';
-      }catch(err){window.alert('Non riesco ad aprire lo snapshot: '+err.message)}finally{button.disabled=false;button.textContent='Apri le slot di questa acquisizione →'}
+        state.snapshot=snapshot;state.snapshotDay=day;state.page=0;state.provider=provider;state.term='';state.quality='';
+        $('gameSearch').value='';$('qualityFilter').value='';
+        view('games');$('gamesCount').title='Dati storici';
+      }catch(err){window.alert('Non riesco ad aprire lo snapshot: '+err.message)}
+      finally{button.disabled=false;button.textContent='Apri le slot di questa acquisizione →'}
     };
     root.append(button);
   }
@@ -188,15 +241,19 @@
     $('menuToggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
     $('rangeMode').onchange=e=>{
       state.archiveMode=e.target.value==='daily'?'daily':'rolling';
-      state.snapshot=null;state.provider='';state.page=0;renderGames();
+      state.snapshot=null;state.snapshotDay='';state.provider='';state.page=0;renderGames();
     };
     $('providerFilter').onchange=e=>{state.provider=e.target.value;state.page=0;renderGames();};
     $('gameSearch').oninput=e=>{state.term=e.target.value;state.page=0;renderGames();};
     $('qualityFilter').onchange=e=>{state.quality=e.target.value;state.page=0;renderGames();};
     $('csvExport').onclick=csvExport;
-    $('latestView').onclick=()=>{state.snapshot=null;state.page=0;state.provider='';state.quality='';state.term='';$('gameSearch').value='';$('qualityFilter').value='';renderGames();};
+    $('latestView').onclick=()=>{state.snapshot=null;state.snapshotDay='';state.page=0;state.provider='';state.quality='';state.term='';$('gameSearch').value='';$('qualityFilter').value='';renderGames();};
     $('prevPage').onclick=()=>{state.page--;renderGames();};$('nextPage').onclick=()=>{state.page++;renderGames();};
     $('runFilter').onchange=renderHistory;
+    $('historyMode').onchange=renderHistory;
+    $('historyDay').onchange=renderHistory;
+    $('historyProvider').onchange=renderHistory;
+    $('historyClear').onclick=()=>{ $('historyMode').value='all';$('historyDay').value='';$('historyProvider').value='';renderHistory(); };
     const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]})]);
     [state.latest,state.index,state.contributions]=data;
     if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
