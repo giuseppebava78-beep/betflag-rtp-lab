@@ -11,7 +11,7 @@
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
   const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
-                  view:'overview', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'' };
+                  view:'games', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'' };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const text = (value) => String(value ?? '');
@@ -42,7 +42,7 @@
     state.view=id;
     document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show', e.id===id));
     document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.view===id));
-    const names={overview:'Dashboard',games:'Archivio slot',history:'Storico acquisizioni',contributions:'Contributi bonus',guide:'Guida e qualità'};
+    const names={overview:'Riepilogo',games:'Cerca slot',history:'Storico RTP',contributions:'Regole bonus',guide:'Informazioni'};
     $('topCrumb').textContent=names[id]||'Dashboard';
     if(id==='games') renderGames();
     if(id==='history') renderHistory();
@@ -127,6 +127,12 @@
   function renderGames(){
     $('latestView').hidden=!state.snapshot;
     populateProviders();
+    const available=allProviders();
+    $('quickSlots').textContent=num.format(available.reduce((sum,p)=>sum+(p.rows?.length||0),0));
+    $('quickProviders').textContent=num.format(new Set(available.map(p=>p.provider)).size);
+    $('quickPeriod').textContent=state.snapshot?'Storico selezionato':state.archiveMode==='daily'?'Giornaliero':'Intervallo';
+    const unverified=available.filter(p=>p.status!=='COUNT_VERIFIED').length;
+    $('quickQuality').textContent=available.length ? (unverified ? 'Da verificare ('+unverified+')' : 'Verificata') : 'Nessun dato';
     const rows=currentRows(), total=Math.max(1,Math.ceil(rows.length/state.pageSize));state.page=Math.max(0,Math.min(state.page,total-1));
     $('gamesCount').textContent=num.format(rows.length)+' righe'+(state.snapshot ? ' · snapshot storico '+dt(state.snapshot.collected_utc) : (state.archiveMode === 'daily' ? ' · ultimi RTP giornalieri' : ' · ultime finestre mobili'));
     const tbody=$('gamesBody');clear(tbody);
@@ -238,6 +244,12 @@
     makeRepoLink();
     document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.view));
     $('showGames').onclick=()=>view('games');$('goHistory').onclick=()=>view('history');
+    $('quickHistory').onclick=()=>view('history');
+    $('quickBonus').onclick=()=>view('contributions');
+    document.addEventListener('keydown',e=>{
+      if(e.key==='/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){e.preventDefault();view('games');$('gameSearch').focus();}
+      if(e.key==='Escape' && document.activeElement===$('gameSearch')){$('gameSearch').value='';state.term='';state.page=0;renderGames();$('gameSearch').blur();}
+    });
     $('menuToggle').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
     $('rangeMode').onchange=e=>{
       state.archiveMode=e.target.value==='daily'?'daily':'rolling';
@@ -259,7 +271,7 @@
     if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
     if(!state.latest.daily_providers || typeof state.latest.daily_providers!=='object') state.latest.daily_providers={};
     if(!Array.isArray(state.index.runs))state.index.runs=[];
-    renderOverview();renderContributions();
+    renderOverview();renderContributions();renderGames();
     const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
     const params=new URLSearchParams(location.search); if(['overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
   }
