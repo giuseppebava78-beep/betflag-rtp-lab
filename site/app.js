@@ -278,6 +278,15 @@
        min:valid.length?Math.min(...valid):null,max:valid.length?Math.max(...valid):null,
        theoretical:values.find(x=>Number.isFinite(x.theoretical)&&x.theoretical>0)?.theoretical||null};
   }
+  function conversionFor(game){
+    const c=state.contributions||{};
+    const rules=Array.isArray(c.rules)?c.rules:[];
+    const exact=rules.find(rule=>rule.type==='exact_game'&&pickNormalize(rule.game)===pickNormalize(game));
+    if(exact&&Number.isFinite(Number(exact.contribution_pct)))return {pct:Number(exact.contribution_pct),kind:'eccezione',date:c.snapshot_date};
+    const fallback=rules.find(rule=>rule.type==='default_for_unlisted_slot');
+    if(fallback&&Number.isFinite(Number(fallback.contribution_pct)))return {pct:Number(fallback.contribution_pct),kind:'slot non elencata',date:c.snapshot_date};
+    return {pct:null,kind:'non verificata',date:null};
+  }
   function recommendedData(){
     const available=new Map();
     for(const p of Object.values(state.latest.providers||{}))if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);
@@ -292,7 +301,7 @@
       const history=historyStats(v.provider,v.game);
       const theoretical=Number(row?.theoretical_pct ?? v.rtp_theoretical ?? history.theoretical);
       if(!Number.isFinite(theoretical)||theoretical<=0||theoretical>100)continue;
-      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
+      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,conversion:conversionFor(v.game),from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
     }
     return results;
   }
@@ -314,14 +323,14 @@
     const matches=all.filter(x=>(mode==='all'||x.volatility===Number(mode))&&(!state.pickProvider||x.provider===state.pickProvider)&&(!term||pickNormalize(x.game+' '+x.provider).includes(term)));
     matches.sort((a,b)=>state.pickSort==='name'
       ? a.game.localeCompare(b.game,'it')
-      : b.rtp-a.rtp||b.history.days-a.history.days||a.game.localeCompare(b.game,'it'));
+      : (b.conversion.pct??-1)-(a.conversion.pct??-1)||b.rtp-a.rtp||b.history.days-a.history.days||a.game.localeCompare(b.game,'it'));
     $('pickCount').textContent=num.format(matches.length)+' slot idonee alla categoria · '+num.format(all.length)+' classificate';
     const covered=matches.filter(x=>x.history.days>0);
     $('pickSource').textContent=historyCache.size
       ? historyCache.size+' acquisizioni giornaliere importate nel browser'
       : 'Storico giornaliero non importato sul dispositivo';
     $('pickAnalysis').textContent=matches.length
-      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' La scelta privilegia il minor margine teorico nella categoria, non prevede vincite.'
+      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. Contribuzione al turnover: '+(matches[0].conversion.pct==null?'non verificata':matches[0].conversion.pct+'% (tabella SLOT del '+matches[0].conversion.date+')')+'. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' La scelta tiene conto della contribuzione e del margine teorico; non prevede vincite.'
       : 'Nessuna slot disponibile per questi filtri.';
     const root=$('pickGrid');clear(root);
     for(const [i,x] of matches.slice(0,state.pickLimit).entries()){
@@ -335,7 +344,9 @@
         properties.append(node('span','','Ultimo RTP osservato: '+pct.format(x.history.latest.observed)+'% · '+x.history.latest.day));
         properties.append(node('span','','Intervallo storico osservato: '+pct.format(x.history.min)+'–'+pct.format(x.history.max)+'% (non predittivo)'));
       }
-      properties.append(node('span','','Contribuzione Classico: da verificare'));
+      const rate=x.conversion;
+      properties.append(node('span','pick-conversion',rate.pct==null?'Contributo al turnover: non verificato':'Contributo al turnover: '+rate.pct+'% · '+rate.kind));
+      if(rate.date)properties.append(node('span','','Regola SLOT Betflag · snapshot '+rate.date+' · applicabilità al bonus da controllare'));
       card.append(properties);
       const button=node('button','pick-open','Apri scheda nel catalogo →');
       button.type='button';
@@ -472,8 +483,14 @@
   }
   function renderContributions(){
     const container=$('contributionsList');clear(container);
+    const rules=state.contributions.rules||[];
+    if(rules.length){
+      const summary=node('div','callout','Tabella SLOT del '+state.contributions.snapshot_date+
+        ': Purple Diamond 90%; SLOT NON ELENCATE 100%. È una regola di contribuzione al turnover, non un RTP.');
+      container.append(summary);
+    }
     const items=state.contributions.items||[];
-    if(!items.length){container.append(node('div','empty','Nessuna regola confermata e caricata. Non verranno attribuite percentuali inventate ai giochi.'));return;}
+    if(!items.length){if(!rules.length)container.append(node('div','empty','Nessuna regola caricata.'));return;}
     const table=node('div','table-wrap'),grid=node('table');const thead=node('thead'),hr=node('tr');
     ['Provider / categoria','Contributo','Bonus','Validità','Fonte'].forEach(c=>hr.append(node('th','',c)));thead.append(hr);grid.append(thead);
     const tbody=node('tbody');for(const item of items){const tr=node('tr');
