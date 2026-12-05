@@ -15,7 +15,8 @@
       <div class="brand"><div class="brandmark">R<span>·</span></div><div><strong>BETFLAG LAB</strong><small>Analisi slot · RTP</small></div></div>
       <div class="navcaption">IL TUO SPAZIO</div>
       <nav id="navigation">
-        <button class="nav active" data-view="games"><span class="navicon">⌕</span> Cerca slot</button>
+        <button class="nav active" data-view="picks"><span class="navicon">★</span> Slot consigliate</button>
+        <button class="nav" data-view="games"><span class="navicon">⌕</span> Cerca slot</button>
         <button class="nav" data-view="overview"><span class="navicon">▦</span> Riepilogo</button>
         <button class="nav" data-view="history"><span class="navicon">◷</span> Storico RTP</button>
       </nav>
@@ -27,7 +28,7 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="topbar-left"><button id="menuToggle" class="mobile-menu" aria-label="Apri menu">☰</button><span class="crumb">BETFLAG LAB</span><span class="slash">/</span><strong id="topCrumb">Cerca slot</strong></div>
+        <div class="topbar-left"><button id="menuToggle" class="mobile-menu" aria-label="Apri menu">☰</button><span class="crumb">BETFLAG LAB</span><span class="slash">/</span><strong id="topCrumb">Slot consigliate</strong></div>
         <div class="topbar-actions"><div class="status-pill" id="dataStatus"><span class="status-led"></span> In attesa dei dati</div><a class="action-outline" id="runAction" href="https://github.com/" target="_blank" rel="noopener noreferrer">Raccolta dati ↗</a></div>
       </header>
       <div class="content">
@@ -46,7 +47,23 @@
           </div>
           <div class="panel top-result"><div class="panel-head"><div><h2>Ultima attività</h2><p>Risultati dell'ultima acquisizione eseguita</p></div><button class="text-action" id="goHistory">Apri storico →</button></div><div id="recentActivity" class="empty">Nessuna acquisizione ancora eseguita.</div></div>
         </section>
-        <section id="games" class="view show">
+        <section id="picks" class="view show">
+          <div class="heading compact-heading"><div><div class="eyebrow">SELEZIONE BASATA SU DATI</div><h1>Slot da valutare</h1><p>Una selezione semplice per RTP teorico e volatilità classificata. Non sono previsioni di vincita.</p></div><button type="button" class="action-outline" id="picksSearchAll">Cerca tutte le slot ↗</button></div>
+          <div class="pick-intro"><div><small>BONUS DI RIFERIMENTO</small><strong>Classico · 150 €</strong><span>Rollover di riferimento: 6.000 €</span></div><p>La contribuzione al rollover di ciascuna slot deve essere confermata dalle condizioni ufficiali del bonus: qui non è considerata automaticamente 100%.</p></div>
+          <div class="panel pick-panel">
+            <div class="pick-toolbar">
+              <label><span>TIPO DI SLOT</span><select id="pickMode"><option value="5">HIGH · volatilità 5</option><option value="4">MEDIO-ALTA · volatilità 4</option><option value="all">Tutte le classificate</option><option value="low">LOW · volatilità 1–2 (non disponibile)</option></select></label>
+              <label><span>PROVIDER</span><select id="pickProvider"><option value="">Tutti i provider classificati</option></select></label>
+              <label><span>CERCA UN NOME</span><input id="pickSearch" type="search" placeholder="Cerca tra le selezionate…" autocomplete="off"></label>
+              <label><span>ORDINA PER</span><select id="pickSort"><option value="rtp">RTP teorico più alto</option><option value="name">Nome A–Z</option></select></label>
+            </div>
+            <div class="pick-meta"><span id="pickCount">Caricamento…</span><span id="pickSource">Classificazione da dati forniti · corrispondenze da verificare</span></div>
+            <div id="pickGrid" class="pick-grid"><div class="empty">Preparazione delle selezioni…</div></div>
+            <div id="pickFooter" class="pick-footer"></div>
+          </div>
+          <div class="pick-note"><strong>Come leggere le proposte:</strong> sono giochi con RTP teorico elevato nel gruppo selezionato, non slot “pronte a pagare”. L’RTP osservato passato non modifica le probabilità dei prossimi giri. Le slot jackpot sono escluse dalla selezione automatica.</div>
+        </section>
+        <section id="games" class="view">
           <div class="heading compact-heading"><div><div class="eyebrow">CONSULTAZIONE RAPIDA</div><h1>Trova una slot</h1><p>Un solo posto per cercare giochi, confrontare RTP e aprire lo storico.</p></div><div class="heading-actions"><button class="action-outline" id="latestView" hidden>↩ Ultimi dati</button><button class="action-outline" id="csvExport">↓ CSV</button></div></div>
           <div class="quickstats" aria-label="Riepilogo dati disponibili">
             <div><small>Slot nell'ultima vista</small><strong id="quickSlots">—</strong></div>
