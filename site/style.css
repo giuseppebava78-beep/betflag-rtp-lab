@@ -6,3 +6,33 @@
 
 .heading-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 [hidden]{display:none!important}
+
+/* Betflag Lab: ricerca al centro, navigazione alleggerita */
+.navsecondary{margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:grid;gap:4px}
+.nav-subtle{font-weight:500;font-size:12px;color:#7f91a8}
+.nav-subtle .navicon{font-size:15px}
+.compact-heading{margin-bottom:16px}
+.compact-heading h1{font-size:32px}
+.quickstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.quickstats>div{background:var(--panel);border:1px solid var(--border);padding:15px 17px;border-radius:12px;min-width:0}
+.quickstats small{display:block;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.25px}
+.quickstats strong{display:block;font-size:21px;font-weight:790;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quickstats div:nth-child(n+3) strong{font-size:14px;padding-top:5px}
+.quick-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.quick-actions button{background:#12243a;border:1px solid #2e506c;border-radius:8px;color:#c1e3fa;padding:9px 13px;font-size:12px;font-weight:700}
+.quick-actions button:hover{background:#1b3650}
+.quick-actions span{font-size:11px;color:var(--muted);margin-left:auto}
+#games .table-panel{padding:18px}
+#games .filters{gap:10px;margin-bottom:13px}
+#games .filters label{min-width:145px}
+#games .filters label.search-label{flex:2;min-width:260px;order:-1}
+#games .filters .advanced-filter{flex:0.9}
+#games .filters input,#games .filters select{height:44px}
+#games table{min-width:890px}
+#games td{padding:11px 12px}
+#games .table-wrap{max-height:70vh;overflow:auto}
+#games th{position:sticky;top:0;z-index:1}
+#games .table-meta{align-items:center}
+#games .desktop-hint{max-width:55%;text-align:right}
+@media(max-width:1100px){.quickstats{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-actions span{width:100%;margin-left:0}}
+@media(max-width:650px){.quickstats{gap:8px}.quickstats>div{padding:12px}.quickstats strong{font-size:19px}.quickstats div:nth-child(n+3) strong{font-size:12px}.quick-actions{display:grid;grid-template-columns:1fr 1fr}.quick-actions span{grid-column:span 2}.quick-actions button{font-size:11px;padding:9px 6px}#games .filters label.search-label{min-width:100%}#games .desktop-hint{display:none}.compact-heading h1{font-size:27px}}
