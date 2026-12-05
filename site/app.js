@@ -11,7 +11,7 @@
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
   const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
-                  view:'games', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'' };
+                  view:'picks', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'', volatility:{items:[]}, pickMode:'5', pickProvider:'', pickTerm:'', pickSort:'rtp', pickLimit:18 };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const text = (value) => String(value ?? '');
@@ -42,8 +42,9 @@
     state.view=id;
     document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show', e.id===id));
     document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.view===id));
-    const names={overview:'Riepilogo',games:'Cerca slot',history:'Storico RTP',contributions:'Regole bonus',guide:'Informazioni'};
+    const names={picks:'Slot consigliate',overview:'Riepilogo',games:'Cerca slot',history:'Storico RTP',contributions:'Regole bonus',guide:'Informazioni'};
     $('topCrumb').textContent=names[id]||'Dashboard';
+    if(id==='picks') renderPicks();
     if(id==='games') renderGames();
     if(id==='history') renderHistory();
     document.querySelector('.sidebar').classList.remove('open');
@@ -113,6 +114,77 @@
     }
     if((run.providers||[]).length>10) recent.append(node('div','recent-meta','Altri '+(run.providers.length-10)+' provider nello storico.'));
   }
+
+  const SHORTLIST_PROVIDERS=new Set(['PRAGMATIC PLAY','PLAYNGO','GAMES GLOBAL','NOVOMATIC GREENTUBE','LIGHT & WONDER','BLUEPRINT','INSPIRED','3 OAKS','ENJOY','OCTOPLAY']);
+  function pickNormalize(s){return text(s).normalize('NFKC').toLocaleLowerCase('it-IT').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();}
+  function volatilityMap(){
+    return new Map((state.volatility.items||[]).map(x=>[pickNormalize(x.provider)+'|'+pickNormalize(x.game),x]));
+  }
+  function recommendedData(){
+    const available=new Map();
+    for(const p of Object.values(state.latest.providers||{})){if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);}
+    for(const p of Object.values(state.latest.daily_providers||{})){if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);}
+    const classifications=volatilityMap();
+    const results=[];
+    for(const p of available.values()){
+      for(const row of p.rows||[]){
+        const game=text(row.game),match=classifications.get(pickNormalize(p.provider)+'|'+pickNormalize(game));
+        if(!match || /jackpot|\\bjpk\\b|\\bjk\\b|\\bjp\\b/i.test(game))continue;
+        const rtp=Number(row.theoretical_pct);
+        if(!Number.isFinite(rtp)||rtp<=0||rtp>100)continue;
+        results.push({game,provider:p.provider,volatility:match.volatility,rtp,from:p.date_from,to:p.date_to,status:p.status});
+      }
+    }
+    return results;
+  }
+  function renderPicks(){
+    const select=$('pickProvider'),old=select.value||state.pickProvider;
+    const all=recommendedData();
+    const names=[...new Set(all.map(x=>x.provider))].sort((a,b)=>a.localeCompare(b,'it'));
+    clear(select);const allOpt=node('option','','Tutti i provider classificati');allOpt.value='';select.append(allOpt);
+    for(const name of names){const opt=node('option','',name);opt.value=name;select.append(opt);}
+    select.value=names.includes(old)?old:'';
+    state.pickProvider=select.value;
+    const mode=state.pickMode,term=pickNormalize(state.pickTerm);
+    if(mode==='low'){
+      $('pickCount').textContent='Volatilità LOW ancora non classificata in questo archivio';
+      $('pickSource').textContent='Nessuna etichetta LOW inventata';
+      clear($('pickGrid'));$('pickGrid').append(node('div','empty','Il catalogo importato classifica le volatilità 4 e 5. Per mostrare le LOW servono i dati verificabili delle volatilità 1 e 2.'));
+      clear($('pickFooter'));return;
+    }
+    const matches=all.filter(x=>(mode==='all'||x.volatility===Number(mode))&&(!state.pickProvider||x.provider===state.pickProvider)&&(!term||pickNormalize(x.game+' '+x.provider).includes(term)));
+    matches.sort((a,b)=>state.pickSort==='name'?a.game.localeCompare(b.game,'it'):b.rtp-a.rtp||a.game.localeCompare(b.game,'it'));
+    $('pickCount').textContent=num.format(matches.length)+' slot corrispondenti · '+num.format(all.length)+' giochi abbinati ai dati RTP';
+    $('pickSource').textContent='RTP teorici da archivio · classificazione fornita dall’utente';
+    const root=$('pickGrid');clear(root);
+    for(const x of matches.slice(0,state.pickLimit)){
+      const card=node('article','pick-card');
+      const heading=node('div','pick-card-top');heading.append(node('span','pick-provider',x.provider),node('span','pick-vol','VOL '+x.volatility));card.append(heading);
+      card.append(node('h3','pick-name',x.game));
+      const number=node('div','pick-rtp');number.append(node('strong','',pct.format(x.rtp)+'%'),node('small','','RTP teorico'));
+      card.append(number);
+      const properties=node('div','pick-properties');
+      properties.append(node('span','','RTP osservato: solo storico'),node('span','','Conversione Classico: da verificare'));
+      card.append(properties);
+      const button=node('button','pick-open','Apri scheda nel catalogo →');
+      button.type='button';
+      button.onclick=()=>{
+        state.snapshot=null;state.snapshotDay='';state.archiveMode=(state.latest.daily_providers||{})[x.provider]?'daily':'rolling';
+        $('rangeMode').value=state.archiveMode==='daily'?'daily':'rolling';
+        state.provider=x.provider;state.term=x.game;state.quality='';state.page=0;
+        $('gameSearch').value=x.game;$('qualityFilter').value='';
+        view('games');$('providerFilter').value=x.provider;
+      };
+      card.append(button);root.append(card);
+    }
+    if(!matches.length)root.append(node('div','empty','Nessuna slot disponibile con questi filtri. Prova un altro provider o tipo di volatilità.'));
+    const footer=$('pickFooter');clear(footer);
+    if(matches.length>state.pickLimit){
+      const more=node('button','pick-more','Mostra altre '+Math.min(18,matches.length-state.pickLimit)+' slot ↓');
+      more.onclick=()=>{state.pickLimit+=18;renderPicks();};footer.append(more);
+    }
+  }
+
   function populateProviders(){
     const select=$('providerFilter');const old=select.value;
     clear(select);const all=node('option','','Tutti i provider');all.value='';select.append(all);
@@ -243,6 +315,11 @@
   async function init(){
     makeRepoLink();
     document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.view));
+    $('picksSearchAll').onclick=()=>view('games');
+    $('pickMode').onchange=e=>{state.pickMode=e.target.value;state.pickLimit=18;renderPicks();};
+    $('pickProvider').onchange=e=>{state.pickProvider=e.target.value;state.pickLimit=18;renderPicks();};
+    $('pickSearch').oninput=e=>{state.pickTerm=e.target.value;state.pickLimit=18;renderPicks();};
+    $('pickSort').onchange=e=>{state.pickSort=e.target.value;state.pickLimit=18;renderPicks();};
     $('showGames').onclick=()=>view('games');$('goHistory').onclick=()=>view('history');
     $('quickHistory').onclick=()=>view('history');
     $('quickBonus').onclick=()=>view('contributions');
@@ -266,14 +343,14 @@
     $('historyDay').onchange=renderHistory;
     $('historyProvider').onchange=renderHistory;
     $('historyClear').onclick=()=>{ $('historyMode').value='all';$('historyDay').value='';$('historyProvider').value='';renderHistory(); };
-    const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]})]);
-    [state.latest,state.index,state.contributions]=data;
+    const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]}),json('slot-volatility.json',{items:[]})]);
+    [state.latest,state.index,state.contributions,state.volatility]=data;
     if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
     if(!state.latest.daily_providers || typeof state.latest.daily_providers!=='object') state.latest.daily_providers={};
     if(!Array.isArray(state.index.runs))state.index.runs=[];
-    renderOverview();renderContributions();renderGames();
+    renderOverview();renderContributions();renderGames();renderPicks();
     const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
-    const params=new URLSearchParams(location.search); if(['overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
+    const params=new URLSearchParams(location.search); if(['picks','overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
   }
   init();
 })();
