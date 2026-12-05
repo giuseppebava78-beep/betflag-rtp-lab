@@ -238,8 +238,8 @@
   function historyStatusUpdate(){
     const dates=new Set([...historyCache.values()].map(x=>x.day));
     $('historyStatus').textContent=historyCache.size
-      ? historyCache.size+' acquisizioni giornaliere · '+dates.size+' giorni distinti salvati sul dispositivo.'
-      : 'Importa i JSON giornalieri della raccolta Chrome; restano solo in questo browser.';
+      ? historyCache.size+' acquisizioni giornaliere · '+dates.size+' giorni distinti disponibili (archivio pubblicato e locale).'
+      : 'L’archivio pubblicato viene caricato automaticamente; puoi aggiungere altri JSON dal dispositivo.';
   }
   async function historyPut(record){
     const db=await historyOpen();
