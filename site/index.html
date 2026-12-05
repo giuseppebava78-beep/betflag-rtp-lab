@@ -13,17 +13,11 @@
   <div class="shell">
     <aside class="sidebar" aria-label="Menu principale">
       <div class="brand"><div class="brandmark">R<span>·</span></div><div><strong>BETFLAG LAB</strong><small>Analisi slot · RTP</small></div></div>
-      <div class="navcaption">IL TUO SPAZIO</div>
+      <div class="navcaption">DUE SEZIONI</div>
       <nav id="navigation">
-        <button class="nav active" data-view="picks"><span class="navicon">★</span> Slot consigliate</button>
-        <button class="nav" data-view="games"><span class="navicon">⌕</span> Cerca slot</button>
-        <button class="nav" data-view="overview"><span class="navicon">▦</span> Riepilogo</button>
-        <button class="nav" data-view="history"><span class="navicon">◷</span> Storico RTP</button>
+        <button class="nav active" data-view="picks"><span class="navicon">★</span> Scelte HIGH / LOW</button>
+        <button class="nav" data-view="daily"><span class="navicon">▤</span> Dati giornalieri</button>
       </nav>
-      <div class="navsecondary">
-        <button class="nav nav-subtle" data-view="contributions"><span class="navicon">%</span> Regole bonus</button>
-        <button class="nav nav-subtle" data-view="guide"><span class="navicon">ⓘ</span> Informazioni</button>
-      </div>
       <div class="sidebottom"><div class="freepill"><span class="dotgreen"></span> Versione senza canone</div><small>Solo dati RTP pubblici.<br> Nessun accesso agli account di gioco.</small></div>
     </aside>
     <main class="main">
@@ -32,6 +26,21 @@
         <div class="topbar-actions"><div class="status-pill" id="dataStatus"><span class="status-led"></span> In attesa dei dati</div><a class="action-outline" id="runAction" href="https://github.com/" target="_blank" rel="noopener noreferrer">Raccolta dati ↗</a></div>
       </header>
       <div class="content">
+        <section id="daily" class="view">
+          <div class="heading compact-heading"><div><div class="eyebrow">RTP PUBBLICATI</div><h1>Dati giornalieri</h1><p>Consulta ogni giornata acquisita e identifica i giorni ancora mancanti.</p></div><button id="dailyReload" class="action-outline">↻ Aggiorna archivio</button></div>
+          <div class="quickstats">
+            <div><small>Giornate acquisite</small><strong id="dailyDays">—</strong></div>
+            <div><small>Acquisizioni provider</small><strong id="dailyAcquisitions">—</strong></div>
+            <div><small>Ultima data</small><strong id="dailyLast">—</strong></div>
+            <div><small>Righe nella vista</small><strong id="dailyRowCount">—</strong></div>
+          </div>
+          <div class="panel">
+            <div class="daily-filters"><label><span>DATA</span><select id="dailyDate"><option>Caricamento…</option></select></label><label><span>PROVIDER</span><select id="dailyProvider"><option value="">Tutti</option></select></label><label><span>CERCA SLOT</span><input id="dailySearch" type="search" placeholder="Nome slot…" autocomplete="off"></label></div>
+            <div class="daily-message" id="dailyMessage">Lettura archivio…</div>
+            <div class="table-wrap"><table class="daily-table"><thead><tr><th>PROVIDER</th><th>SLOT</th><th>RTP OSSERVATO</th><th>RTP TEORICO</th></tr></thead><tbody id="dailyBody"></tbody></table></div>
+            <div class="pager"><button id="dailyPrev">← Prima</button><span id="dailyPageLabel">Pagina 1</span><button id="dailyNext">Dopo →</button></div>
+          </div>
+        </section>
         <section id="overview" class="view">
           <div class="heading"><div><div class="eyebrow">CONTROL CENTER / BETFLAG</div><h1>Riepilogo dei dati</h1><p>Un archivio trasparente delle tabelle pubblicate da Betflag, senza proiezioni sui prossimi giri.</p></div><button class="btn-main" id="showGames">Esplora slot <span>→</span></button></div>
           <div id="alert" class="alert" role="status">La piattaforma è pronta. L'archivio si popolerà dopo la prima acquisizione reale verificata.</div>
@@ -48,11 +57,11 @@
           <div class="panel top-result"><div class="panel-head"><div><h2>Ultima attività</h2><p>Risultati dell'ultima acquisizione eseguita</p></div><button class="text-action" id="goHistory">Apri storico →</button></div><div id="recentActivity" class="empty">Nessuna acquisizione ancora eseguita.</div></div>
         </section>
         <section id="picks" class="view show">
-          <div class="heading compact-heading"><div><div class="eyebrow">SELEZIONE BASATA SU DATI</div><h1>Le mie scelte HIGH / LOW</h1><p>Per ogni provider confronto RTP teorico, volatilità e storico disponibile per proporti una scelta motivata, non una semplice classifica.</p></div><button type="button" class="action-outline" id="picksSearchAll">Cerca tutte le slot ↗</button></div>
+          <div class="heading compact-heading"><div><div class="eyebrow">SELEZIONE BASATA SU DATI</div><h1>Scelte HIGH / LOW per provider</h1><p>Per ogni provider confronto RTP teorico, volatilità e storico disponibile per proporti una scelta motivata, non una semplice classifica.</p></div><button type="button" class="action-outline" id="picksSearchAll">Cerca tutte le slot ↗</button></div>
           <div class="pick-intro"><div><small>BONUS DI RIFERIMENTO</small><strong>Classico · 150 €</strong><span>Rollover di riferimento: 6.000 €</span></div><p>La contribuzione al rollover di ciascuna slot deve essere confermata dalle condizioni ufficiali del bonus: qui non è considerata automaticamente 100%.</p></div>
           <div class="panel pick-panel">
             <div class="pick-toolbar">
-              <label><span>TIPO DI SLOT</span><select id="pickMode"><option value="5">HIGH · volatilità 5</option><option value="4">MEDIO-ALTA · volatilità 4</option><option value="all">Tutte le classificate</option><option value="low">LOW · volatilità 1–2 (non disponibile)</option></select></label>
+              <label><span>TIPO DI SLOT</span><select id="pickMode"><option value="5">HIGH · volatilità 5</option><option value="4">MEDIO-ALTA · volatilità 4</option><option value="3">MEDIA · volatilità 3</option><option value="low">LOW · volatilità 1–2 (dati mancanti)</option><option value="all">Tutte le classificate</option></select></label>
               <label><span>PROVIDER</span><select id="pickProvider"><option value="">Tutti i provider classificati</option></select></label>
               <label><span>CERCA UN NOME</span><input id="pickSearch" type="search" placeholder="Cerca tra le selezionate…" autocomplete="off"></label>
               <label><span>ORDINA PER</span><select id="pickSort"><option value="rtp">La mia selezione</option><option value="name">Nome A–Z</option></select></label>
