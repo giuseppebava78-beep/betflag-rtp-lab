@@ -120,20 +120,103 @@
   function volatilityMap(){
     return new Map((state.volatility.items||[]).map(x=>[pickNormalize(x.provider)+'|'+pickNormalize(x.game),x]));
   }
+
+  // Lo storico resta descrittivo: non viene usato come segnale predittivo di vincita.
+  const HISTORY_PROVIDERS = new Set(['PRAGMATIC PLAY','PLAYNGO','GAMES GLOBAL','NOVOMATIC GREENTUBE','LIGHT & WONDER','BLUEPRINT','INSPIRED','3 OAKS','ENJOY','OCTOPLAY']);
+  let historyDB=null;
+  const historyCache=new Map();
+  function historyISO(value){
+    const s=text(value).trim();
+    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return s;
+    const m=s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
+    return m?m[3]+'-'+m[2]+'-'+m[1]:'';
+  }
+  async function historyOpen(){
+    if(historyDB)return historyDB;
+    if(!('indexedDB' in window))throw new Error('Archiviazione browser non supportata');
+    historyDB=await new Promise((resolve,reject)=>{
+      const req=indexedDB.open('betflag-lab-history-v1',1);
+      req.onupgradeneeded=()=>{
+        if(!req.result.objectStoreNames.contains('daily'))req.result.createObjectStore('daily',{keyPath:'key'});
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+    return historyDB;
+  }
+  async function historyRestore(){
+    try{
+      const db=await historyOpen();
+      const saved=await new Promise((resolve,reject)=>{
+        const req=db.transaction('daily','readonly').objectStore('daily').getAll();
+        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+      });
+      historyCache.clear();
+      for(const entry of saved)historyCache.set(entry.key,entry);
+      historyStatusUpdate();
+    }catch(error){$('historyStatus').textContent='Storico locale non disponibile: '+error.message;}
+  }
+  function historyStatusUpdate(){
+    const dates=new Set([...historyCache.values()].map(x=>x.day));
+    $('historyStatus').textContent=historyCache.size
+      ? historyCache.size+' acquisizioni giornaliere · '+dates.size+' giorni distinti salvati sul dispositivo.'
+      : 'Importa i JSON giornalieri della raccolta Chrome; restano solo in questo browser.';
+  }
+  async function historyPut(record){
+    const db=await historyOpen();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('daily','readwrite');
+      tx.objectStore('daily').put(record);
+      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+    });
+    historyCache.set(record.key,record);
+  }
+  async function historyImport(files){
+    let imported=0,rejected=0;
+    $('historyStatus').textContent='Lettura e salvataggio dei lotti…';
+    for(const file of files){
+      try{
+        const data=JSON.parse(await file.text());
+        const captures=Array.isArray(data.captures)?data.captures:[];
+        for(const c of captures){
+          const from=historyISO(c.date_from),to=historyISO(c.date_to);
+          if(!HISTORY_PROVIDERS.has(c.provider)||!from||from!==to||!Array.isArray(c.rows)||!c.rows.length){rejected++;continue;}
+          const rows=c.rows.filter(r=>text(r.game).trim()&&Number.isFinite(Number(r.observed_pct))).map(r=>[text(r.game),Number(r.observed_pct)]);
+          if(!rows.length){rejected++;continue;}
+          await historyPut({key:c.provider+'|'+from,day:from,provider:c.provider,rows});
+          imported++;
+        }
+      }catch(err){rejected++;console.warn('Importazione lotto',file.name,err);}
+    }
+    historyStatusUpdate();
+    $('historyStatus').textContent += ' Ultimo import: '+imported+' acquisizioni'+(rejected?', '+rejected+' non utilizzabili':'')+'.';
+    renderPicks();
+  }
+  function historyStats(provider,game){
+    const name=pickNormalize(game);const values=[];let latest=null;
+    for(const item of historyCache.values()){
+      if(item.provider!==provider)continue;
+      const row=item.rows.find(x=>pickNormalize(x[0])===name);
+      if(!row)continue;
+      values.push(Number(row[1]));
+      if(!latest||item.day>latest.day)latest={day:item.day,observed:Number(row[1])};
+    }
+    return {days:values.length,latest, min:values.length?Math.min(...values):null,max:values.length?Math.max(...values):null};
+  }
   function recommendedData(){
     const available=new Map();
-    for(const p of Object.values(state.latest.providers||{})){if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);}
-    for(const p of Object.values(state.latest.daily_providers||{})){if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);}
+    for(const p of Object.values(state.latest.providers||{}))if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);
+    for(const p of Object.values(state.latest.daily_providers||{}))if(SHORTLIST_PROVIDERS.has(p.provider))available.set(p.provider,p);
     const classifications=volatilityMap();
     const results=[];
-    for(const p of available.values()){
-      for(const row of p.rows||[]){
-        const game=text(row.game),match=classifications.get(pickNormalize(p.provider)+'|'+pickNormalize(game));
-        if(!match || /jackpot|\\bjpk\\b|\\bjk\\b|\\bjp\\b/i.test(game))continue;
-        const rtp=Number(row.theoretical_pct);
-        if(!Number.isFinite(rtp)||rtp<=0||rtp>100)continue;
-        results.push({game,provider:p.provider,volatility:match.volatility,rtp,from:p.date_from,to:p.date_to,status:p.status});
-      }
+    for(const v of (state.volatility.items||[])){
+      if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpot|\\bjpk\\b|\\bjk\\b|\\bjp\\b/i.test(v.game))continue;
+      if(![4,5].includes(Number(v.volatility)))continue;
+      const rows=available.get(v.provider)?.rows||[];
+      const row=rows.find(x=>pickNormalize(x.game)===pickNormalize(v.game));
+      const theoretical=Number(row?.theoretical_pct ?? v.rtp_theoretical);
+      if(!Number.isFinite(theoretical)||theoretical<=0||theoretical>100)continue;
+      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history:historyStats(v.provider,v.game)});
     }
     return results;
   }
@@ -147,24 +230,36 @@
     state.pickProvider=select.value;
     const mode=state.pickMode,term=pickNormalize(state.pickTerm);
     if(mode==='low'){
-      $('pickCount').textContent='Volatilità LOW ancora non classificata in questo archivio';
-      $('pickSource').textContent='Nessuna etichetta LOW inventata';
-      clear($('pickGrid'));$('pickGrid').append(node('div','empty','Il catalogo importato classifica le volatilità 4 e 5. Per mostrare le LOW servono i dati verificabili delle volatilità 1 e 2.'));
-      clear($('pickFooter'));return;
+      $('pickCount').textContent='LOW · nessuna classificazione 1–2 disponibile nel catalogo collegato';
+      $('pickSource').textContent='Non è possibile proporre LOW affidabili senza classificarle';
+      $('pickAnalysis').textContent='Per la fase LOW non invento nomi: il catalogo attualmente integrato documenta soltanto volatilità 4–5. Occorre la classificazione 1–2 prima di indicare una scelta.';
+      clear($('pickGrid'));$('pickGrid').append(node('div','empty','Slot LOW non ancora verificabili.'));clear($('pickFooter'));return;
     }
     const matches=all.filter(x=>(mode==='all'||x.volatility===Number(mode))&&(!state.pickProvider||x.provider===state.pickProvider)&&(!term||pickNormalize(x.game+' '+x.provider).includes(term)));
-    matches.sort((a,b)=>state.pickSort==='name'?a.game.localeCompare(b.game,'it'):b.rtp-a.rtp||a.game.localeCompare(b.game,'it'));
-    $('pickCount').textContent=num.format(matches.length)+' slot corrispondenti · '+num.format(all.length)+' giochi abbinati ai dati RTP';
-    $('pickSource').textContent='RTP teorici da archivio · classificazione fornita dall’utente';
+    matches.sort((a,b)=>state.pickSort==='name'
+      ? a.game.localeCompare(b.game,'it')
+      : b.rtp-a.rtp||b.history.days-a.history.days||a.game.localeCompare(b.game,'it'));
+    $('pickCount').textContent=num.format(matches.length)+' slot idonee alla categoria · '+num.format(all.length)+' classificate';
+    const covered=matches.filter(x=>x.history.days>0);
+    $('pickSource').textContent=historyCache.size
+      ? historyCache.size+' acquisizioni giornaliere importate nel browser'
+      : 'Storico giornaliero non importato sul dispositivo';
+    $('pickAnalysis').textContent=matches.length
+      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' La scelta privilegia il minor margine teorico nella categoria, non prevede vincite.'
+      : 'Nessuna slot disponibile per questi filtri.';
     const root=$('pickGrid');clear(root);
-    for(const x of matches.slice(0,state.pickLimit)){
+    for(const [i,x] of matches.slice(0,state.pickLimit).entries()){
       const card=node('article','pick-card');
       const heading=node('div','pick-card-top');heading.append(node('span','pick-provider',x.provider),node('span','pick-vol','VOL '+x.volatility));card.append(heading);
-      card.append(node('h3','pick-name',x.game));
-      const number=node('div','pick-rtp');number.append(node('strong','',pct.format(x.rtp)+'%'),node('small','','RTP teorico'));
-      card.append(number);
+      card.append(node('h3','pick-name',(i===0&&state.pickSort==='rtp'?'★ Prima scelta · ':'')+x.game));
+      const number=node('div','pick-rtp');number.append(node('strong','',pct.format(x.rtp)+'%'),node('small','','RTP teorico'));card.append(number);
       const properties=node('div','pick-properties');
-      properties.append(node('span','','RTP osservato: solo storico'),node('span','','Conversione Classico: da verificare'));
+      properties.append(node('span','','Storico: '+x.history.days+' giornate disponibili'));
+      if(x.history.latest){
+        properties.append(node('span','','Ultimo RTP osservato: '+pct.format(x.history.latest.observed)+'% · '+x.history.latest.day));
+        properties.append(node('span','','Intervallo storico osservato: '+pct.format(x.history.min)+'–'+pct.format(x.history.max)+'% (non predittivo)'));
+      }
+      properties.append(node('span','','Contribuzione Classico: da verificare'));
       card.append(properties);
       const button=node('button','pick-open','Apri scheda nel catalogo →');
       button.type='button';
@@ -177,7 +272,7 @@
       };
       card.append(button);root.append(card);
     }
-    if(!matches.length)root.append(node('div','empty','Nessuna slot disponibile con questi filtri. Prova un altro provider o tipo di volatilità.'));
+    if(!matches.length)root.append(node('div','empty','Nessuna slot disponibile con questi filtri.'));
     const footer=$('pickFooter');clear(footer);
     if(matches.length>state.pickLimit){
       const more=node('button','pick-more','Mostra altre '+Math.min(18,matches.length-state.pickLimit)+' slot ↓');
@@ -316,6 +411,7 @@
     makeRepoLink();
     document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.view));
     $('picksSearchAll').onclick=()=>view('games');
+    $('historyImport').onchange=e=>{void historyImport([...e.target.files]);};
     $('pickMode').onchange=e=>{state.pickMode=e.target.value;state.pickLimit=18;renderPicks();};
     $('pickProvider').onchange=e=>{state.pickProvider=e.target.value;state.pickLimit=18;renderPicks();};
     $('pickSearch').oninput=e=>{state.pickTerm=e.target.value;state.pickLimit=18;renderPicks();};
@@ -348,6 +444,7 @@
     if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
     if(!state.latest.daily_providers || typeof state.latest.daily_providers!=='object') state.latest.daily_providers={};
     if(!Array.isArray(state.index.runs))state.index.runs=[];
+    await historyRestore();
     renderOverview();renderContributions();renderGames();renderPicks();
     const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
     const params=new URLSearchParams(location.search); if(['picks','overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
