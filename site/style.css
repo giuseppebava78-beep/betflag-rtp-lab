@@ -73,3 +73,5 @@
 @media(max-width:700px){.daily-filters{grid-template-columns:1fr 1fr}.daily-filters label:last-child{grid-column:span 2}}
 
 .pick-image{width:100%;height:118px;object-fit:contain;object-position:center;background:#0b1521;border:1px solid #263c54;border-radius:9px;padding:8px}
+
+.eligibility-panel{margin-bottom:16px}.eligibility-panel h2{font-size:17px;margin:0 0 10px}.eligibility-summary{font-weight:700;margin-bottom:12px}.eligibility-table{min-width:650px;width:100%;border-collapse:collapse}.eligibility-table th,.eligibility-table td{padding:9px 10px;border-bottom:1px solid #293d51;text-align:right;font-size:12px}.eligibility-table th:first-child,.eligibility-table td:first-child{text-align:left}.eligibility-total{font-weight:800}.eligibility-note{font-size:12px;color:#99aac0;margin-top:12px}
