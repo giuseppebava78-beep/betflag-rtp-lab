@@ -294,7 +294,7 @@
     const classifications=volatilityMap();
     const results=[];
     for(const v of (state.volatility.items||[])){
-      if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpot|\bjpk\b|\bjk\b|\bjp\b/i.test(v.game))continue;
+      if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpots?|\bjpk\b|\bjk\b|\bjp\b/i.test(v.game))continue;
       if(![1,2,3,4,5].includes(Number(v.volatility)))continue;
       const rows=available.get(v.provider)?.rows||[];
       const row=rows.find(x=>pickNormalize(x.game)===pickNormalize(v.game));
@@ -317,7 +317,7 @@
     state.pickProvider=select.value;
     const mode=state.pickMode,term=pickNormalize(state.pickTerm);
     if(mode==='low'){
-      $('pickSource').textContent='LOW: 10 slot di volatilità 1 esplicitamente classificate dall’utente; il gruppo misto 1–2 resta da consolidare';
+      $('pickSource').textContent='LOW: 10 slot di volatilità 1 e 120 slot di volatilità 2 fornite dall’utente; mostra solo gli abbinamenti con RTP e contribuzione ≥ 90%';
     }
     const matches=all.filter(x=>(mode==='all'||(mode==='low'&&[1,2].includes(x.volatility))||x.volatility===Number(mode))&&(!state.pickProvider||x.provider===state.pickProvider)&&(!term||pickNormalize(x.game+' '+x.provider).includes(term)));
     matches.sort((a,b)=>state.pickSort==='name'
