@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "source": "Lotti giornalieri Betflag Chrome forniti dall'utente, ancora da verificare indipendentemente",
+  "files": [
+    "lotto-001.json",
+    "lotto-002.json",
+    "lotto-003.json",
+    "lotto-004.json",
+    "oct-31.json",
+    "oct-30.json",
+    "oct-29.json"
+  ],
+  "expected_acquisitions": 130,
+  "expected_rows": 27161,
+  "days_expected": [
+    "2026-10-29",
+    "2026-10-30",
+    "2026-10-31",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+  ],
+  "notes": "Non è una raccolta live: i file vengono aggiornati solo quando pubblicati nuovi lotti."
+}
