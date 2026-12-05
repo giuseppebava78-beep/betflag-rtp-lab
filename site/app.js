@@ -278,13 +278,14 @@
        min:valid.length?Math.min(...valid):null,max:valid.length?Math.max(...valid):null,
        theoretical:values.find(x=>Number.isFinite(x.theoretical)&&x.theoretical>0)?.theoretical||null};
   }
-  function conversionFor(game){
+  function conversionFor(game,provider){
     const c=state.contributions||{};
     const rules=Array.isArray(c.rules)?c.rules:[];
-    const exact=rules.find(rule=>rule.type==='exact_game'&&pickNormalize(rule.game)===pickNormalize(game));
-    if(exact&&Number.isFinite(Number(exact.contribution_pct)))return {pct:Number(exact.contribution_pct),kind:'eccezione',date:c.snapshot_date};
+    const exact=rules.find(rule=>rule.type==='exact_game'&&pickNormalize(rule.provider)===pickNormalize(provider)&&pickNormalize(rule.game)===pickNormalize(game));
+    if(exact&&Number.isFinite(Number(exact.contribution_pct)))return {pct:Number(exact.contribution_pct),kind:'eccezione provider',date:c.snapshot_date};
+    if(c.provider_status?.[provider]==='NEEDS_REVIEW')return {pct:null,kind:'tabella provider non verificata',date:c.snapshot_date};
     const fallback=rules.find(rule=>rule.type==='default_for_unlisted_slot');
-    if(fallback&&Number.isFinite(Number(fallback.contribution_pct)))return {pct:Number(fallback.contribution_pct),kind:'slot non elencata',date:c.snapshot_date};
+    if(fallback&&Number.isFinite(Number(fallback.contribution_pct)))return {pct:Number(fallback.contribution_pct),kind:'slot non elencata (regola provvisoria)',date:c.snapshot_date};
     return {pct:null,kind:'non verificata',date:null};
   }
   function recommendedData(){
@@ -301,7 +302,7 @@
       const history=historyStats(v.provider,v.game);
       const theoretical=Number(row?.theoretical_pct ?? v.rtp_theoretical ?? history.theoretical);
       if(!Number.isFinite(theoretical)||theoretical<=0||theoretical>100)continue;
-      const conversion=conversionFor(v.game);
+      const conversion=conversionFor(v.game,v.provider);
       if(conversion.pct==null || conversion.pct<90)continue; // vincolo minimo: mai proporre sotto il 90% o ignoti
       results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),image_url:v.image_url||null,rtp:theoretical,conversion,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
     }
@@ -311,7 +312,7 @@
     const a=state.eligibility||{},t=a.totals||{},list=Array.isArray(a.by_provider)?a.by_provider:[];
     const summary=$('eligibilitySummary'),body=$('eligibilityBody');
     if(!summary||!body)return;
-    summary.textContent=num.format(t.eligible||0)+' slot ammesse · '+num.format(t.excluded_jackpot||0)+' jackpot esclusi · '+num.format(t.excluded_below_90||0)+' sotto il 90% · su '+num.format(t.catalogued||0)+' classificate.';
+    summary.textContent=num.format(t.eligible||0)+' ammesse (di cui '+num.format(t.default_eligible||0)+' con default provvisorio) · '+num.format(t.excluded_below_90||0)+' sotto 90% · '+num.format(t.excluded_jackpot||0)+' jackpot esclusi · '+num.format(t.unverified_regular||0)+' conversione non verificata · su '+num.format(t.catalogued||0)+' catalogate.';
     clear(body);
     for(const p of list){
       const tr=node('tr');
@@ -323,7 +324,7 @@
     const tr=node('tr','eligibility-total');tr.append(node('td','','TOTALE'));
     for(const v of [1,2,3,4,5])tr.append(node('td','mono',num.format(list.reduce((s,p)=>s+(p.by_volatility?.[v]?.eligible||0),0))));
     tr.append(node('td','mono',num.format(t.eligible||0)));body.append(tr);
-    $('eligibilityNote').textContent='Regola SLOT Betflag, snapshot 03/12/2026: Purple Diamond 90%; slot non elencate 100%. Esclusi '+num.format(t.excluded_jackpot||0)+' titoli identificati come jackpot dal nome. Le condizioni del bonus specifico restano da verificare.';
+    $('eligibilityNote').textContent='Fonte: tabelle per provider Betflag acquisite il 04/12/2026, 547 eccezioni esplicite; slot non elencate 100% solo come regola generale provvisoria. Esclusi jackpot per nome. La completezza delle catture e il bonus CIE specifico richiedono verifica.';
   }
   function renderPicks(){
     const select=$('pickProvider'),old=select.value||state.pickProvider;
@@ -347,7 +348,7 @@
       ? historyCache.size+' acquisizioni giornaliere importate nel browser'
       : 'Storico giornaliero non importato sul dispositivo';
     $('pickAnalysis').textContent=matches.length
-      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. Contribuzione al turnover: '+(matches[0].conversion.pct==null?'non verificata':matches[0].conversion.pct+'% (tabella SLOT del '+matches[0].conversion.date+')')+'. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' Tutte le slot mostrate superano il filtro contribuzione ≥ 90%; lo storico non prevede vincite.'
+      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. Contribuzione al turnover: '+(matches[0].conversion.pct==null?'non verificata':matches[0].conversion.pct+'% (tabella SLOT del '+matches[0].conversion.date+')')+'. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' Le slot mostrate superano il filtro ≥90% secondo lo snapshot disponibile, ma il default 100% resta provvisorio; lo storico non prevede vincite.'
       : 'Nessuna slot disponibile per questi filtri.';
     const root=$('pickGrid');clear(root);
     for(const [i,x] of matches.slice(0,state.pickLimit).entries()){
@@ -509,7 +510,7 @@
     const rules=state.contributions.rules||[];
     if(rules.length){
       const summary=node('div','callout','Tabella SLOT del '+state.contributions.snapshot_date+
-        ': Purple Diamond 90%; SLOT NON ELENCATE 100%. È una regola di contribuzione al turnover, non un RTP.');
+        ': '+rules.filter(x=>x.type==='exact_game').length+' eccezioni per provider, anche sotto il 90%. Per le slot non elencate la regola generale è 100%, salvo fonte incompleta; OCTOPLAY da verificare. Non è un RTP.');
       container.append(summary);
     }
     const items=state.contributions.items||[];
