@@ -1,5 +1,21 @@
 {
-  "schema_version": 1,
-  "notes": "Dati di contribuzione al rollover da aggiungere solo con fonte verificata; non sono derivati da RTP.",
-  "items": []
+  "schema_version": 2,
+  "snapshot_date": "2026-12-03",
+  "source_url": "https://info.betflag.it/info-giochi/tabelle-di-conversione-bonus-casin%C3%B2/",
+  "scope": "Tabella SLOT per contribuzione delle puntate al turnover bonus casinò. Verificare sempre condizioni della specifica promozione.",
+  "source_status": "SNAPSHOT_2026_12_03_VERIFIED; current_live_status_unverified",
+  "rules": [
+    {
+      "type": "exact_game",
+      "game": "Purple Diamond",
+      "contribution_pct": 90,
+      "label": "Eccezione espressamente elencata"
+    },
+    {
+      "type": "default_for_unlisted_slot",
+      "contribution_pct": 100,
+      "label": "SLOT NON ELENCATE"
+    }
+  ],
+  "notes": "Percentuale di contribuzione al rollover, non percentuale di denaro convertibile né RTP. Regola ricavata dallo snapshot della tabella SLOT 03/12/2026; non si applica automaticamente a Slot con Jackpot, altri bonus o categorie."
 }
