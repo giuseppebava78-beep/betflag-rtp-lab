@@ -303,7 +303,7 @@
       if(!Number.isFinite(theoretical)||theoretical<=0||theoretical>100)continue;
       const conversion=conversionFor(v.game);
       if(conversion.pct==null || conversion.pct<90)continue; // vincolo minimo: mai proporre sotto il 90% o ignoti
-      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,conversion,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
+      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),image_url:v.image_url||null,rtp:theoretical,conversion,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
     }
     return results;
   }
@@ -335,6 +335,12 @@
     for(const [i,x] of matches.slice(0,state.pickLimit).entries()){
       const card=node('article','pick-card');
       const heading=node('div','pick-card-top');heading.append(node('span','pick-provider',x.provider),node('span','pick-vol','VOL '+x.volatility));card.append(heading);
+      if(x.image_url && /^https:\/\/cdn-ltm\.betflag\.it\/casino\/image\/game\//.test(x.image_url)){
+        const photo=node('img','pick-image');
+        photo.src=x.image_url;photo.alt='Immagine slot '+x.game;photo.loading='lazy';photo.decoding='async';
+        photo.referrerPolicy='no-referrer';
+        card.append(photo);
+      }
       card.append(node('h3','pick-name',(i===0&&state.pickSort==='rtp'?'★ Prima scelta · ':'')+x.game));
       const number=node('div','pick-rtp');number.append(node('strong','',pct.format(x.rtp)+'%'),node('small','','RTP teorico'));card.append(number);
       const properties=node('div','pick-properties');
