@@ -116,7 +116,7 @@
   }
 
   const SHORTLIST_PROVIDERS=new Set(['PRAGMATIC PLAY','PLAYNGO','GAMES GLOBAL','NOVOMATIC GREENTUBE','LIGHT & WONDER','BLUEPRINT','INSPIRED','3 OAKS','ENJOY','OCTOPLAY']);
-  function pickNormalize(s){return text(s).normalize('NFKC').toLocaleLowerCase('it-IT').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();}
+  function pickNormalize(s){return text(s).normalize('NFKC').toLocaleLowerCase('it-IT').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
   function volatilityMap(){
     return new Map((state.volatility.items||[]).map(x=>[pickNormalize(x.provider)+'|'+pickNormalize(x.game),x]));
   }
@@ -127,8 +127,8 @@
   const historyCache=new Map();
   function historyISO(value){
     const s=text(value).trim();
-    if(/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return s;
-    const m=s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
     return m?m[3]+'-'+m[2]+'-'+m[1]:'';
   }
   async function historyOpen(){
@@ -210,7 +210,7 @@
     const classifications=volatilityMap();
     const results=[];
     for(const v of (state.volatility.items||[])){
-      if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpot|\\bjpk\\b|\\bjk\\b|\\bjp\\b/i.test(v.game))continue;
+      if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpot|\bjpk\b|\bjk\b|\bjp\b/i.test(v.game))continue;
       if(![4,5].includes(Number(v.volatility)))continue;
       const rows=available.get(v.provider)?.rows||[];
       const row=rows.find(x=>pickNormalize(x.game)===pickNormalize(v.game));
