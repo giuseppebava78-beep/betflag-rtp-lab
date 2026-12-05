@@ -6,354 +6,296 @@
   "rule_note": "Regola tabella SLOT: Purple Diamond 90%; SLOT NON ELENCATE 100%. La categoria Slot con Jackpot ha una tabella distinta. I titoli con parole riconducibili a jackpot sono in sospeso e non ricevono automaticamente 100%. Il rilevamento per nome non certifica la categoria ufficiale.",
   "scope": "Catalogo classificato: 1734 giochi; RTP non richiesto per questo filtro.",
   "totals": {
-    "total": 1734,
-    "pass": 1677,
-    "pending": 57,
-    "below_90": 0
+    "catalogued": 1734,
+    "eligible": 1677,
+    "excluded_jackpot": 57,
+    "excluded_below_90": 0,
+    "unverified_regular": 0
   },
   "by_provider": [
     {
       "provider": "3 OAKS",
-      "total": 57,
-      "pass": 57,
-      "pending": 0,
-      "excluded": 0,
+      "eligible": 57,
+      "excluded_jackpot": 0,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 1,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 1,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 2,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 2,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 15,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 15,
+          "excluded_jackpot": 0
         },
         "4": {
-          "pass": 17,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 17,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 22,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 22,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "BLUEPRINT",
-      "total": 194,
-      "pass": 152,
-      "pending": 42,
-      "excluded": 0,
+      "eligible": 152,
+      "excluded_jackpot": 42,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 8,
-          "pending": 1,
-          "excluded": 0
+          "eligible": 8,
+          "excluded_jackpot": 1
         },
         "3": {
-          "pass": 42,
-          "pending": 18,
-          "excluded": 0
+          "eligible": 42,
+          "excluded_jackpot": 18
         },
         "4": {
-          "pass": 51,
-          "pending": 16,
-          "excluded": 0
+          "eligible": 51,
+          "excluded_jackpot": 16
         },
         "5": {
-          "pass": 51,
-          "pending": 7,
-          "excluded": 0
+          "eligible": 51,
+          "excluded_jackpot": 7
         }
       }
     },
     {
       "provider": "ENJOY",
-      "total": 21,
-      "pass": 21,
-      "pending": 0,
-      "excluded": 0,
+      "eligible": 21,
+      "excluded_jackpot": 0,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 4,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 4,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 2,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 2,
+          "excluded_jackpot": 0
         },
         "4": {
-          "pass": 5,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 5,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 10,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 10,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "GAMES GLOBAL",
-      "total": 674,
-      "pass": 674,
-      "pending": 0,
-      "excluded": 0,
+      "eligible": 674,
+      "excluded_jackpot": 0,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 2,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 2,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 5,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 5,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 223,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 223,
+          "excluded_jackpot": 0
         },
         "4": {
-          "pass": 230,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 230,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 214,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 214,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "INSPIRED",
-      "total": 90,
-      "pass": 90,
-      "pending": 0,
-      "excluded": 0,
+      "eligible": 90,
+      "excluded_jackpot": 0,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 1,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 1,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 8,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 8,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 28,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 28,
+          "excluded_jackpot": 0
         },
         "4": {
-          "pass": 28,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 28,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 25,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 25,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "LIGHT & WONDER",
-      "total": 116,
-      "pass": 115,
-      "pending": 1,
-      "excluded": 0,
+      "eligible": 115,
+      "excluded_jackpot": 1,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 2,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 2,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 12,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 12,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 34,
-          "pending": 1,
-          "excluded": 0
+          "eligible": 34,
+          "excluded_jackpot": 1
         },
         "4": {
-          "pass": 32,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 32,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 35,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 35,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "NOVOMATIC GREENTUBE",
-      "total": 252,
-      "pass": 241,
-      "pending": 11,
-      "excluded": 0,
+      "eligible": 241,
+      "excluded_jackpot": 11,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 3,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 3,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 32,
-          "pending": 3,
-          "excluded": 0
+          "eligible": 32,
+          "excluded_jackpot": 3
         },
         "3": {
-          "pass": 77,
-          "pending": 7,
-          "excluded": 0
+          "eligible": 77,
+          "excluded_jackpot": 7
         },
         "4": {
-          "pass": 45,
-          "pending": 1,
-          "excluded": 0
+          "eligible": 45,
+          "excluded_jackpot": 1
         },
         "5": {
-          "pass": 84,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 84,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "OCTOPLAY",
-      "total": 17,
-      "pass": 16,
-      "pending": 1,
-      "excluded": 0,
+      "eligible": 16,
+      "excluded_jackpot": 1,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 12,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 12,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 3,
-          "pending": 1,
-          "excluded": 0
+          "eligible": 3,
+          "excluded_jackpot": 1
         },
         "4": {
-          "pass": 1,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 1,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "PLAYNGO",
-      "total": 236,
-      "pass": 236,
-      "pending": 0,
-      "excluded": 0,
+      "eligible": 236,
+      "excluded_jackpot": 0,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 13,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 13,
+          "excluded_jackpot": 0
         },
         "3": {
-          "pass": 97,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 97,
+          "excluded_jackpot": 0
         },
         "4": {
-          "pass": 62,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 62,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 64,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 64,
+          "excluded_jackpot": 0
         }
       }
     },
     {
       "provider": "PRAGMATIC PLAY",
-      "total": 77,
-      "pass": 75,
-      "pending": 2,
-      "excluded": 0,
+      "eligible": 75,
+      "excluded_jackpot": 2,
+      "excluded_below_90": 0,
       "by_volatility": {
         "1": {
-          "pass": 1,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 1,
+          "excluded_jackpot": 0
         },
         "2": {
-          "pass": 18,
-          "pending": 2,
-          "excluded": 0
+          "eligible": 18,
+          "excluded_jackpot": 2
         },
         "3": {
-          "pass": 56,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 56,
+          "excluded_jackpot": 0
         },
         "4": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         },
         "5": {
-          "pass": 0,
-          "pending": 0,
-          "excluded": 0
+          "eligible": 0,
+          "excluded_jackpot": 0
         }
       }
     }
   ],
-  "pending_games": [
+  "filter": "Solo slot ordinarie con contribuzione al rollover di almeno 90%; i 57 titoli identificati dal nome come jackpot sono esclusi del tutto dalla selezione, non in attesa di ammissione.",
+  "excluded_jackpot_games": [
     {
       "provider": "BLUEPRINT",
       "game": "7's Deluxe Jackpot King",
