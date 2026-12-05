@@ -301,7 +301,9 @@
       const history=historyStats(v.provider,v.game);
       const theoretical=Number(row?.theoretical_pct ?? v.rtp_theoretical ?? history.theoretical);
       if(!Number.isFinite(theoretical)||theoretical<=0||theoretical>100)continue;
-      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,conversion:conversionFor(v.game),from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
+      const conversion=conversionFor(v.game);
+      if(conversion.pct==null || conversion.pct<90)continue; // vincolo minimo: mai proporre sotto il 90% o ignoti
+      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,conversion,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
     }
     return results;
   }
@@ -324,13 +326,13 @@
     matches.sort((a,b)=>state.pickSort==='name'
       ? a.game.localeCompare(b.game,'it')
       : (b.conversion.pct??-1)-(a.conversion.pct??-1)||b.rtp-a.rtp||b.history.days-a.history.days||a.game.localeCompare(b.game,'it'));
-    $('pickCount').textContent=num.format(matches.length)+' slot idonee alla categoria · '+num.format(all.length)+' classificate';
+    $('pickCount').textContent=num.format(matches.length)+' slot con contribuzione ≥ 90% · '+num.format(all.length)+' ammesse al filtro';
     const covered=matches.filter(x=>x.history.days>0);
     $('pickSource').textContent=historyCache.size
       ? historyCache.size+' acquisizioni giornaliere importate nel browser'
       : 'Storico giornaliero non importato sul dispositivo';
     $('pickAnalysis').textContent=matches.length
-      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. Contribuzione al turnover: '+(matches[0].conversion.pct==null?'non verificata':matches[0].conversion.pct+'% (tabella SLOT del '+matches[0].conversion.date+')')+'. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' La scelta tiene conto della contribuzione e del margine teorico; non prevede vincite.'
+      ? 'Prima scelta tecnica: '+matches[0].game+' ('+matches[0].provider+'), volatilità '+matches[0].volatility+', RTP teorico '+pct.format(matches[0].rtp)+'%. Contribuzione al turnover: '+(matches[0].conversion.pct==null?'non verificata':matches[0].conversion.pct+'% (tabella SLOT del '+matches[0].conversion.date+')')+'. '+(covered.length?covered.length+' slot della selezione hanno storico giornaliero consultabile.':'Importa i JSON per confrontare la copertura storica.')+' Tutte le slot mostrate superano il filtro contribuzione ≥ 90%; lo storico non prevede vincite.'
       : 'Nessuna slot disponibile per questi filtri.';
     const root=$('pickGrid');clear(root);
     for(const [i,x] of matches.slice(0,state.pickLimit).entries()){
@@ -359,7 +361,7 @@
       };
       card.append(button);root.append(card);
     }
-    if(!matches.length)root.append(node('div','empty','Nessuna slot disponibile con questi filtri.'));
+    if(!matches.length)root.append(node('div','empty','Nessuna slot con contribuzione ≥ 90% disponibile per questi filtri.'));
     const footer=$('pickFooter');clear(footer);
     if(matches.length>state.pickLimit){
       const more=node('button','pick-more','Mostra altre '+Math.min(18,matches.length-state.pickLimit)+' slot ↓');
