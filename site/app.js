@@ -11,7 +11,7 @@
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
   const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
-                  view:'picks', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'', volatility:{items:[]}, pickMode:'5', pickProvider:'', pickTerm:'', pickSort:'rtp', pickLimit:18 };
+                  view:'picks', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'', dailyDate:'', dailyProvider:'', dailyTerm:'', dailyPage:0, dailyEntries:[], dailyFiles:0, volatility:{items:[]}, pickMode:'5', pickProvider:'', pickTerm:'', pickSort:'rtp', pickLimit:18 };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
   const text = (value) => String(value ?? '');
@@ -42,8 +42,9 @@
     state.view=id;
     document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show', e.id===id));
     document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.view===id));
-    const names={picks:'Slot consigliate',overview:'Riepilogo',games:'Cerca slot',history:'Storico RTP',contributions:'Regole bonus',guide:'Informazioni'};
+    const names={picks:'Scelte HIGH / LOW',daily:'Dati giornalieri',overview:'Riepilogo',games:'Cerca slot',history:'Storico RTP',contributions:'Regole bonus',guide:'Informazioni'};
     $('topCrumb').textContent=names[id]||'Dashboard';
+    if(id==='daily') renderDaily();
     if(id==='picks') renderPicks();
     if(id==='games') renderGames();
     if(id==='history') renderHistory();
@@ -156,6 +157,84 @@
       historyStatusUpdate();
     }catch(error){$('historyStatus').textContent='Storico locale non disponibile: '+error.message;}
   }
+  async function loadPublishedDaily(){
+    const manifest=await json('rtp-imports/manifest.json',{files:[]});
+    const names=manifest.files||[];
+    let acquired=0;
+    for(const file of names){
+      const response=await json('rtp-imports/'+file,{captures:[]});
+      for(const entry of response.captures||[]){
+        if(!HISTORY_PROVIDERS.has(entry.provider) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(entry.day)||!Array.isArray(entry.rows)) continue;
+        const key=entry.provider+'|'+entry.day;
+        const rows=entry.rows.filter(r=>Array.isArray(r)&&r[0]&&Number.isFinite(Number(r[1]))).map(r=>[String(r[0]),Number(r[1]),Number(r[2])]);
+        if(!rows.length)continue;
+        if(!historyCache.has(key))historyCache.set(key,{key,day:entry.day,provider:entry.provider,rows});
+        acquired++;
+      }
+    }
+    state.dailyFiles=names.length;
+    state.dailyEntries=[...historyCache.values()].sort((a,b)=>b.day.localeCompare(a.day)||a.provider.localeCompare(b.provider));
+    historyIndexRebuild();
+    historyStatusUpdate();
+    renderDaily();renderPicks();
+    return acquired;
+  }
+  let historyByGame=new Map();
+  function historyIndexRebuild(){
+    historyByGame=new Map();
+    for(const item of historyCache.values()){
+      for(const row of item.rows){
+        const key=pickNormalize(item.provider)+'|'+pickNormalize(row[0]);
+        if(!historyByGame.has(key))historyByGame.set(key,[]);
+        historyByGame.get(key).push({day:item.day,observed:Number(row[1]),theoretical:Number(row[2])});
+      }
+    }
+    for(const v of historyByGame.values())v.sort((a,b)=>b.day.localeCompare(a.day));
+  }
+  function renderDaily(){
+    if(!$('dailyBody'))return;
+    const entries=[...historyCache.values()];
+    const days=[...new Set(entries.map(e=>e.day))].sort().reverse();
+    const daySelect=$('dailyDate'),oldDay=state.dailyDate;
+    clear(daySelect);
+    for(const d of days){const op=node('option','',d.split('-').reverse().join('/'));op.value=d;daySelect.append(op);}
+    state.dailyDate=days.includes(oldDay)?oldDay:days[0]||'';
+    daySelect.value=state.dailyDate;
+    const providers=[...new Set(entries.filter(x=>x.day===state.dailyDate).map(x=>x.provider))].sort();
+    const pSelect=$('dailyProvider'),oldProvider=state.dailyProvider;
+    clear(pSelect);
+    const any=node('option','','Tutti i provider');any.value='';pSelect.append(any);
+    for(const name of providers){const op=node('option','',name);op.value=name;pSelect.append(op);}
+    state.dailyProvider=providers.includes(oldProvider)?oldProvider:'';
+    pSelect.value=state.dailyProvider;
+    const term=pickNormalize(state.dailyTerm);
+    const rows=entries.filter(e=>e.day===state.dailyDate&&(!state.dailyProvider||e.provider===state.dailyProvider))
+       .flatMap(e=>e.rows.map(r=>({provider:e.provider,game:r[0],observed:Number(r[1]),theoretical:Number(r[2])})))
+       .filter(r=>!term||pickNormalize(r.game+' '+r.provider).includes(term));
+    $('dailyDays').textContent=num.format(days.length);
+    $('dailyAcquisitions').textContent=num.format(entries.length);
+    $('dailyLast').textContent=days[0]?days[0].split('-').reverse().join('/'):'—';
+    $('dailyRowCount').textContent=num.format(rows.length);
+    const rangeStart='2026-10-15',rangeEnd='2026-12-05';
+    let gaps=0;
+    for(let d=new Date(rangeStart+'T12:00:00Z');d<=new Date(rangeEnd+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1)){
+      if(!days.includes(d.toISOString().slice(0,10)))gaps++;
+    }
+    $('dailyMessage').textContent=days.length?('Archivio pubblicato: '+state.dailyFiles+' lotti JSON · '+gaps+' giornate mancanti tra 15/10 e 05/12/2026. Non sono aggiornamenti live.'):
+      'Nessun dato giornaliero archiviato. Il sito non inventa gli RTP mancanti.';
+    const pageSize=80,maxPage=Math.max(0,Math.ceil(rows.length/pageSize)-1);
+    state.dailyPage=Math.max(0,Math.min(state.dailyPage,maxPage));
+    const body=$('dailyBody');clear(body);
+    for(const row of rows.slice(state.dailyPage*pageSize,(state.dailyPage+1)*pageSize)){
+      const tr=node('tr');
+      tr.append(node('td','',row.provider),node('td','',row.game),node('td','mono',pct.format(row.observed)+'%'),
+        node('td','mono',Number.isFinite(row.theoretical)?pct.format(row.theoretical)+'%':'—'));
+      body.append(tr);
+    }
+    if(!rows.length){const tr=node('tr'),td=node('td','tableempty','Nessun dato per questa giornata e questi filtri');td.colSpan=4;tr.append(td);body.append(tr);}
+    $('dailyPageLabel').textContent='Pagina '+(state.dailyPage+1)+' di '+(maxPage+1);
+    $('dailyPrev').disabled=state.dailyPage===0;$('dailyNext').disabled=state.dailyPage>=maxPage;
+  }
   function historyStatusUpdate(){
     const dates=new Set([...historyCache.values()].map(x=>x.day));
     $('historyStatus').textContent=historyCache.size
@@ -190,18 +269,14 @@
     }
     historyStatusUpdate();
     $('historyStatus').textContent += ' Ultimo import: '+imported+' acquisizioni'+(rejected?', '+rejected+' non utilizzabili':'')+'.';
-    renderPicks();
+    historyIndexRebuild();renderDaily();renderPicks();
   }
   function historyStats(provider,game){
-    const name=pickNormalize(game);const values=[];let latest=null;
-    for(const item of historyCache.values()){
-      if(item.provider!==provider)continue;
-      const row=item.rows.find(x=>pickNormalize(x[0])===name);
-      if(!row)continue;
-      values.push(Number(row[1]));
-      if(!latest||item.day>latest.day)latest={day:item.day,observed:Number(row[1])};
-    }
-    return {days:values.length,latest, min:values.length?Math.min(...values):null,max:values.length?Math.max(...values):null};
+    const values=historyByGame.get(pickNormalize(provider)+'|'+pickNormalize(game))||[];
+    const valid=values.map(x=>x.observed).filter(Number.isFinite);
+    return {days:valid.length,latest:values[0]||null,
+       min:valid.length?Math.min(...valid):null,max:valid.length?Math.max(...valid):null,
+       theoretical:values.find(x=>Number.isFinite(x.theoretical)&&x.theoretical>0)?.theoretical||null};
   }
   function recommendedData(){
     const available=new Map();
@@ -211,12 +286,13 @@
     const results=[];
     for(const v of (state.volatility.items||[])){
       if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpot|\bjpk\b|\bjk\b|\bjp\b/i.test(v.game))continue;
-      if(![4,5].includes(Number(v.volatility)))continue;
+      if(![3,4,5].includes(Number(v.volatility)))continue;
       const rows=available.get(v.provider)?.rows||[];
       const row=rows.find(x=>pickNormalize(x.game)===pickNormalize(v.game));
-      const theoretical=Number(row?.theoretical_pct ?? v.rtp_theoretical);
+      const history=historyStats(v.provider,v.game);
+      const theoretical=Number(row?.theoretical_pct ?? v.rtp_theoretical ?? history.theoretical);
       if(!Number.isFinite(theoretical)||theoretical<=0||theoretical>100)continue;
-      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history:historyStats(v.provider,v.game)});
+      results.push({game:v.game,provider:v.provider,volatility:Number(v.volatility),rtp:theoretical,from:available.get(v.provider)?.date_from||null,status:available.get(v.provider)?.status||'CATALOGUE',history});
     }
     return results;
   }
@@ -410,6 +486,12 @@
   async function init(){
     makeRepoLink();
     document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>view(b.dataset.view));
+    $('dailyReload').onclick=()=>{void loadPublishedDaily();};
+    $('dailyDate').onchange=e=>{state.dailyDate=e.target.value;state.dailyProvider='';state.dailyPage=0;renderDaily();};
+    $('dailyProvider').onchange=e=>{state.dailyProvider=e.target.value;state.dailyPage=0;renderDaily();};
+    $('dailySearch').oninput=e=>{state.dailyTerm=e.target.value;state.dailyPage=0;renderDaily();};
+    $('dailyPrev').onclick=()=>{state.dailyPage--;renderDaily();};
+    $('dailyNext').onclick=()=>{state.dailyPage++;renderDaily();};
     $('picksSearchAll').onclick=()=>view('games');
     $('historyImport').onchange=e=>{void historyImport([...e.target.files]);};
     $('pickMode').onchange=e=>{state.pickMode=e.target.value;state.pickLimit=18;renderPicks();};
@@ -446,8 +528,9 @@
     if(!Array.isArray(state.index.runs))state.index.runs=[];
     await historyRestore();
     renderOverview();renderContributions();renderGames();renderPicks();
+    void loadPublishedDaily().catch(error=>{console.warn('Archivio giornaliero',error);$('dailyMessage').textContent='Impossibile leggere i lotti pubblicati: '+error.message;});
     const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
-    const params=new URLSearchParams(location.search); if(['picks','overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
+    const params=new URLSearchParams(location.search); if(['picks','daily','overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
   }
   init();
 })();
