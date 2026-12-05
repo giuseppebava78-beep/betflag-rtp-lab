@@ -10,7 +10,7 @@
     REVIEW_PAGINATION: ['Acquisizione incompleta', 'Paginazione o righe problematiche, non considerare completa.', 'bad'],
     ERROR: ['Errore', 'Il prelievo non è riuscito.', 'bad']
   };
-  const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, snapshot:null,
+  const state = { latest: {providers:{},daily_providers:{}}, index:{runs:[]}, contributions:{items:[]}, eligibility:{by_provider:[],totals:{}}, snapshot:null,
                   view:'picks', page:0, pageSize:60, term:'', provider:'', quality:'', archiveMode:'daily', snapshotDay:'', dailyDate:'', dailyProvider:'', dailyTerm:'', dailyPage:0, dailyEntries:[], dailyFiles:0, volatility:{items:[]}, pickMode:'5', pickProvider:'', pickTerm:'', pickSort:'rtp', pickLimit:18 };
   const num = new Intl.NumberFormat('it-IT');
   const pct = new Intl.NumberFormat('it-IT', { minimumFractionDigits:2, maximumFractionDigits:2 });
@@ -307,6 +307,24 @@
     }
     return results;
   }
+  function renderEligibility(){
+    const a=state.eligibility||{},t=a.totals||{},list=Array.isArray(a.by_provider)?a.by_provider:[];
+    const summary=$('eligibilitySummary'),body=$('eligibilityBody');
+    if(!summary||!body)return;
+    summary.textContent=num.format(t.eligible||0)+' slot ammesse · '+num.format(t.excluded_jackpot||0)+' jackpot esclusi · '+num.format(t.excluded_below_90||0)+' sotto il 90% · su '+num.format(t.catalogued||0)+' classificate.';
+    clear(body);
+    for(const p of list){
+      const tr=node('tr');
+      tr.append(node('td','',p.provider));
+      for(const v of [1,2,3,4,5])tr.append(node('td','mono',num.format(p.by_volatility?.[v]?.eligible||0)));
+      tr.append(node('td','mono',num.format(p.eligible||0)));
+      body.append(tr);
+    }
+    const tr=node('tr','eligibility-total');tr.append(node('td','','TOTALE'));
+    for(const v of [1,2,3,4,5])tr.append(node('td','mono',num.format(list.reduce((s,p)=>s+(p.by_volatility?.[v]?.eligible||0),0))));
+    tr.append(node('td','mono',num.format(t.eligible||0)));body.append(tr);
+    $('eligibilityNote').textContent='Regola SLOT Betflag, snapshot 03/12/2026: Purple Diamond 90%; slot non elencate 100%. Esclusi '+num.format(t.excluded_jackpot||0)+' titoli identificati come jackpot dal nome. Le condizioni del bonus specifico restano da verificare.';
+  }
   function renderPicks(){
     const select=$('pickProvider'),old=select.value||state.pickProvider;
     const all=recommendedData();
@@ -543,13 +561,13 @@
     $('historyDay').onchange=renderHistory;
     $('historyProvider').onchange=renderHistory;
     $('historyClear').onclick=()=>{ $('historyMode').value='all';$('historyDay').value='';$('historyProvider').value='';renderHistory(); };
-    const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]}),json('slot-volatility.json',{items:[]})]);
-    [state.latest,state.index,state.contributions,state.volatility]=data;
+    const data=await Promise.all([json('latest.json',{providers:{}}),json('index.json',{runs:[]}),json('contributions.json',{items:[]}),json('slot-volatility.json',{items:[]}),json('slot-eligibility.json',{by_provider:[],totals:{}})]);
+    [state.latest,state.index,state.contributions,state.volatility,state.eligibility]=data;
     if(!state.latest.providers || typeof state.latest.providers!=='object') state.latest.providers={};
     if(!state.latest.daily_providers || typeof state.latest.daily_providers!=='object') state.latest.daily_providers={};
     if(!Array.isArray(state.index.runs))state.index.runs=[];
     await historyRestore();
-    renderOverview();renderContributions();renderGames();renderPicks();
+    renderOverview();renderContributions();renderGames();renderEligibility();renderPicks();
     void loadPublishedDaily().catch(error=>{console.warn('Archivio giornaliero',error);$('dailyMessage').textContent='Impossibile leggere i lotti pubblicati: '+error.message;});
     const legend=$('legendList');for(const [key,def] of Object.entries(STATUS)){const item=node('div','legend-item');item.append(spanTag(key),node('p','',def[1]));legend.append(item);}
     const params=new URLSearchParams(location.search); if(['picks','daily','overview','games','history','contributions','guide'].includes(params.get('tab')))view(params.get('tab'));
