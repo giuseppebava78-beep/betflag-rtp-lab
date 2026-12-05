@@ -295,7 +295,7 @@
     const results=[];
     for(const v of (state.volatility.items||[])){
       if(!SHORTLIST_PROVIDERS.has(v.provider)||/jackpot|\bjpk\b|\bjk\b|\bjp\b/i.test(v.game))continue;
-      if(![3,4,5].includes(Number(v.volatility)))continue;
+      if(![1,2,3,4,5].includes(Number(v.volatility)))continue;
       const rows=available.get(v.provider)?.rows||[];
       const row=rows.find(x=>pickNormalize(x.game)===pickNormalize(v.game));
       const history=historyStats(v.provider,v.game);
@@ -317,16 +317,13 @@
     state.pickProvider=select.value;
     const mode=state.pickMode,term=pickNormalize(state.pickTerm);
     if(mode==='low'){
-      $('pickCount').textContent='LOW · nessuna classificazione 1–2 disponibile nel catalogo collegato';
-      $('pickSource').textContent='Non è possibile proporre LOW affidabili senza classificarle';
-      $('pickAnalysis').textContent='Per la fase LOW non invento nomi: il catalogo attualmente integrato documenta soltanto volatilità 4–5. Occorre la classificazione 1–2 prima di indicare una scelta.';
-      clear($('pickGrid'));$('pickGrid').append(node('div','empty','Slot LOW non ancora verificabili.'));clear($('pickFooter'));return;
+      $('pickSource').textContent='LOW: 10 slot di volatilità 1 esplicitamente classificate dall’utente; il gruppo misto 1–2 resta da consolidare';
     }
-    const matches=all.filter(x=>(mode==='all'||x.volatility===Number(mode))&&(!state.pickProvider||x.provider===state.pickProvider)&&(!term||pickNormalize(x.game+' '+x.provider).includes(term)));
+    const matches=all.filter(x=>(mode==='all'||(mode==='low'&&[1,2].includes(x.volatility))||x.volatility===Number(mode))&&(!state.pickProvider||x.provider===state.pickProvider)&&(!term||pickNormalize(x.game+' '+x.provider).includes(term)));
     matches.sort((a,b)=>state.pickSort==='name'
       ? a.game.localeCompare(b.game,'it')
       : (b.conversion.pct??-1)-(a.conversion.pct??-1)||b.rtp-a.rtp||b.history.days-a.history.days||a.game.localeCompare(b.game,'it'));
-    $('pickCount').textContent=num.format(matches.length)+' slot con contribuzione ≥ 90% · '+num.format(all.length)+' ammesse al filtro';
+    $('pickCount').textContent=num.format(matches.length)+' slot con RTP teorico e contribuzione ≥ 90% · '+num.format(all.length)+' ammesse al filtro';
     const covered=matches.filter(x=>x.history.days>0);
     $('pickSource').textContent=historyCache.size
       ? historyCache.size+' acquisizioni giornaliere importate nel browser'
