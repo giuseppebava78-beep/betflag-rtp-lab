@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "source": "Filtro di contribuzione sulla tabella SLOT Betflag, snapshot 2026-12-03",
+  "source_url": "https://info.betflag.it/info-giochi/tabelle-di-conversione-bonus-casin%C3%B2/",
+  "minimum_contribution_pct": 90,
+  "rule_note": "Regola tabella SLOT: Purple Diamond 90%; SLOT NON ELENCATE 100%. La categoria Slot con Jackpot ha una tabella distinta. I titoli con parole riconducibili a jackpot sono in sospeso e non ricevono automaticamente 100%. Il rilevamento per nome non certifica la categoria ufficiale.",
+  "scope": "Catalogo classificato: 1734 giochi; RTP non richiesto per questo filtro.",
+  "totals": {
+    "total": 1734,
+    "pass": 1677,
+    "pending": 57,
+    "below_90": 0
+  },
+  "by_provider": [
+    {
+      "provider": "3 OAKS",
+      "total": 57,
+      "pass": 57,
+      "pending": 0,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 1,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 2,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 15,
+          "pending": 0,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 17,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 22,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "BLUEPRINT",
+      "total": 194,
+      "pass": 152,
+      "pending": 42,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 8,
+          "pending": 1,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 42,
+          "pending": 18,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 51,
+          "pending": 16,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 51,
+          "pending": 7,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "ENJOY",
+      "total": 21,
+      "pass": 21,
+      "pending": 0,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 4,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 2,
+          "pending": 0,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 5,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 10,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "GAMES GLOBAL",
+      "total": 674,
+      "pass": 674,
+      "pending": 0,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 2,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 5,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 223,
+          "pending": 0,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 230,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 214,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "INSPIRED",
+      "total": 90,
+      "pass": 90,
+      "pending": 0,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 1,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 8,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 28,
+          "pending": 0,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 28,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 25,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "LIGHT & WONDER",
+      "total": 116,
+      "pass": 115,
+      "pending": 1,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 2,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 12,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 34,
+          "pending": 1,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 32,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 35,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "total": 252,
+      "pass": 241,
+      "pending": 11,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 3,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 32,
+          "pending": 3,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 77,
+          "pending": 7,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 45,
+          "pending": 1,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 84,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "OCTOPLAY",
+      "total": 17,
+      "pass": 16,
+      "pending": 1,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 12,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 3,
+          "pending": 1,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 1,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "PLAYNGO",
+      "total": 236,
+      "pass": 236,
+      "pending": 0,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 13,
+          "pending": 0,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 97,
+          "pending": 0,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 62,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 64,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    },
+    {
+      "provider": "PRAGMATIC PLAY",
+      "total": 77,
+      "pass": 75,
+      "pending": 2,
+      "excluded": 0,
+      "by_volatility": {
+        "1": {
+          "pass": 1,
+          "pending": 0,
+          "excluded": 0
+        },
+        "2": {
+          "pass": 18,
+          "pending": 2,
+          "excluded": 0
+        },
+        "3": {
+          "pass": 56,
+          "pending": 0,
+          "excluded": 0
+        },
+        "4": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        },
+        "5": {
+          "pass": 0,
+          "pending": 0,
+          "excluded": 0
+        }
+      }
+    }
+  ],
+  "pending_games": [
+    {
+      "provider": "BLUEPRINT",
+      "game": "7's Deluxe Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Bankin' Bacon Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Big Catch Bass Fishing JPK",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Big Hit Blazinator Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Cash Strike Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Cop the Lot Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Crabbin For Cash Extra Big Catch JK",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Crown Gems Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Diamond Mine Megaways Jackpot King",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Eye of Horus JK",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Game of Thrones Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Gold Frenzy Jackpot King",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Gold Strike Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Irish Riches Megaways Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "King Kong Cash Go Bananas Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Mega Bars FortuneWheel JPK",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Mega Bars Jackpot King",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Mighty Griffin Megaways Jackpot King",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Reel King Hot To Pot Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "The Flintstones Rocky Riches Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Tiki Treasures Megaways Jackpot King",
+      "volatility": 5
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Wish Upon a Jackpot Megaways",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Yogi Bear Jackpot King",
+      "volatility": 4
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "ALMIGHTY JACKPOTS - Realm of Poseidon",
+      "volatility": 4
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "El Jackpotto",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Starlight Jackpots Athena Goddess of War",
+      "volatility": 2
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Cash Strike Hotstepper 2 Jackpot King",
+      "volatility": 2
+    },
+    {
+      "provider": "PRAGMATIC PLAY",
+      "game": "Fire Hot 5 Jackpot Play",
+      "volatility": 2
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Piggy Prizes Jingle Jackpots buy bonus",
+      "volatility": 2
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Starlight Jackpots - Odds of the Gods 2",
+      "volatility": 2
+    },
+    {
+      "provider": "PRAGMATIC PLAY",
+      "game": "Fire Hot 20 Jackpot Play",
+      "volatility": 2
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "King Kong Splash Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Rick and Morty WLDD JK",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "20 Imperial Crown deluxe Fixed Jackpot",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "The Goonies Megaways Quest For Treasure Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Gold Strike Bonanza JK",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Genie Jackpots Megaways",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Lucky Spin Jackpots",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "The Goonies Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "OCTOPLAY",
+      "game": "The Great Jackpot Expedition",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Wish Upon a Jackpot",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Genie Jackpots Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Genie Jackpot Wishmaker",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Lone Star Jackpots",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Ted Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Starlight Jackpots Mighty Mayans",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "10 Imperial Crown deluxe Diamond Mystery Fixed JP",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Starlight Jackpots Captain s Catch Linked",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Wish Upon a Leprechaun Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "King Kong Cashpot Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "The Pig Wizard Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "NOVOMATIC GREENTUBE",
+      "game": "Jackpot Crown",
+      "volatility": 3
+    },
+    {
+      "provider": "LIGHT & WONDER",
+      "game": "Midnight Jackpots 5000",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Fruitinator Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Jungle Jackpots",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "King Kong Cash Jackpot King",
+      "volatility": 3
+    },
+    {
+      "provider": "BLUEPRINT",
+      "game": "Saint Nicked 2 Jackpot King",
+      "volatility": 3
+    }
+  ]
+}
